@@ -236,7 +236,7 @@ const wkb=W=>{const c=W[wc]||'',k=!!S.wk[c];return `<div class="row" style="marg
 const wact=W=>wkb(W)+wact0(W);
 const wact0=W=>{if(S.wm=='quiz')return '<p class="mut"><span style="color:var(--hwr)">■</span> bộ thủ · <span style="color:var(--hws)">■</span> phần còn lại. ① Chữ tự chạy theo thứ tự nét, bấm ↻ để xem lại.</p><button class="big2" data-a="quiz">② Tập viết theo nét</button>';const last=wc>=W.length-1;
  return `<div class="row" style="margin-top:10px"><button data-a="bundo">↶ Hoàn tác</button><button data-a="bclr">Xóa</button><button data-a="bgh">${bgh?'Ẩn':'Hiện'} chữ mẫu</button><select id="bsz">${[[12,'Bút nhỏ'],[18,'Bút vừa'],[26,'Bút to']].map(o=>`<option value="${o[0]}" ${bsz==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div><p class="mut">Viết bằng chuột, bút cảm ứng hoặc ngón tay: nét đưa chậm thì đậm, lướt nhanh thì thanh và nhọn đầu như bút lông. Tô theo chữ mẫu (楷体), rồi ẩn mẫu và viết lại từ trí nhớ.</p>`+(last?'<div class="row" style="justify-content:center"><button data-a="wn">Chưa nhớ</button><button data-a="wy" class="on">Viết được</button></div>':'<button class="big2 on" data-a="wnext">Chữ tiếp theo →</button>')}
-const SEC={learn:[['test','Kiểm tra đầu vào'],['les','Lộ trình học'],['pho','Nói'],['rad','Viết'],['track','Theo dõi'],['off','Dùng offline']],prac:[['plist','Bài tập theo bài'],['vocab','Từ vựng'],['speak','Luyện nói'],['write','Luyện viết'],['rprac','Viết bộ thủ'],['dict','Chính tả'],['shadow','Shadowing']],dic:[['dic','Tra từ']]};
+const SEC={learn:[['test','Kiểm tra đầu vào'],['les','Lộ trình học'],['pho','Nói'],['rad','Viết'],['track','Theo dõi'],['off','Dùng offline']],prac:[['plist','Bài tập theo bài'],['vocab','Từ vựng'],['vex','Bài tập từ vựng'],['speak','Luyện nói'],['write','Luyện viết'],['rprac','Viết bộ thủ'],['dict','Chính tả'],['shadow','Shadowing']],dic:[['dic','Tra từ']]};
 const CUR=[['Chào hỏi, giới thiệu bản thân','Số đếm, ngày giờ','Gia đình','Ăn uống','Mua sắm','Đi lại','Thời tiết','Học tập, sở thích'],['Sinh hoạt hằng ngày','Đi khám bệnh','Nhà ở','Trường học','Điện thoại, internet','Thể thao','Lễ tết','Kế hoạch du lịch'],['Công việc','Hỏi đường, giao thông','Nhà hàng','Sở thích, giải trí','Du lịch','Sức khỏe','Môi trường','Phỏng vấn xin việc'],['Văn hóa, phong tục','Công nghệ','Giáo dục','Kinh tế, tiền bạc','Thành phố và nông thôn','Tình bạn, các mối quan hệ','Nghệ thuật','Ước mơ và mục tiêu'],['Xã hội hiện đại','Khoa học','Lịch sử Trung Quốc','Kinh doanh','Truyền thông','Tâm lý, cảm xúc','Du học','Bảo vệ môi trường'],['Triết lý sống','Văn học','Chính sách, pháp luật','Toàn cầu hóa','Y học, tuổi thọ','Trí tuệ nhân tạo','Thành ngữ, tục ngữ','Tranh luận và thuyết phục'],['Xã hội và nghề nghiệp','Kinh tế, tài chính','Giáo dục và nghiên cứu','Văn hóa truyền thống','Truyền thông và dư luận','Phát triển bền vững','Y tế cộng đồng','Pháp luật và quy tắc xã hội'],['Triết học và tư tưởng','Văn học cổ điển','Lịch sử và văn minh','Khoa học kỹ thuật','Quan hệ quốc tế','Chính sách công','Kinh doanh quốc tế','Dịch thuật và diễn đạt'],['Phân tích chuyên sâu','Văn phong học thuật','Phát biểu, thuyết trình','Văn học hiện đại','Thành ngữ, điển cố','Đàm phán và tranh biện','Nghệ thuật và thẩm mỹ','Chủ đề tổng hợp']];
 const BK={1:[
 ['AI小语，你好！','AI Tiểu Ngữ, xin chào!',[],1,1,''],
@@ -1094,7 +1094,107 @@ function vRprac(){const O=RORD().filter(r=>!rdone()[r.n]),nx=O.slice(0,6),d=Obje
  <div class="card"><b>Các bộ nên học tiếp</b>${nx.length?nx.map(r=>`<div class="rrow" style="cursor:default"><div class="rch">${esc(r.c)}</div><div style="flex:1;min-width:0"><div><b>${esc(r.py)}</b> <span class="mut">${esc(r.hv)}</span> ${rBadge(r)}</div><div>${esc(r.vi)}</div><div class="mut">${r.ex.map(esc).join(' ')}</div></div><div class="row" style="justify-content:flex-end">${rWritable(r).slice(0,2).map(c=>`<button class="on" data-a="Xrw" data-n="${r.n}" data-c="${esc(c)}">✍ ${esc(c)}</button>`).join('')}<button data-a="Xrk" data-n="${r.n}" data-p="1">✓ Thuộc</button></div></div>`).join(''):'<p class="mut">Bạn đã đánh dấu thuộc tất cả các bộ.</p>'}</div>
  <div class="card"><b>Đố nghĩa bộ thủ</b><div class="row" style="margin-top:6px"><span class="big" style="font-size:44px">${esc(RQ.r.c)}</span><span class="mut">${esc(RQ.r.py)} · ${esc(RQ.r.hv)}</span>${sndBtn(RQ.r.ex[0])}</div><p class="mut" style="margin:4px 0">Bộ này nghĩa là gì?</p><div class="row">${RQ.o.map((x,i)=>`<button class="${RQ.a>=0&&x==RQ.r?'on':''}" data-a="Xrq" data-i="${i}" ${RQ.a>=0?'disabled':''}>${esc(x.vi)}</button>`).join('')}</div>${RQ.a>=0?`<p style="margin:8px 0">${RQ.o[RQ.a]==RQ.r?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+esc(RQ.r.vi)}</p><button class="on" data-a="Xrn">Câu tiếp</button>`:''}</div>`}
 /* ===== XỬ LÝ NÚT ===== */
+const VXB={
+1:[
+['学生|xuésheng|học sinh|我是大学学生，不是老师。','学习|xuéxí|học tập|我在北京学习汉语。','学校|xuéxiào|trường học|我的学校在北京，不太大。','同学|tóngxué|bạn học|他是我的小学同学，我们很多年没见了。'],
+['昨天|zuótiān|hôm qua|今天是星期二，昨天是星期一。','今天|jīntiān|hôm nay|今天是星期一，明天是星期二。','明天|míngtiān|ngày mai|今天是星期一，明天是星期二。','现在|xiànzài|bây giờ|现在八点了，我们快去学校吧。'],
+['谁|shéi|ai|谁在门口？','什么|shénme|cái gì|你想吃什么？','哪|nǎ|nào|你想看哪个电影？','几|jǐ|mấy|你有几个孩子？'],
+['是|shì|là|我是学生，他是老师。','四|sì|bốn|一、二、三、四、五、六。','十|shí|mười|八、九、十、十一、十二。','书|shū|sách|我有一本汉语书。'],
+['个|gè|cái (lượng từ chung)|我有三个朋友。','本|běn|quyển|我买了一本书。','杯|bēi|cốc, ly|请给我一杯茶。','岁|suì|tuổi|我今年二十岁。'],
+['这儿|zhèr|ở đây|我在这儿，你在那儿，我们都能看见。','那儿|nàr|ở đó|我在这儿，你在那儿，我们都能看见。','哪儿|nǎr|ở đâu|你在哪儿工作？','里|lǐ|trong, bên trong|书在包里。']
+],
+2:[
+['觉得|juéde|cảm thấy|我觉得有点儿冷，想穿一件衣服。','知道|zhīdào|biết|你知道他家在哪儿吗？','认识|rènshi|quen biết|很高兴认识你，我叫王明。','懂|dǒng|hiểu|老师说得很慢，我都听懂了。'],
+['钱|qián|tiền|这件衣服多少钱？','前|qián|trước, phía trước|学校前面有一个商店。','千|qiān|nghìn|这本书一千块。','先|xiān|trước, trước tiên|你先吃吧，我马上来。'],
+['已经|yǐjīng|đã|我已经吃过饭了，不饿。','一直|yìzhí|cứ, suốt|你一直往前走，就到银行了。','常常|chángcháng|thường xuyên|他常常去图书馆看书，几乎每天都去。','马上|mǎshàng|ngay, lập tức|你等一下，我马上来。'],
+['件|jiàn|chiếc (áo, việc)|这件衣服很漂亮。','双|shuāng|đôi|我想买一双鞋。','张|zhāng|tờ, tấm|桌子上有一张纸。','只|zhī|con (vật nhỏ)|我家有两只小狗。'],
+['飞机|fēijī|máy bay|我坐飞机去纽约，要在天上飞十四个小时。','火车|huǒchē|tàu hỏa|我每次都在车站买火车票。','出租车|chūzūchē|taxi|没有地铁了，我们打出租车回家吧。','公共汽车|gōnggòng qìchē|xe buýt|这路公共汽车每五分钟一班，很方便。'],
+['穿|chuān|mặc|你今天穿得很漂亮。','带|dài|mang theo|出门别忘了带手机。','找|zhǎo|tìm|我在找我的手机。','送|sòng|tặng, tiễn|生日的时候，朋友送给我一本书。']
+],
+3:[
+['影响|yǐngxiǎng|ảnh hưởng|天气会影响我们的心情。','关系|guānxi|quan hệ|他们俩的关系很好，常常一起玩。','关心|guānxīn|quan tâm|妈妈很关心我，每天都问我吃了没有。','联系|liánxì|liên lạc|到了北京以后请和我联系。'],
+['刚|gāng|vừa mới|我刚吃完饭，你就来了。','突然|tūrán|đột nhiên|天突然下起雨来了。','终于|zhōngyú|cuối cùng cũng|等了三个小时，车终于来了。','以前|yǐqián|trước đây|我以前不喜欢吃鱼，现在喜欢了。'],
+['需要|xūyào|cần|你需要帮助吗？','要求|yāoqiú|yêu cầu (danh từ)|他提出了很高的要求，我们很难做到。','邀请|yāoqǐng|mời|朋友邀请我去他家吃饭，我很高兴地去了。','准备|zhǔnbèi|chuẩn bị|我们在准备明天的考试。'],
+['比较|bǐjiào|khá, tương đối|这家饭馆的菜比较好吃。','比赛|bǐsài|cuộc thi, trận đấu|明天有足球比赛。','比如|bǐrú|ví dụ|我喜欢很多运动，比如跑步、游泳。','比|bǐ|hơn, so với|他比我高两厘米。'],
+['因为|yīnwèi|bởi vì|因为下雨，所以我们没去公园。','所以|suǒyǐ|cho nên|下雨了，所以我们没去公园。','虽然|suīrán|tuy rằng|虽然很累，但是我很高兴。','但是|dànshì|nhưng|我很累，但是很高兴。'],
+['新鲜|xīnxiān|tươi|这些水果很新鲜，早上刚买的。','干净|gānjìng|sạch sẽ|房间打扫得很干净。','方便|fāngbiàn|tiện lợi|这儿离地铁站很近，坐车很方便。','安静|ānjìng|yên tĩnh|图书馆里很安静，大家都在看书。']
+],
+4:[
+['提高|tígāo|nâng cao|我想提高我的汉语水平。','提供|tígōng|cung cấp|这家酒店提供免费早餐。','提醒|tíxǐng|nhắc nhở|请提醒我明天给他打电话。','提前|tíqián|làm sớm hơn dự định|为了不迟到，我们提前十分钟出发。'],
+['改变|gǎibiàn|thay đổi|这件事改变了他的想法。','改善|gǎishàn|cải thiện|政府在努力改善人们的生活。','改进|gǎijìn|cải tiến|工作方法还需要改进。','改正|gǎizhèng|sửa (lỗi)|请把作业里的错误改正过来。'],
+['发现|fāxiàn|phát hiện|我发现钱包不见了。','发明|fāmíng|phát minh|中国人发明了纸。','发展|fāzhǎn|phát triển|这个城市发展得很快。','发表|fābiǎo|đăng, công bố|他在杂志上发表了一篇文章。'],
+['接受|jiēshòu|chấp nhận, nhận|我不能接受这个礼物。','接待|jiēdài|tiếp đón|酒店每天接待很多客人。','接近|jiējìn|gần tới, tiến gần|时间已经接近十二点了。','接触|jiēchù|tiếp xúc|他工作中常常接触外国人。'],
+['经验|jīngyàn|kinh nghiệm|他工作经验很丰富。','经历|jīnglì|trải qua, trải nghiệm|这次经历让我成长了很多。','经济|jīngjì|kinh tế|这个国家的经济发展很快。','经理|jīnglǐ|giám đốc, quản lý|王经理正在开会。'],
+['仍然|réngrán|vẫn|都十年了，他仍然住在那个小村子里。','果然|guǒrán|quả nhiên|天气预报说会下雨，今天果然下雨了。','竟然|jìngrán|không ngờ|他竟然忘了自己的生日。','并且|bìngqiě|hơn nữa|他会说英语，并且说得很好。']
+],
+5:[
+['坚持|jiānchí|kiên trì|他每天坚持跑步，已经三年了。','坚决|jiānjué|kiên quyết|我坚决反对这个计划。','坚强|jiānqiáng|kiên cường|她是一个很坚强的女孩。','坚定|jiāndìng|vững vàng, kiên định|他的信念非常坚定。'],
+['表达|biǎodá|diễn đạt|他不会用汉语表达自己的想法。','表现|biǎoxiàn|thể hiện, biểu hiện|他在比赛中表现得很出色。','表示|biǎoshì|bày tỏ, cho biết|他点点头，表示同意。','表演|biǎoyǎn|biểu diễn|孩子们在台上表演节目。'],
+['阻止|zǔzhǐ|ngăn cản|妈妈阻止了他去冒险。','禁止|jìnzhǐ|cấm|这里禁止吸烟。','防止|fángzhǐ|đề phòng, ngăn ngừa|为了防止生病，要多运动。','停止|tíngzhǐ|dừng lại|雨还没有停止。'],
+['解决|jiějué|giải quyết|我们必须解决这个问题。','解释|jiěshì|giải thích|请你解释一下这个词的意思。','了解|liǎojiě|tìm hiểu, hiểu rõ|我想多了解一下中国文化。','理解|lǐjiě|thông cảm, thấu hiểu|谢谢你的理解，我不是故意的。'],
+['保护|bǎohù|bảo vệ|我们要保护环境。','保持|bǎochí|giữ (trạng thái)|请保持安静。','保证|bǎozhèng|đảm bảo|我保证明天一定完成。','保存|bǎocún|lưu giữ|请把文件保存好。'],
+['效果|xiàoguǒ|hiệu quả|这种药的效果很好。','效率|xiàolǜ|năng suất|他工作效率很高。','成果|chéngguǒ|thành quả|这是我们多年努力的成果。','结果|jiéguǒ|kết quả|比赛的结果让人很意外。']
+],
+6:[
+['局限|júxiàn|hạn chế, bó hẹp|不要把自己局限在一个小圈子里。','限制|xiànzhì|giới hạn|这个比赛没有年龄限制。','制约|zhìyuē|kiềm chế, chế ước|资金不足制约了公司的发展。','约束|yuēshù|ràng buộc, kiềm chế|孩子需要父母的适当约束。'],
+['凝聚|níngjù|gắn kết, ngưng tụ|这次活动凝聚了全体员工的力量。','聚集|jùjí|tụ tập|广场上聚集了很多人。','聚会|jùhuì|buổi họp mặt|周末我们有一个朋友聚会。','集中|jízhōng|tập trung|上课要集中注意力。'],
+['抵抗|dǐkàng|chống cự|身体需要抵抗疾病。','抵制|dǐzhì|tẩy chay|很多人抵制这种产品。','抗议|kàngyì|phản đối, kháng nghị|工人们走上街头抗议。','对抗|duìkàng|đối đầu, đối kháng|两个国家长期处于对抗状态。'],
+['缓解|huǎnjiě|làm dịu, giảm bớt|运动可以缓解压力。','缓慢|huǎnmàn|chậm chạp|列车缓慢地驶进车站。','缓和|huǎnhé|hòa dịu|两国关系有所缓和。','延缓|yánhuǎn|làm chậm lại|这种药可以延缓衰老。'],
+['概括|gàikuò|tóm tắt|请用一句话概括这篇文章的内容。','概念|gàiniàn|khái niệm|这个概念很难理解。','大概|dàgài|khoảng, đại khái|我大概十点到。','概率|gàilǜ|xác suất|明天下雨的概率很大。'],
+['沿袭|yánxí|kế thừa theo lối cũ|这个习俗从古代沿袭至今。','继承|jìchéng|thừa kế, kế thừa|他继承了父亲的公司。','承担|chéngdān|đảm nhận, gánh vác|你要承担这个责任。','承认|chéngrèn|thừa nhận|他承认了自己的错误。']
+]};
+const VXC=(()=>{const o={};for(const l in VXB){o[l]=VXB[l].map((c,ci)=>c.map(x=>{const[h,p,m,s]=x.split('|');return{h,p,m,s,lv:+l,c:l+'-'+ci}}))}return o})();
+const VXW=l=>[].concat(...VXC[l]);
+const VXT=[['mix','Trộn cả 3 dạng'],['hp','Chữ Hán → pinyin + nghĩa'],['mh','Nghĩa → viết chữ Hán'],['cz','Trắc nghiệm đục lỗ']];
+let VX={lv:Math.min(6,Math.max(1,(S.test&&S.test.lv)||3)),ty:'mix',src:'bank',run:null};
+const PYM={ā:['a',1],á:['a',2],ǎ:['a',3],à:['a',4],ē:['e',1],é:['e',2],ě:['e',3],è:['e',4],ī:['i',1],í:['i',2],ǐ:['i',3],ì:['i',4],ō:['o',1],ó:['o',2],ǒ:['o',3],ò:['o',4],ū:['u',1],ú:['u',2],ǔ:['u',3],ù:['u',4],ǖ:['v',1],ǘ:['v',2],ǚ:['v',3],ǜ:['v',4],ü:['v',0]};
+const pyKey=s=>{let b='',t='';for(const ch of String(s).toLowerCase().replace(/[\s'’\-·]/g,'')){if(PYM[ch]){b+=PYM[ch][0];if(PYM[ch][1])t+=PYM[ch][1]}else if(/[1-4]/.test(ch))t+=ch;else if(/[05]/.test(ch)){}else b+=ch}return{b:b.replace(/v/g,'u'),t}};
+const pyCmp=(u,c)=>{const a=pyKey(u),k=pyKey(c);if(!a.b||a.b!=k.b)return 0;return a.t==k.t?1:.5};
+const nvn=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const mnOK=(u,m)=>{const a=nvn(u);if(a.length<2)return 0;const w=x=>' '+x+' ';return String(m).replace(/\([^)]*\)/g,'').split(/[;,\/]/).map(nvn).filter(Boolean).some(x=>x==a||(a.length>=3&&w(x).includes(w(a)))||(x.length>=3&&w(a).includes(w(x))))?1:0};
+function vxPool(){if(VX.src=='bank')return VXW(VX.lv);const o={},A=[];const add=(h,p,m,l)=>{if(!h||!p||!m||o[h]||l!=VX.lv)return;o[h]=1;A.push({h,p,m,lv:l})};(S.cards||[]).forEach(c=>add(c.h,c.p,c.m,+c.lv||0));Object.keys(S.les||{}).forEach(id=>{const l=+id.split('-')[0];((S.les[id]||{}).words||[]).forEach(w=>add(w.h,w.p,w.m,l))});return A}
+function vxStart(){let ty=VX.ty;if(VX.src=='mine'&&(ty=='cz'))ty='mix';const P=vxPool();if(P.length<4){VX.err='Cần ít nhất 4 từ để làm bài. Hãy học thêm bài hoặc thêm từ vào sổ từ vựng.';VX.run=null;return}
+ const wt=w=>Math.random()/(1+(S.vw&&S.vw[w.h]||0)*1.5);const W=P.map(w=>[wt(w),w]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).slice(0,10);
+ const kinds=VX.src=='mine'?['hp','mh']:['hp','mh','cz'];const Q=W.map((w,i)=>{const t=ty=='mix'?kinds[i%kinds.length]:ty;const q={t,w,sc:null,i};if(t=='cz'){const cl=VXC[VX.lv].find(c=>c.some(x=>x.h==w.h));q.o=sh(cl.slice())}return q});
+ VX.err='';VX.run={Q:sh(Q),i:0,done:0}}
+function vxApply(q){if(q.ap)return;q.ap=1;const l=VX.lv;S.vx=S.vx||{};const x=S.vx[l]=S.vx[l]||{n:0,s:0};x.n++;x.s+=q.sc||0;S.vw=S.vw||{};if((q.sc||0)<1)S.vw[q.w.h]=(S.vw[q.w.h]||0)+1;else if(S.vw[q.w.h])S.vw[q.w.h]--;if(!S.vw[q.w.h])delete S.vw[q.w.h];save()}
+const vxRes=(ok,t)=>`<span class="${ok?'ok':'bad'}" style="text-decoration:none">${ok?'✓':'✗'} ${t}</span>`;
+function vVex(){const R=VX.run;
+ if(!R){const st=S.vx&&S.vx[VX.lv],np=vxPool().length;
+  return `<div class="card"><h2>Bài tập từ vựng theo cấp HSK</h2><p class="mut">Chọn cấp, dạng bài và nguồn từ rồi bấm Bắt đầu. Mỗi lượt 10 câu. Bộ từ có sẵn dùng được cả khi không có mạng. Các từ hay làm sai sẽ xuất hiện nhiều hơn.</p>
+  <div class="row" style="margin:8px 0"><b>Cấp:</b>${[1,2,3,4,5,6].map(l=>`<button class="chip ${VX.lv==l?'on':''}" data-a="Xvxl" data-l="${l}">HSK ${l}${S.vx&&S.vx[l]?' · '+Math.round(100*S.vx[l].s/S.vx[l].n)+'%':''}</button>`).join('')}</div>
+  <div class="row" style="margin:8px 0"><b>Dạng bài:</b>${VXT.map(t=>`<button class="chip ${VX.ty==t[0]?'on':''}" data-a="Xvxt" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div class="row" style="margin:8px 0"><b>Nguồn từ:</b><button class="chip ${VX.src=='bank'?'on':''}" data-a="Xvxs" data-s="bank">Bộ từ HSK ${VX.lv} có sẵn (${VXW(VX.lv).length} từ)</button><button class="chip ${VX.src=='mine'?'on':''}" data-a="Xvxs" data-s="mine">Từ của tôi (sổ từ + bài đã học)</button></div>
+  ${VX.src=='mine'?`<p class="mut">Hiện có ${np} từ của HSK ${VX.lv} trong sổ từ vựng và các bài đã học. Dạng trắc nghiệm đục lỗ chỉ dùng bộ từ có sẵn.</p>`:'<p class="mut">Trắc nghiệm đục lỗ: mỗi câu có 4 đáp án cùng cấp độ và dễ nhầm (cùng chữ, gần âm, gần nghĩa, gần hình).</p>'}
+  ${VX.err?`<p class="bad">${esc(VX.err)}</p>`:''}${st?`<p class="mut">Cấp này: đã làm ${st.n} câu, đúng ${Math.round(100*st.s/st.n)}%.</p>`:''}
+  <button class="big2 on" data-a="Xvxgo">▶ Bắt đầu</button></div>`}
+ if(R.done){const tot=R.Q.reduce((a,q)=>a+(q.sc||0),0),pc=Math.round(100*tot/R.Q.length);
+  return `<div class="card"><h2>Kết quả: ${pc}%</h2><p>${tot%1?tot.toFixed(1):tot}/${R.Q.length} điểm · HSK ${VX.lv}</p>${R.Q.map(q=>`<div class="ir">${(q.sc||0)>=1?'✓':(q.sc>0?'◐':'✗')} <b class="zh">${esc(q.w.h)}</b> <span class="py">${esc(q.w.p)}</span> – ${esc(q.w.m)}</div>`).join('')}<div class="row" style="margin-top:10px"><button class="big2 on" data-a="Xvxgo">↻ Làm lượt mới</button><button data-a="Xvxq">Chọn lại cấp và dạng bài</button></div></div>`}
+ const q=R.Q[R.i],w=q.w,hd=`<div class="row"><b>Câu ${R.i+1}/${R.Q.length}</b><span class="mut">HSK ${VX.lv} · ${q.t=='hp'?'Chữ Hán → pinyin + nghĩa':q.t=='mh'?'Nghĩa → viết chữ Hán':'Trắc nghiệm đục lỗ'}</span><span style="margin-left:auto"></span><button data-a="Xvxq">Thoát</button></div>`;
+ const nx=`<button class="big2 on" data-a="Xvxn">${R.i+1>=R.Q.length?'Xem kết quả':'Câu tiếp →'}</button>`;
+ if(q.t=='hp'){const d=q.sc!==null;return `<div class="card">${hd}<div style="text-align:center;margin:14px 0"><span style="font-size:54px">${esc(w.h)}</span> <button class="ico" data-a="Xvxsay" data-t="${esc(w.h)}">🔊</button></div>
+  <div class="row"><input class="grow" id="vxp" placeholder="Pinyin, ví dụ: xuésheng hoặc xue2sheng" value="${esc(q.vp||'')}" ${d?'disabled':''} autocomplete="off" autocapitalize="off"></div><div class="row" style="margin-top:6px"><input class="grow" id="vxm" placeholder="Nghĩa tiếng Việt" value="${esc(q.vm||'')}" ${d?'disabled':''} autocomplete="off"></div>
+  ${d?`<div style="margin-top:10px">${vxRes(q.pk>=1,'Pinyin'+(q.pk==.5?' (đúng chữ cái, sai hoặc thiếu thanh điệu)':''))} · ${vxRes(q.mk,'Nghĩa')}<div class="ir">Đáp án: <b class="py">${esc(w.p)}</b> – ${esc(w.m)}</div>${q.sc<1?'<button data-a="Xvxo">Tính là tôi viết đúng</button> ':''}${nx}</div>`:'<button class="big2 on" data-a="Xvxc" style="margin-top:10px">Kiểm tra</button>'}</div>`}
+ if(q.t=='mh'){const d=q.sc!==null;return `<div class="card">${hd}<div style="text-align:center;margin:14px 0;font-size:22px">${esc(w.m)}</div>${q.hint?`<p class="mut" style="text-align:center">Gợi ý pinyin: <b class="py">${esc(w.p)}</b> · ${[...w.h].length} chữ</p>`:''}
+  <div class="row"><input class="grow" id="vxh" placeholder="Gõ chữ Hán" value="${esc(q.vh||'')}" ${d?'disabled':''} autocomplete="off"><button data-a="Xvxh" ${d||q.hint?'disabled':''}>Gợi ý</button></div>
+  ${d?`<div style="margin-top:10px">${vxRes(q.sc>0,q.sc>0?'Đúng':'Chưa đúng')}<div class="ir">Đáp án: <b class="zh" style="font-size:24px">${esc(w.h)}</b> <span class="py">${esc(w.p)}</span> <button class="ico" data-a="Xvxsay" data-t="${esc(w.h)}">🔊</button></div>${q.sc<1?'<button data-a="Xvxo">Tính là tôi viết đúng</button> ':''}${nx}</div>`:'<button class="big2 on" data-a="Xvxc" style="margin-top:10px">Kiểm tra</button>'}</div>`}
+ const d=q.sc!==null,blank=w.s.replace(w.h,'＿＿＿');
+ return `<div class="card">${hd}<div style="margin:14px 0;font-size:22px;line-height:1.6" class="zh">${d?esc(w.s):esc(blank)}</div><p class="mut">Chọn từ phù hợp nhất để điền vào chỗ trống.</p>
+ ${q.o.map((o,j)=>`<button style="display:block;width:100%;text-align:left;margin:6px 0;font-size:18px;${d?(o.h==w.h?'border-color:var(--ok)':q.pick===j?'border-color:var(--ac)':''):''}" data-a="Xvxa" data-i="${j}" ${d?'disabled':''}>${esc(o.h)}${d?` <span class="py">${esc(o.p)}</span> <span class="mut">– ${esc(o.m)}</span>${o.h==w.h?' ✓':q.pick===j?' ✗':''}`:''}</button>`).join('')}
+ ${d?`<div style="margin-top:8px">${vxRes(q.sc==1,q.sc==1?'Đúng':'Chưa đúng')} <button class="ico" data-a="Xvxsay" data-t="${esc(w.s)}">🔊 Nghe câu</button></div>${nx}`:''}</div>`}
+function vxH(a,d,b){const R=VX.run,q=R&&R.Q[R.i];
+ if(a=='Xvxl'){VX.lv=+d.l;VX.err=''}else if(a=='Xvxt'){VX.ty=d.t}else if(a=='Xvxs'){VX.src=d.s;VX.err=''}
+ else if(a=='Xvxgo'){vxStart()}else if(a=='Xvxq'){VX.run=null}
+ else if(a=='Xvxsay'){say(d.t);return}
+ else if(a=='Xvxh'&&q){q.vh=($('#vxh')||{}).value||'';q.hint=1}
+ else if(a=='Xvxc'&&q&&q.sc===null){if(q.t=='hp'){q.vp=$('#vxp').value;q.vm=$('#vxm').value;q.pk=pyCmp(q.vp,q.w.p);q.mk=mnOK(q.vm,q.w.m);q.sc=q.pk*.5+q.mk*.5}else if(q.t=='mh'){q.vh=$('#vxh').value;q.sc=hz(q.vh)==q.w.h?(q.hint?.5:1):0}}
+ else if(a=='Xvxa'&&q&&q.sc===null){q.pick=+d.i;q.sc=q.o[q.pick].h==q.w.h?1:0}
+ else if(a=='Xvxo'&&q){q.sc=1;if(q.t=='hp'){q.pk=1;q.mk=1}}
+ else if(a=='Xvxn'&&q){vxApply(q);if(R.i+1>=R.Q.length)R.done=1;else R.i++}
+ show();if(VX.run&&!VX.run.done){const e=$('#vxp')||$('#vxh');if(e&&!e.disabled)setTimeout(()=>e.focus(),60)}}
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&/^vx[pmh]$/.test(e.target.id)){e.preventDefault();const q=VX.run&&VX.run.Q[VX.run.i];if(q&&q.sc===null)vxH('Xvxc',{},null)}});
 async function xH(a,d,b){
+ if(a.startsWith('Xvx'))return vxH(a,d,b);
  if(a.startsWith('Xw'))return xW(a,d,b);
  if(a=='Xof'){sec='learn';tab='off';LI=null;P=null;Q=null;show();return}
  if(a=='Xod'){offStrokes(+d.l);return}
@@ -1187,7 +1287,7 @@ function xW(a,d,b){
 function zRun(l,i){if(WZ.busy)return;if(!sample){WZ.err=whyAI();show();return}WZ.busy=1;WZ.err='';show();zSent(l,i).then(()=>{WZ.busy=0;if(WZ.lv==l&&WZ.s==i)show()}).catch(e=>{WZ.busy=0;WZ.err='Chưa tạo được câu ghép ('+String(e&&e.message||e).slice(0,80)+'). Thử lại.';if(WZ.lv==l&&WZ.s==i)show()})}
 
 function show(){$('#nav').innerHTML=[['learn','Học'],['prac','Luyện tập'],['dic','Từ điển']].map(t=>`<button class="${sec==t[0]?'on':''}" data-a="sec" data-s="${t[0]}">${t[1]}</button>`).join('');$('#nav2').innerHTML=SEC[sec].length<2?'':SEC[sec].map(t=>`<button class="${tab==t[0]||(t[0]=='les'&&tab=='road')?'on':''}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
- $('#view').innerHTML=pathBar()+{pho:vPho,rad:vWr,rprac:vRprac,road:vRoad,track:vTrack,vocab:vVocab,speak:vSpeak,write:vWrite2,les:vLes,test:vTest,dic:vDic,off:vOff,plist:vPlist,dict:vDict,shadow:vShadow}[tab]();if(tab=='speak'){paint();if(!msgs.length)start()}
+ $('#view').innerHTML=pathBar()+{pho:vPho,rad:vWr,rprac:vRprac,road:vRoad,track:vTrack,vocab:vVocab,vex:vVex,speak:vSpeak,write:vWrite2,les:vLes,test:vTest,dic:vDic,off:vOff,plist:vPlist,dict:vDict,shadow:vShadow}[tab]();if(tab=='speak'){paint();if(!msgs.length)start()}
  if(tab=='pho')phMount();if(tab=='rad'){if(WZ.sub=='rad')rmount();else zmount()}if(tab=='write')mountW();if(tab=='test')tmr();if(tab=='dic'&&D.t=='c'&&D.r.c)dmount();wimMount();if(tab=='off')offMount();if((tab=='les'||tab=='plist')&&LI&&!S.les[LI]&&GEN!=LI&&GERR!=LI)gen();if(['write','dict','shadow'].includes(tab)&&!it&&!ld)nextIt()}
 
 function sys(){return `Bạn là Lý 老师, giáo viên tiếng Trung phổ thông (普通话) giọng chuẩn Bắc Kinh, đang dạy một học viên người Việt trình độ HSK ${S.tl} theo chuẩn HSK 3.0. Chủ đề hôm nay: ${LT&&LT.name||TOP[S.topic]}. Chỉ dùng từ vựng và ngữ pháp trong phạm vi HSK ${S.tl} (tối đa 1 từ mới, có giải thích). Đóng vai hội thoại tự nhiên, câu ngắn. Trả lời ĐÚNG 4 dòng, không markdown:
@@ -1310,7 +1410,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.07-4';
+const APPV='2026.12.07-5';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('学中文 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
