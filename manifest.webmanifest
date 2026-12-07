@@ -1,0 +1,5 @@
+{
+ "name":"学中文 · Lộ trình HSK 3.0","short_name":"学中文","description":"Học tiếng Trung theo lộ trình HSK 3.0, dùng được khi không có mạng",
+ "lang":"vi","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#faf7f2","theme_color":"#b8322a",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]
+}
