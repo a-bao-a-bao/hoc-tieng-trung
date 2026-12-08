@@ -185,8 +185,8 @@ function mountW(){const el=$('#hw');if(!el||!it||!it.zh)return;const SZ=Math.max
  const fb=()=>{hw=null;el.innerHTML=`<div class="padw" style="margin:0;height:100%"><div class="gh" style="font-size:200px">${esc(ch)}</div><canvas id="pad" style="height:100%"></canvas></div>`;initPad()};
  if(S.wm!='quiz')brush(el,ch);else if(window.HanziWriter){try{hw=HanziWriter.create(el,ch,{width:SZ,height:SZ,padding:20,strokeColor:cv('--hws'),radicalColor:cv('--hwr'),highlightColor:cv('--hwr'),outlineColor:cv('--bd'),drawingColor:cv('--hws'),drawingWidth:12,showOutline:true,strokeAnimationSpeed:1.1,delayBetweenStrokes:350,charDataLoader:CL,onLoadCharDataError:()=>{hw=null;kaiAnim(el,ch,'',mountW)}});hzLoop(hw,el);CL(ch,d=>hzNums(el,d,SZ,20),()=>{})}catch(e){hw=null;kaiAnim(el,ch,'',mountW)}}else HWL(()=>mountW(),()=>kaiAnim(el,ch,'',mountW));
  info(ch).then(j=>{const e=$('#winfo');if(e&&it&&[...hz(it.zh)][wc]==ch){e.className='';e.innerHTML=infoHTML(ch,j)}})}
-function vWrite2(){const W=it&&it.zh?[...hz(it.zh)]:[];
- return `${ltBar()}<div class="card"><div class="row"><input class="grow" id="wq" placeholder="Nhập chữ Hán để tra, ví dụ 汉字"><button data-a="wgo" class="on">Tra</button><button data-a="nx">Từ trong sổ</button></div>
+function vWrite2(emb){const W=it&&it.zh?[...hz(it.zh)]:[];
+ return `${emb?'':ltBar()}<div class="card" ${emb?'id="wpr" style="border-color:var(--ac)"':''}>${emb?`<div class="row"><b>✍ Luyện viết ngay tại đây</b><span class="mut">${esc(it.zh.length>12?it.zh.slice(0,12)+'…':it.zh)}</span><span style="margin-left:auto"></span><button data-a="Xwpc">Đóng</button></div>`:`<div class="row"><input class="grow" id="wq" placeholder="Nhập chữ Hán để tra, ví dụ 汉字"><button data-a="wgo" class="on">Tra</button><button data-a="nx">Từ trong sổ</button></div>`}
  ${W.length?`<div class="row" style="margin-top:10px"><button class="chip ${S.wm!='quiz'?'on':''}" data-a="wmode" data-m="brush">✒ Viết tự do (bút lông)</button><button class="chip ${S.wm=='quiz'?'on':''}" data-a="wmode" data-m="quiz">Học nét theo thứ tự</button></div><div class="tabs">${W.map((c,i)=>`<button class="tb ${i==wc?'on':''}" data-a="wtab" data-i="${i}">${esc(c)}${S.wk[c]?' ✓':''}</button>`).join('')}</div>
  <div class="hwb"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><div id="hw"></div>${S.wm=='quiz'?'<button class="rp" data-a="replay" title="Tạm dừng">⏸</button>':''}</div>
  <div id="winfo" class="mut">Đang lấy thông tin…</div><div id="wact">${wact(W)}</div>`:(itBox()||'<p class="mut">Nhập chữ Hán để tra, hoặc thêm từ vào tab Từ vựng.</p>')}</div>`}
@@ -1535,6 +1535,7 @@ function qfH(a){if(a=='Xqfgo'){const e=$('#fq');if(e){S.fq=e.value.trim();save()
 /* ===== Quay lại theo cấp bậc ===== */
 const SECHEAD={learn:'les',prac:'plist',dic:'dic'};
 function goUp(){
+ if(tab=='rad'&&WZ.pw){WZ.pw=0;return 1}
  if(tab=='yr'&&YX.run){YX.run=null;return 1}
  if((tab=='yc'||(tab=='yf'&&YF.ty=='wd'))&&WP.run){WP.run=null;return 1}
  if(tab=='yf'&&YF.run){YF.run=null;return 1}
@@ -1639,7 +1640,7 @@ async function xH(a,d,b){
  else if(a=='Xro'){RD.o=+d.n;RD.vi=0;show();if(RD.o){const e=$('#view');e&&e.scrollIntoView&&0;window.scrollTo(0,0)}}
  else if(a=='Xrv'){RD.vi=+d.i;show()}
  else if(a=='Xrk'){const D=rdone();if(D[d.n])delete D[d.n];else D[d.n]=1;if(d.p)D[d.n]=1;save();show()}
- else if(a=='Xrw'){S.rw=S.rw||{};S.rw[d.n]=1;save();const r=RAD.find(x=>x.n==d.n);sec='prac';tab='write';queue=[];LT=null;S.wm='quiz';it={zh:d.c,py:r?r.py:'',vi:r?'Bộ '+r.hv+': '+r.vi:'',cid:0};wc=0;show()}
+ else if(a=='Xrw'){S.rw=S.rw||{};S.rw[d.n]=1;save();const r=RAD.find(x=>x.n==d.n);sec='learn';tab='rad';WZ.sub='rad';WZ.pw=1;queue=[];LT=null;P=null;S.wm='quiz';it={zh:d.c,py:r?r.py:'',vi:r?'Bộ '+r.hv+': '+r.vi:'',cid:0};wc=0;show();wpScroll()}
  else if(a=='Xrq'){if(RQ.a>=0)return;RQ.a=+d.i;show()}
  else if(a=='Xrn'){rqNew();show()}
  else if(a=='Xrx'){const r=RAD.find(x=>x.n==d.n);b.disabled=true;b.textContent='Đang hỏi AI…';
@@ -1651,10 +1652,10 @@ document.addEventListener('input',e=>{if(e.target.id=='rq'){RD.q=e.target.value;
 const pathBar=()=>false?`<div class="card"><div class="row"><b>Lộ trình học</b><span style="margin-left:auto"></span><button class="chip ${tab=='les'?'on':''}" data-a="tab" data-t="les">HSK 3.0</button><button class="chip ${tab=='road'?'on':''}" data-a="tab" data-t="road">Tiến độ HSK</button></div></div>`:'';
 const HZC={1:"爱八爸吧白百班半包杯本边便病不菜茶常唱超车吃出穿床打大蛋到道得的弟第点电东都读对多儿二饭房飞非分服高哥歌个给工公狗关贵国果还孩汉好号喝和很后候话欢回会火机鸡几家间见件叫姐今九觉开看可客课口块来老了冷里两亮零六妈吗买卖忙猫么没妹们米面名明哪那奶男脑呢能你年您牛女朋漂苹七期起气千前钱请去热人认日三商上少谁什生师十时识士市事视是手书水睡说司四岁他它她太题天条听同外玩晚喂文问我五午西息习喜系下先现想小校些写谢新星兴休学雪样要也一衣医宜以椅影友有雨语元院月再在早怎找这真正知只中钟住桌子字租昨作坐做",2:"啊帮备比笔表别步场词次从错但地等店懂动啡夫告跟馆过黑红花画坏己记交教介进近经睛酒就咖考裤快篮乐累离留楼路旅绿慢每门拿鸟旁跑票妻情晴球然让肉色绍身始试室舒思送诉虽所疼踢体跳铁头完万网往忘望为位舞希洗笑姓颜眼药爷已意因阴泳游右鱼远运站长丈周着准自走足最左",3:"阿矮安把般搬板办饱报北被必变遍宾冰才参草层查差尝衬成城迟持初除楚处船春聪答带担单当灯典调定丢冬短段锻朵饿而耳发法方放风封附复该概感干刚糕根更共故顾瓜刮怪惯海害合河乎护化环换黄婚活或激级极急季绩加假坚检简健讲蕉角饺脚较接街节结解界借斤净静境久旧居句据决卡康渴刻空哭筷矿蓝礼李理力历脸练炼凉辆聊料邻凌马码满毛冒末目南难努爬怕拍盘胖啤片平瓶其奇骑汽铅且轻清秋求区趣全泉裙容如赛伞扫沙山衫烧勺声实史世适收受瘦叔束树数刷双算糖特梯提甜挺突图腿碗卫闻屋务物戏夏鲜相香箱响向像鞋心信行熊须需选牙言演羊阳养业页姨议易音银饮应迎用邮又于羽育遇园员愿越咱脏澡择展张照者直纸终种重主助注总嘴",4:"按案傲巴败棒保抱背倍笨鼻毕标饼并播博膊部擦猜材彩餐操厕察产厂晨诚乘程厨础窗吹此粗村存达待袋戴弹刀导倒登低底递掉订堵肚度断队顿尔翻烦反费份奋丰否肤符幅福父付负傅富改赶敢钢膏胳格各功供购够估姑鼓挂观管光广逛规咳寒喊汗航何盒贺厚呼忽虎互户划怀悔伙货获圾积基及即籍计纪技际济既继寄价减建键江将奖降郊骄巾金仅尽紧禁京惊精景警竞竟镜究举拒具剧距聚绝烤科棵克肯恐苦况困垃拉辣懒浪厉丽励利例俩连联谅量列林龄另流乱论落律虑麻馒漫帽貌美梦迷密免秒民命默母慕耐恼闹内嗯娘农弄暖偶排牌判乓陪批皮脾篇频品聘乒评泼破葡普戚弃签歉强敲桥巧切亲琴青庆取缺却确染扰任扔仍入散森伤稍社摄申深甚省剩失拾食使氏示式柿释匙首授售输熟暑术帅顺硕死松嗽速塑酸随孙台抬态谈汤躺趟萄讨套堂填厅庭停通童桶痛土推脱袜危微围味温污无误吸悉惜细咸险线羡乡详项象消效辛醒幸性兄修羞秀许序续血压亚烟严研盐厌验扬洋邀钥叶夜疑艺忆译谊引印赢永勇优幽尤由油愉与预原约阅云允杂仔暂则责增章账招折针争整证之支汁值职植止址指至志质众洲祝著专转赚装资族组尊座",5:"哎唉暗熬版扮伴膀傍薄宝暴贝彼币闭避拨玻补布裁采藏册测曾叉插拆倡朝吵炒彻沉称承橙池尺齿翅冲充虫宠抽丑臭触传创辞刺促催措代胆旦淡挡档蹈敌蝶冻洞斗豆独堆吨盾躲乏罚番繁返泛范防仿访肥纷疯扶佛府腐妇副盖搞革隔恭贡沟构古固冠瑰柜滚锅裹哈含憾衡猴胡湖蝴糊华滑缓灰挥恢汇惠慧祸肌疾集辑挤迹佳嘉甲驾架艰捡剪荐渐践浆浇阶届谨敬救局橘巨捐卷军均靠颗控扣库宽款狂亏昆扩括览郎劳姥泪类厘梨璃立恋良粮疗烈临灵铃领令浏龙漏陆录碌逻络率骂矛玫媒魅秘眠描敏摸模陌漠某木幕奈念浓哦欧派培赔配盆碰匹骗拼凭屏婆齐企器浅欠墙抢悄茄勤穷曲趋权劝群燃绕忍荣软润弱洒傻厦晒删扇善擅赏蛇舍设伸神慎升胜诗施湿石驶似势饰守殊蔬属鼠述摔税私搜俗肃素宿碎损缩索锁桃替挑贴统投途兔团退拖弯威违唯维伟尾未胃慰稳卧握伍武雾夕析席闲显县限献厢享橡销肖协胁斜欣形型虚绪宣寻询训迅押鸭呀延沿腰摇咬依移遗乙亿义益营映硬拥悠犹幼余娱玉域喻寓豫圆源怨载赞糟造赠炸摘窄占战涨掌召哲珍诊阵震征挣政织执制治致智置猪竹逐煮筑抓状撞追咨姿紫综阻醉遵",6:"碍岸昂拔摆拜榜胞爆悲辈奔逼壁臂编兵脖捕财踩残仓侧策柴肠偿畅抄嘲潮撤臣尘趁撑呈惩崇愁筹储串闯垂纯瓷匆醋脆寸挫搭呆贷耽诞岛稻德滴抵帝吊钓跌顶栋逗督毒渡端蹲夺额恶帆凡犯妨肪肺氛粉愤峰蜂奉浮辅赋覆尬肝尴岗港稿割攻宫巩孤股骨拐官贯罐归龟轨跪棍涵罕旱毫豪耗核嘿痕狠恨横宏虹洪壶幻患皇绘混惑击饥吉寂夹嫁稼尖肩监兼剑鉴箭酱胶椒焦杰洁捷截戒劲井颈径纠舅菊矩俱惧菌刊砍抗枯酷夸馈阔啦赖兰拦栏烂狼廊朗牢雷粒怜链梁晾劣淋笼露轮履略蚂嘛埋迈麦盲贸眉梅煤弥蜜棉勉妙灭摩寞纳泥拟扭怒诺盼庞抛泡佩喷捧披疲飘贫坡迫扑朴铺欺棋旗启恰牵谦潜枪腔瞧倾屈渠娶圈券壤绒融柔撒塞嗓丧杀刹鲨筛闪尚舌射涉审甥盛狮寿薯竖漱衰瞬艘塔踏汰坛探碳烫掏逃淘添田铜筒偷透徒吐吞托挖娃哇歪顽亡王委谓沃乌晰媳吓嫌陷祥宵歇谐携械薪胸雄袖叙蓄旋旬循讯讶淹炎艳宴央仰氧痒遥野液仪蚁异抑疫姻隐英婴颖涌忧予浴欲裕誉援跃晕匀孕灾遭噪燥扎宅粘崭仗障枕镇睁症枝脂侄殖秩肿州粥骤珠株诸砖妆庄壮椎捉棕踪粽奏祖钻罪",7:"哀挨癌蔼艾隘暧凹奥扒叭芭疤靶坝罢霸掰柏扳颁斑拌绊瓣绑谤磅煲褒雹堡豹卑碑狈惫焙崩绷迸蹦鄙庇毙痹碧蔽弊鞭贬扁辨辩辫飙憋彬滨缤濒丙秉柄波剥伯驳勃舶搏簸卜哺怖睬惭惨灿璨苍沧舱糙嘈槽蹭岔诧掺搀馋禅缠铲阐颤昌猖敞钞巢扯澈辰陈澄逞秤痴弛驰侈耻斥赤憧仇绸畴酬稠瞅锄橱畜矗揣踹川喘幢炊捶锤唇淳醇蠢戳绰疵慈磁雌伺赐囱葱丛凑簇窜摧璀悴粹翠搓磋瘩歹逮怠丹惮党荡叨捣祷盗悼蹬凳瞪堤迪涤笛嘀蒂缔颠巅甸垫淀惦奠殿刁叼凋雕爹迭谍叠碟丁叮盯钉鼎董兜抖陡赌睹杜妒兑敦盹炖钝哆舵堕惰讹鹅厄遏噩鳄恩饵伐阀贩坊芳纺绯匪诽废沸芬吩坟焚粪锋逢讽凤缝孵敷伏俘袱辐抚斧俯咐赴腹缚丐钙溉甘杆竿纲缸杠戈疙鸽搁阁骼耕耿哽弓躬拱勾钩苟咕菇辜谷雇寡卦乖棺灌闺诡鬼桂骇酣憨函捍撼瀚夯浩呵禾阂荷赫鹤哼恒轰哄烘弘喉吼狐唬哗猾徊槐唤焕痪荒慌凰煌恍晃谎辉徽毁卉讳贿秽昏荤浑魂豁霍讥缉畸稽汲棘嫉脊忌剂祭暨颊贾奸歼煎拣柬俭贱舰溅姜僵疆桨匠娇跤礁侥狡绞矫搅缴轿酵皆揭劫竭诫津筋锦晋浸茎荆晶兢鲸阱憬窘揪灸拘鞠咀沮炬倦诀抉倔掘崛嚼君钧俊峻骏竣凯慨楷勘堪坎侃槛慷扛苛磕壳坷垦恳啃坑吭孔抠窟垮挎跨筐旷框眶窥魁溃愧捆廓喇腊蜡睐婪澜揽缆滥捞唠涝酪勒垒磊蕾棱愣狸黎鲤吏隶莉莅帘莲廉敛辽僚寥潦咧猎裂拎麟吝赁陵聆岭溜瘤柳遛咙胧聋隆窿拢垄搂陋炉卤虏鲁赂鹿孪卵抡伦啰罗萝螺裸侣屡缕滤掠脉蛮瞒蔓芒氓茫莽髦茂枚霉昧寐媚闷萌蒙盟朦猛眯谜觅泌绵缅腼苗瞄渺藐庙蔑鸣铭谬膜磨蘑魔抹茉沫莫墨谋牡亩拇姆沐牧募墓睦暮呐乃囊挠馁嫩逆匿腻溺黏撵酿尿捏宁拧凝泞纽钮奴虐挪殴呕趴帕徘湃攀叛畔螃刨袍炮胚沛抨烹棚蓬鹏澎篷膨劈屁辟媲僻譬偏撇坪萍泊颇粕魄剖仆菩谱瀑曝沏栖凄漆蹊歧祈崎乞岂迄泣契砌掐洽迁虔遣谴嵌呛跷侨憔俏峭窍翘撬怯窃惬锲钦侵禽寝擎顷丘囚岖驱躯诠拳犬瘸雀攘嚷饶惹仁韧饪溶冗揉乳辱锐瑞若萨桑骚嫂涩啬僧纱煽膳赡裳捎梢哨奢慑呻绅肾渗牲绳圣尸蚀矢屎侍逝嗜誓兽抒枢梳疏赎署曙恕墅耍甩拴涮霜爽烁丝撕寺祀饲肆怂耸讼诵颂苏酥溯蒜髓隧邃唆梭嗦琐塌拓蹋胎泰贪摊滩瘫痰潭坦毯叹炭唐塘膛倘淌涛滔陶腾藤剔屉剃涕惕嚏腆舔眺帖廷亭艇捅凸秃涂屠颓豚臀驮妥椭唾蛙瓦湾丸挽惋婉腕汪枉妄旺帷伪纬萎畏蔚瘟纹蚊吻紊翁涡窝幄呜诬侮捂兀勿悟晤昔牺奚稀犀锡溪熙熄膝嬉袭徙隙虾瞎侠峡狭瑕辖霞仙纤掀贤弦衔宪馅镶翔巷萧潇嚣淆晓孝啸邪挟泄泻卸屑懈蟹芯馨衅猩腥刑凶汹朽绣锈嗅吁墟徐旭恤酗絮婿喧暄玄悬炫削靴穴勋熏巡汛驯逊丫鸦芽崖涯哑雅揠岩阎檐衍掩咽雁焰燕殃秧杨漾妖肴窑谣耀椰冶夷怡"};
 const HZN={1:246,2:125,3:284,4:441,5:431,6:413,7:1148};
-const WZ={sub:'rad',lv:1,o:'',f:0,s:-1,busy:0,err:''};
+const WZ={pw:0,sub:'rad',lv:1,o:'',f:0,s:-1,busy:0,err:''};
 const zdone=()=>S.zd||(S.zd={});
 const zch=l=>[...HZC[l]];
-function vWr(){return `<div class="card"><div class="row"><b>Viết</b><span style="margin-left:auto"></span><button class="chip ${WZ.sub=='rad'?'on':''}" data-a="Xwm" data-m="rad">Bộ thủ</button><button class="chip ${WZ.sub=='hz'?'on':''}" data-a="Xwm" data-m="hz">Chữ Hán theo HSK</button></div></div>`+(WZ.sub=='rad'?vRad():vHz())}
+function vWr(){return `<div class="card"><div class="row"><b>Viết</b><span style="margin-left:auto"></span><button class="chip ${WZ.sub=='rad'?'on':''}" data-a="Xwm" data-m="rad">Bộ thủ</button><button class="chip ${WZ.sub=='hz'?'on':''}" data-a="Xwm" data-m="hz">Chữ Hán theo HSK</button></div></div>`+(WZ.sub=='rad'?vRad():vHz())+(WZ.pw&&it&&it.zh?vWrite2(1):'')}
 const ZS=8;
 let _exm=null;const exmap=()=>{if(_exm)return _exm;_exm={};RAD.forEach(r=>{[r.c,...r.v,...r.ex].forEach(x=>{[...String(x)].forEach(ch=>{if(!(ch in _exm))_exm[ch]=r.n})})});return _exm};
 const cradical=c=>{const m=S.cr&&S.cr[c];return m?RAD.find(r=>r.n==m):RAD.find(r=>r.n==exmap()[c])};
@@ -1692,12 +1693,14 @@ function vHz(){const D=zdone(),lv=WZ.lv,cs=zch(lv),dn=cs.filter(c=>D[c]).length,
  <div class="card"><div class="row"><b>${lv==7?'HSK 7-9':'HSK '+lv}</b><span class="mut">${dn}/${tot} chữ đã viết được · tích lũy đến cấp này: ${cum} chữ</span></div><div class="bar"><i style="width:${Math.round(dn/tot*100)}%"></i></div>
  ${lv==7?`<p class="mut" style="margin:4px 0 0">Hiện app có ${cs.length}/${tot} chữ của nhóm này; khoảng ${tot-cs.length} chữ cuối bảng (vần y, z) em chưa tải được và sẽ bổ sung sau.</p>`:''}</div>${det}${body}`}
 function zmount(){const el=$('#zhw');if(!el)return;const c=el.dataset.c;if(c)hzAnim(el,c,'');const e=$('#zinf');if(e){e.textContent='Đang lấy thông tin…';info(c).then(j=>{const x=$('#zinf');if(x&&x.dataset.c==c)x.innerHTML=infoHTML(c,j)}).catch(()=>{})}}
+function wpScroll(){setTimeout(()=>{const e=document.getElementById('wpr');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 function xW(a,d,b){
  if(a=='Xwm'){WZ.sub=d.m;show()}
  else if(a=='Xwl'){WZ.lv=+d.l;WZ.o='';WZ.s=-1;WZ.err='';show()}
  else if(a=='Xwo'){WZ.o=d.c||'';show();if(WZ.o)window.scrollTo(0,0)}
  else if(a=='Xwk'){const D=zdone();if(D[d.c])delete D[d.c];else D[d.c]=1;save();show()}
- else if(a=='Xww'){sec='prac';tab='write';queue=[];LT=null;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};{const W=[...hz(d.c)],i=W.findIndex(c=>!S.wk[c]);wc=i<0?0:i}show()}
+ else if(a=='Xww'){sec='learn';tab='rad';WZ.pw=1;if(WZ.sub!='hz'&&WZ.sub!='rad')WZ.sub='hz';queue=[];LT=null;P=null;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};{const W=[...hz(d.c)],i=W.findIndex(c=>!S.wk[c]);wc=i<0?0:i}show();wpScroll()}
+ else if(a=='Xwpc'){WZ.pw=0;show()}
  else if(a=='Xwd'){WZ.sub='rad';RD.m='list';RD.o=+d.n;RD.vi=0;show();window.scrollTo(0,0)}
  else if(a=='Xwb'){WZ.s=-1;WZ.o='';show()}
  else if(a=='Xwa'){const D=zdone();zplan(WZ.lv)[+d.s].forEach(c=>D[c]=1);save();show()}
@@ -1713,7 +1716,7 @@ function show(){$('#nav').innerHTML=[['learn','Học'],['prac','Luyện tập'],
  if((tab=='speak'||tab=='free')&&CHT!=tab){CHT=tab;if(!LT){msgs=[];pend='';busy=false}}
  if(tab=='yr')YX.m='rad';else if(tab=='yc')YX.m='chr';if(tab=='yc'||tab=='yf'){const fx=tab=='yf'?1:0;if(WP.fx!==fx){WP.fx=fx;WP.run=null;WP.ty=fx?'wd':'all'}if(fx&&YF.ty=='wd')WP.ty='wd'}
  $('#view').innerHTML=pathBar()+{yr:vYx,yc:vYx,yf:vYf,pho:vPho,rad:vWr,rprac:vRprac,road:vRoad,track:vTrack,vocab:vVocab,vex:vVex,yx:vYx,speak:vSpeak,hs:()=>vHub('hs'),hl:()=>vHub('hl'),hw:()=>vHub('hw'),echo:vEcho,lpick:vLpick,free:vFree,write:vWrite2,les:vLes,test:vTest,dic:vDic,off:vOff,plist:vPlist,dict:vDict,shadow:vShadow}[tab]();if(tab=='speak'||tab=='free'){paint();if(tab=='speak'&&!msgs.length)start()}
- if(tab=='pho')phMount();if(tab=='rad'){if(WZ.sub=='rad')rmount();else zmount()}if(tab=='write')mountW();if(tab=='yr'||tab=='yc')yxMount();if(tab=='yf')yfMount();if(tab=='test')tmr();if(tab=='dic'&&D.t=='c'&&D.r.c)dmount();wimMount();if(tab=='off')offMount();if((tab=='les'||tab=='plist')&&LI&&!S.les[LI]&&GEN!=LI&&GERR!=LI)gen();if(['write','dict','shadow','echo'].includes(tab)&&!it&&!ld)nextIt()}
+ if(tab=='pho')phMount();if(tab=='rad'){if(WZ.sub=='rad')rmount();else zmount()}if(tab=='write'||(tab=='rad'&&WZ.pw&&it&&it.zh))mountW();if(tab=='yr'||tab=='yc')yxMount();if(tab=='yf')yfMount();if(tab=='test')tmr();if(tab=='dic'&&D.t=='c'&&D.r.c)dmount();wimMount();if(tab=='off')offMount();if((tab=='les'||tab=='plist')&&LI&&!S.les[LI]&&GEN!=LI&&GERR!=LI)gen();if(['write','dict','shadow','echo'].includes(tab)&&!it&&!ld)nextIt()}
 
 function sys(){if(tab=='free')return `Bạn là một người bản ngữ Trung Quốc nói tiếng phổ thông (普通话) giọng chuẩn tự nhiên, đang trò chuyện tự do với một học viên người Việt trình độ khoảng HSK ${S.tl}. Yêu cầu của học viên về cuộc trò chuyện (vai, chủ đề, phong cách): "${S.fq||'trò chuyện thân mật về đời sống hằng ngày'}". Hãy đóng đúng vai và chủ đề đó, nói tự nhiên như người bản ngữ nhưng đủ dễ hiểu với trình độ HSK ${S.tl} (từ khó thì giải thích ngắn). Đóng vai hội thoại tự nhiên, câu ngắn. Trả lời ĐÚNG 4 dòng, không markdown:\n中: <1-3 câu tiếng Trung, kết thúc bằng một câu để học viên tiếp tục>\n拼: <pinyin có dấu thanh của dòng 中>\n越: <dịch tiếng Việt của dòng 中>\n改: <nếu câu học viên vừa nói có lỗi: viết câu đúng và giải thích ngắn bằng tiếng Việt; nếu đúng: khen ngắn; ở lượt đầu tiên ghi "Bắt đầu nào!">`;
  return `Bạn là Lý 老师, giáo viên tiếng Trung phổ thông (普通话) giọng chuẩn Bắc Kinh, đang dạy một học viên người Việt trình độ HSK ${S.tl} theo chuẩn HSK 3.0. Chủ đề hôm nay: ${LT&&LT.name||TOP[S.topic]}. Chỉ dùng từ vựng và ngữ pháp trong phạm vi HSK ${S.tl} (tối đa 1 từ mới, có giải thích). Đóng vai hội thoại tự nhiên, câu ngắn. Trả lời ĐÚNG 4 dòng, không markdown:
@@ -1734,7 +1737,7 @@ function mic(){const i=$('#inp');base=i.value?i.value+' ':'';
  r.onresult=e=>{i.value=base+[...e.results].map(x=>x[0].transcript).join('')};r.start()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;let r=1;if(a=='gback'){upGo();return}if(a[0]=='X'){xH(a,d,b);return}
- if(a=='tab'){tab=d.t;queue=[];it=null;res='';LT=null;P=null;Q=null;HK=null}
+ if(a=='tab'){tab=d.t;WZ.pw=0;queue=[];it=null;res='';LT=null;P=null;Q=null;HK=null}
  else if(a=='quick'){[1,2].forEach(n=>{const x=g(n);x.w=LV[n-1][1];x.sk=[1,1,1,1,1,1]})}
  else if(a=='sk'){const x=g(+d.n);x.sk[+d.i]^=1}
  else if(a=='addlog'){const m=+$('#lm').value;if(m>0)S.log.push({d:day(0),m,t:$('#lt').value})}
@@ -1763,7 +1766,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='dfav'){const e=D.r.w.es[+d.i];S.df=S.df||[];const k=S.df.findIndex(x=>x.hz==e.hz);if(k>=0)S.df.splice(k,1);else S.df.unshift({hz:e.hz,py:e.py,m:fm(e)})}
  else if(a=='dunfav'){S.df.splice(+d.i,1)}
  else if(a=='dadd'){const e=D.r.w.es[+d.i];if(!S.cards.some(c=>c.h==e.hz))S.cards.push({id:Date.now()+S.cards.length,h:e.hz,p:e.py,m:fm(e),lv:+(/\d+/.exec(e.lv||'')||[3])[0],box:0,due:'0'})}
- else if(a=='dch'){r=0;hzToggle()}else if(a=='dci'){D.ci=+d.i}else if(a=='dwrite'){sec='prac';tab='write';queue=[];S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};wc=0}
+ else if(a=='dch'){r=0;hzToggle()}else if(a=='dci'){D.ci=+d.i}else if(a=='dwrite'){sec='learn';tab='rad';WZ.sub='hz';WZ.pw=1;queue=[];P=null;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};wc=0;setTimeout(wpScroll,80)}
  else if(a=='dread'){r=0;const e=D.r.w.es[+d.i];sayQ([[e.hz,'zh-CN'],[fm(e),'vi-VN']])}
  else if(a=='sayvi'){r=0;say(d.t,null,'vi-VN')}
  else if(a=='sayq'){r=0;const q=Q?Q.qs[Q.i]:(T&&T.qs?T.qs[T.i]:null);if(q)sayq(q)}
@@ -1832,7 +1835,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.08-4';
+const APPV='2026.12.08-5';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
