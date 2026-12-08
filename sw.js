@@ -1,4 +1,4 @@
-const V='2026.12.08-6',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn';
+const V='2026.12.08-7',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const LIBS=['https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);await c.addAll(FILES);const d=await caches.open(CDN);await Promise.all(LIBS.map(u=>fetch(u).then(r=>r.ok&&d.put(u,r)).catch(()=>{})));self.skipWaiting()})())});
