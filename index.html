@@ -597,7 +597,7 @@ const dCh=()=>{const cs=D.r.c.cs||[];if(!cs.length)return '';const i=Math.min(D.
 const dTrans=t=>`<div class="card"><div class="zh">${esc(t.zh||'')} ${dsp(t.zh||'')}</div><div class="py">${esc(t.py||'')}</div>${t.tr&&t.tr!=t.zh?`<div class="mut">Phồn thể: ${esc(t.tr)}</div>`:''}<div style="margin-top:8px"><b>${esc(t.vi||'')}</b> <button class="ico" data-a="sayvi" data-t="${esc(t.vi||'')}">🔊 Việt</button></div>${t.note?`<p class="mut">${esc(t.note)}</p>`:''}</div>`;
 const dHome=()=>`<div class="card"><h2>Tra từ</h2><p class="mut">Gõ chữ Hán, pinyin hoặc tiếng Việt rồi bấm Tra. Chế độ Tự động nhận dạng chữ Hán hoặc pinyin để tra Trung–Việt, còn tiếng Việt thì tra Việt–Trung. Kết quả do giáo viên AI biên soạn nên hãy đối chiếu từ điển khác khi cần chính xác tuyệt đối.</p></div>`+((S.dh||[]).length?`<div class="card"><div class="row"><h2 style="margin:0">Tra gần đây</h2><button class="ico" data-a="dclr" style="margin-left:auto">Xóa</button></div><div class="row" style="margin-top:8px">${dchips(S.dh)}</div></div>`:'')+((S.df||[]).length?`<div class="card"><h2>Từ đã lưu ★</h2>${S.df.map((x,i)=>`<div class="row" style="margin:6px 0"><span style="font-size:20px">${esc(x.hz)}</span><span class="py">${esc(x.py)}</span><span style="flex:1">${esc(x.m||'')}</span>${dsp(x.hz)}<button class="ico" data-a="dsearch" data-t="${esc(x.hz)}">Tra</button><button class="ico" data-a="dunfav" data-i="${i}">✕</button></div>`).join('')}</div>`:'');
 function vDic(){setTimeout(sgDraw,0);const tb=[['w','Từ điển'],['c','Hán tự'],['x','Ví dụ'],['t','Dịch']].map(x=>`<button class="${D.t==x[0]?'on':''}" data-a="dtab" data-t="${x[0]}">${x[1]}</button>`).join('');
- const bar=`<div class="card">${D.t=='t'?'':`<div class="row"><input class="grow" id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.q)}" placeholder="Nhập chữ Hán, pinyin hoặc tiếng Việt…"><button data-a="dgo" class="on">Tra</button><button data-a="mic" data-tid="dq" data-l="zh-CN" data-f="dgo">🎤 中</button><button data-a="mic" data-tid="dq" data-l="vi-VN" data-f="dgo">🎤 Việt</button></div><div id="dsg" class="sg"></div>`}<div class="row" style="margin-top:${D.t=='t'?0:8}px">${Object.keys(DM).map(k=>`<button class="chip ${D.m==k?'on':''}" data-a="dmode" data-m="${k}">${DM[k]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><label class="mut"><input type="checkbox" id="dau" ${S.dauto?'checked':''}> Tự đọc kết quả</label><span class="mut" id="vst"></span></div></div>`;
+ const bar=`<div class="card">${D.t=='t'?'':`<div class="row"><input class="grow" id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(D.q)}" placeholder="Nhập chữ Hán, pinyin hoặc tiếng Việt…"><button data-a="dgo" class="on">Tra</button><button data-a="mic" data-tid="dq" data-l="zh-CN" data-f="dgo">🎤 Nói tiếng Trung</button><button data-a="mic" data-tid="dq" data-l="vi-VN" data-f="dgo">🎤 Nói tiếng Việt</button></div><div id="dsg" class="sg"></div>${diPanel()}<div class="mut" id="dimsg"></div>`}<div class="row" style="margin-top:${D.t=='t'?0:8}px">${Object.keys(DM).map(k=>`<button class="chip ${D.m==k?'on':''}" data-a="dmode" data-m="${k}">${DM[k]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><label class="mut"><input type="checkbox" id="dau" ${S.dauto?'checked':''}> Tự đọc kết quả</label><span class="mut" id="vst"></span></div></div>`;
  const er=`<div class="card">${D.err==2?whyAI():'Không xử lý được, hãy thử lại. '+(SE?'('+SE+')':'')}</div>`;let b;
  if(D.t=='t')b=`<div class="card"><textarea id="dtx" rows="4" style="width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px" placeholder="Nhập văn bản cần dịch (Trung ↔ Việt)…">${esc(D.tx||'')}</textarea><div class="row" style="margin-top:8px"><button class="on" data-a="dtrans">Dịch</button><button data-a="mic" data-tid="dtx" data-l="zh-CN" data-f="dtr">🎤 中</button><button data-a="mic" data-tid="dtx" data-l="vi-VN" data-f="dtr">🎤 Việt</button><span class="mut">Chiều dịch: ${DM[dmode(D.tx||'',D.m)]}</span></div></div>`+(D.busy?'<div class="card mut">Đang dịch…</div>':D.err?er:D.tt?dTrans(D.tt):'');
  else if(!D.q)b=dHome();
@@ -1495,6 +1495,48 @@ async function yfH(a,d,b){const q=YFq(),R=YF.run;let full=1;
  else if(a=='Xyfn'&&q){yfApply(q);if(R.i+1>=R.Q.length)R.done=1;else R.i++}
  if(full)show()}
 
+/* ===== Từ điển: tra bằng viết tay và bằng ảnh (dán, chụp, chọn file) ===== */
+const DI={hw:0,st:[],cand:[],busy:0,msg:'',ocr:''};
+const DIS=300;
+function diPanel(){if(!DI.hw)return `<div class="row" style="margin-top:8px"><button data-a="Xdihw">✍ Viết tay chữ Hán</button><label class="chip" style="cursor:pointer">📷 Chụp ảnh / chọn ảnh<input type="file" id="dif" accept="image/*" capture="environment" hidden></label><span class="mut">Hoặc dán ảnh (Ctrl+V) vào trang này.</span></div>${DI.msg?`<div class="mut" style="margin-top:6px">${DI.msg}</div>`:''}`;
+ return `<div class="card" style="margin-top:8px;border-color:var(--ac)"><div class="row"><b>✍ Viết tay chữ Hán</b><span class="mut">viết từng chữ vào ô, máy gợi ý chữ bên dưới</span><span style="margin-left:auto"></span><button data-a="Xdihw">Đóng</button></div>
+ <div class="hwb" style="max-width:320px"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><canvas id="dic" width="600" height="600" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
+ <div class="row" style="justify-content:center"><button data-a="Xdiu">↶ Hoàn tác</button><button data-a="Xdic">Xóa ô</button></div>
+ <div id="dicd" class="row" style="margin-top:8px">${DI.cand.map(c=>`<button class="on" style="font-size:26px" data-a="Xdip" data-c="${esc(c)}">${esc(c)}</button>`).join('')||`<span class="mut">${DI.busy?'Đang nhận dạng…':(DI.msg||'Chưa có gợi ý.')}</span>`}</div>
+ <p class="mut" style="margin:6px 0 0">Nhận dạng chữ viết tay cần kết nối internet. Bấm vào chữ đúng để thêm vào ô tra từ.</p></div>`}
+function diDraw(){const c=document.getElementById('dic');if(!c)return;const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,DIS,DIS);x.lineCap='round';x.lineJoin='round';x.lineWidth=7;x.strokeStyle=getComputedStyle(document.body).color||'#222';
+ for(const s of DI.st){x.beginPath();s.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(s.length==1)x.lineTo(s[0][0]+.1,s[0][1]);x.stroke()}}
+function diMount(){diDraw();const c=document.getElementById('dic');if(!c)return;let cur=null;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*DIS,(e.clientY-r.top)/r.height*DIS,Date.now()]};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(DI.t);cur=[pt(e)];DI.st.push(cur);diDraw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();cur.push(pt(e));diDraw()});
+ const end=()=>{if(!cur)return;cur=null;clearTimeout(DI.t);DI.t=setTimeout(diRec,650)};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+async function diRec(){if(!DI.st.length){DI.cand=[];diCand();return}
+ if(!ONL){DI.cand=[];DI.msg='📴 Cần kết nối internet để sử dụng: nhận dạng chữ viết tay.';needNet('Nhận dạng chữ viết tay');diCand();return}
+ DI.busy=1;DI.msg='';diCand();const t0=DI.st[0][0][2];
+ try{const ink=DI.st.map(s=>[s.map(p=>Math.round(p[0])),s.map(p=>Math.round(p[1])),s.map(p=>p[2]-t0)]);
+  const r=await fetch('https://inputtools.google.com/request?itc=zh-t-i0-handwrit&app=demopage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({options:'enable_pre_space',requests:[{writing_guide:{writing_area_width:DIS,writing_area_height:DIS},ink,language:'zh'}]})});
+  const j=await r.json();if(j[0]!='SUCCESS')throw new Error('fail');DI.cand=((j[1]&&j[1][0]&&j[1][0][1])||[]).filter(c=>hz(c)).slice(0,10);DI.msg=DI.cand.length?'':'Chưa nhận ra chữ nào, hãy viết rõ hơn.'}
+ catch(e){DI.cand=[];DI.msg='Không nhận dạng được lúc này (cần mạng và dịch vụ nhận dạng có thể bị chặn trong trang này). Anh vẫn có thể gõ chữ hoặc nói để tra.'}
+ DI.busy=0;diCand()}
+function diCand(){const e=document.getElementById('dicd');if(e)e.innerHTML=DI.cand.map(c=>`<button class="on" style="font-size:26px" data-a="Xdip" data-c="${esc(c)}">${esc(c)}</button>`).join('')||`<span class="mut">${DI.busy?'Đang nhận dạng…':(DI.msg||'Chưa có gợi ý.')}</span>`}
+let TSJ=null;
+async function diOcr(file){if(!file)return;if(!ONL){DI.msg='📴 Cần kết nối internet để sử dụng: nhận dạng chữ trong ảnh.';needNet('Nhận dạng chữ trong ảnh');show();return}
+ DI.msg='⏳ Đang đọc chữ trong ảnh… lần đầu có thể mất 30–60 giây vì phải tải dữ liệu nhận dạng tiếng Trung.';show();
+ try{if(!window.Tesseract){await new Promise((ok,bad)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';e.onload=ok;e.onerror=()=>bad(new Error('script'));document.head.appendChild(e)})}
+  const r=await Tesseract.recognize(file,'chi_sim',{langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/chi_sim/4.0.0_best_int',logger:m=>{if(m.status&&tab=='dic'){const e=document.querySelector('#dimsg');if(e)e.textContent='⏳ '+m.status+(m.progress?' '+Math.round(m.progress*100)+'%':'')}}});
+  const txt=hz(r.data.text);if(!txt){DI.msg='Không đọc được chữ Hán nào trong ảnh. Hãy chụp gần hơn, đủ sáng và thẳng chữ.';show();return}
+  DI.msg='';DI.ocr=txt;if(txt.length>8){D.t='t';D.tx=txt;D.tt=null;D.err=0;DI.msg='Đã đọc được đoạn chữ trong ảnh và đưa vào tab Dịch. Anh bấm Dịch, hoặc sửa lại chữ nếu máy đọc sai.'}else{D.q=txt;D.r={};D.t='w';dhist(txt);dload('w');DI.msg='Đã đọc từ ảnh: '+esc(txt)+'. Nếu chưa đúng, anh sửa trong ô tra từ.'}
+  show()}
+ catch(e){DI.msg='Không đọc được ảnh lúc này (cần mạng và dữ liệu nhận dạng có thể bị chặn trong trang này). Anh thử lại hoặc gõ chữ để tra.';show()}}
+document.addEventListener('change',e=>{if(e.target.id=='dif'){const f=e.target.files&&e.target.files[0];e.target.value='';diOcr(f)}});
+document.addEventListener('paste',e=>{if(tab!='dic')return;const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type&&x.type.startsWith('image/'));if(!it)return;e.preventDefault();diOcr(it.getAsFile())});
+function diH(a,d,b){let full=1;
+ if(a=='Xdihw'){DI.hw=DI.hw?0:1;DI.cand=[];DI.st=[]}
+ else if(a=='Xdiu'){DI.st.pop();diDraw();clearTimeout(DI.t);DI.t=setTimeout(diRec,300);full=0}
+ else if(a=='Xdic'){DI.st=[];DI.cand=[];diDraw();diCand();full=0}
+ else if(a=='Xdip'){const q=document.getElementById('dq');const v=(q?q.value:D.q||'')+d.c;D.q=v;if(q)q.value=v;DI.st=[];DI.cand=[];diDraw();diCand();full=0;if(q)q.focus();if(typeof sgRun=='function')sgRun()}
+ if(full)show()}
+
 /* ===== Nhóm mục: Luyện nói, Luyện nghe, Luyện viết ===== */
 const GRP={hs:['Luyện nói',['shadow','speak','free']],hl:['Luyện nghe',['dict','echo','lpick']],hw:['Luyện viết',['yr','yc','yf']]};
 const TNG={shadow:'Shadowing',speak:'Nói theo chủ đề HSK',free:'Nói tự do với AI',dict:'Nghe chép chính tả',echo:'Nghe câu và nhắc lại',lpick:'Nghe rồi chọn đáp án',yx:'Luyện bộ thủ và chữ',write:'Viết tự do',rprac:'Viết bộ thủ',yr:'Luyện viết bộ thủ',yc:'Luyện viết chữ Hán',yf:'Luyện viết tự do'};
@@ -1616,6 +1658,7 @@ async function xH(a,d,b){
  if(a.startsWith('Xqf'))return qfH(a,d,b);
  if(a.startsWith('Xyx'))return yxH(a,d,b);
  if(a.startsWith('Xyf'))return yfH(a,d,b);
+ if(a.startsWith('Xdi'))return diH(a,d,b);
  if(a.startsWith('Xvx'))return vxH(a,d,b);
  if(a.startsWith('Xw'))return xW(a,d,b);
  if(a=='Xbkx'){sbNow();const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),e=document.createElement('a');e.href=u;e.download='hoc-tieng-trung-sao-luu-'+day(0)+'.json';document.body.appendChild(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);netToast('Đã xuất file sao lưu.',3000);return}
@@ -1716,7 +1759,7 @@ function show(){$('#nav').innerHTML=[['learn','Học'],['prac','Luyện tập'],
  if((tab=='speak'||tab=='free')&&CHT!=tab){CHT=tab;if(!LT){msgs=[];pend='';busy=false}}
  if(tab=='yr')YX.m='rad';else if(tab=='yc')YX.m='chr';if(tab=='yc'||tab=='yf'){const fx=tab=='yf'?1:0;if(WP.fx!==fx){WP.fx=fx;WP.run=null;WP.ty=fx?'wd':'all'}if(fx&&YF.ty=='wd')WP.ty='wd'}
  $('#view').innerHTML=pathBar()+{yr:vYx,yc:vYx,yf:vYf,pho:vPho,rad:vWr,rprac:vRprac,road:vRoad,track:vTrack,vocab:vVocab,vex:vVex,yx:vYx,speak:vSpeak,hs:()=>vHub('hs'),hl:()=>vHub('hl'),hw:()=>vHub('hw'),echo:vEcho,lpick:vLpick,free:vFree,write:vWrite2,les:vLes,test:vTest,dic:vDic,off:vOff,plist:vPlist,dict:vDict,shadow:vShadow}[tab]();if(tab=='speak'||tab=='free'){paint();if(tab=='speak'&&!msgs.length)start()}
- if(tab=='pho')phMount();if(tab=='rad'){if(WZ.sub=='rad')rmount();else zmount()}if(tab=='write'||(tab=='rad'&&WZ.pw&&it&&it.zh))mountW();if(tab=='yr'||tab=='yc')yxMount();if(tab=='yf')yfMount();if(tab=='test')tmr();if(tab=='dic'&&D.t=='c'&&D.r.c)dmount();wimMount();if(tab=='off')offMount();if((tab=='les'||tab=='plist')&&LI&&!S.les[LI]&&GEN!=LI&&GERR!=LI)gen();if(['write','dict','shadow','echo'].includes(tab)&&!it&&!ld)nextIt()}
+ if(tab=='pho')phMount();if(tab=='rad'){if(WZ.sub=='rad')rmount();else zmount()}if(tab=='write'||(tab=='rad'&&WZ.pw&&it&&it.zh))mountW();if(tab=='yr'||tab=='yc')yxMount();if(tab=='yf')yfMount();if(tab=='dic'&&DI.hw)diMount();if(tab=='test')tmr();if(tab=='dic'&&D.t=='c'&&D.r.c)dmount();wimMount();if(tab=='off')offMount();if((tab=='les'||tab=='plist')&&LI&&!S.les[LI]&&GEN!=LI&&GERR!=LI)gen();if(['write','dict','shadow','echo'].includes(tab)&&!it&&!ld)nextIt()}
 
 function sys(){if(tab=='free')return `Bạn là một người bản ngữ Trung Quốc nói tiếng phổ thông (普通话) giọng chuẩn tự nhiên, đang trò chuyện tự do với một học viên người Việt trình độ khoảng HSK ${S.tl}. Yêu cầu của học viên về cuộc trò chuyện (vai, chủ đề, phong cách): "${S.fq||'trò chuyện thân mật về đời sống hằng ngày'}". Hãy đóng đúng vai và chủ đề đó, nói tự nhiên như người bản ngữ nhưng đủ dễ hiểu với trình độ HSK ${S.tl} (từ khó thì giải thích ngắn). Đóng vai hội thoại tự nhiên, câu ngắn. Trả lời ĐÚNG 4 dòng, không markdown:\n中: <1-3 câu tiếng Trung, kết thúc bằng một câu để học viên tiếp tục>\n拼: <pinyin có dấu thanh của dòng 中>\n越: <dịch tiếng Việt của dòng 中>\n改: <nếu câu học viên vừa nói có lỗi: viết câu đúng và giải thích ngắn bằng tiếng Việt; nếu đúng: khen ngắn; ở lượt đầu tiên ghi "Bắt đầu nào!">`;
  return `Bạn là Lý 老师, giáo viên tiếng Trung phổ thông (普通话) giọng chuẩn Bắc Kinh, đang dạy một học viên người Việt trình độ HSK ${S.tl} theo chuẩn HSK 3.0. Chủ đề hôm nay: ${LT&&LT.name||TOP[S.topic]}. Chỉ dùng từ vựng và ngữ pháp trong phạm vi HSK ${S.tl} (tối đa 1 từ mới, có giải thích). Đóng vai hội thoại tự nhiên, câu ngắn. Trả lời ĐÚNG 4 dòng, không markdown:
@@ -1835,7 +1878,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.08-5';
+const APPV='2026.12.08-6';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
