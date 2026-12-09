@@ -11267,7 +11267,7 @@ function ltHas(c){if(!c)return false;const M=ltAll();return Object.keys(M).some(
 function ltRads(cs){const o=[];cs.forEach(c=>{const r=cradical(c);if(r&&!o.includes(r))o.push(r)});return o.sort((a,b)=>rrank(a.n)-rrank(b.n))}
 function ltBars(M,D,lv){const U=l=>[...new Set(Object.keys(M).filter(id=>M[id].l==l).flatMap(id=>M[id].cs))],bar=(t,d,n,x)=>`<div style="margin-top:12px"><div class="row"><b>${t}</b><span class="mut">${d}/${n} chữ đã viết được${x||''}</span></div><div class="bar"><i style="width:${n?Math.round(d/n*100):0}%"></i></div></div>`;
  const u=U(lv),cu=[...new Set([1,2,3,4,5,6,7].filter(l=>l<=lv).flatMap(U))],al=[...new Set([1,2,3,4,5,6].flatMap(U))];
- return (u.length?bar(lv==7?'HSK 7-9':'HSK '+lv,u.filter(c=>D[c]).length,u.length,lv>1?` · tích lũy đến cấp này: ${cu.length} chữ`:''):'')+bar('Tổng cả lộ trình HSK 1–6',al.filter(c=>D[c]).length,al.length)}
+ return bar('Tiến trình học chữ',al.filter(c=>D[c]).length,al.length)}
 function vLt(){const M=ltAll(),D=zdone(),rdn=rdone(),lv=WZ.tl,ids=Object.keys(M).filter(id=>M[id].l==lv);
  const chips=[1,2,3,4,5,6,7].map(l=>{const A=Object.keys(M).filter(id=>M[id].l==l),u=[...new Set(A.flatMap(id=>M[id].cs))],d=u.filter(c=>D[c]).length;return `<button class="chip ${lv==l?'on':''}" data-a="Xtl" data-l="${l}">${l==7?'HSK 7-9':'HSK '+l} <span style="opacity:.75">${u.length?d+'/'+u.length:'–'}</span></button>`}).join('');
  const head=`<div class="card"><h2>Chữ Hán theo lộ trình HSK 3.0</h2><div class="row">${chips}</div><p class="mut" style="margin:8px 0 0">Học viết bộ thủ và chữ Hán theo từng bài của lộ trình HSK 3.0 ở mục Học. Chữ và bộ thủ anh đã học trước đây đều được giữ và tính ở đây.</p>${ltBars(M,D,lv)}</div>`;
@@ -11475,7 +11475,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.10-02';
+const APPV='2026.12.10-03';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
