@@ -111,9 +111,13 @@ function vVocab(){
  <div class="card"><h2>Danh sách (${S.cards.length})</h2><ul>${S.cards.map(c=>`<li>${esc(c.h)} <span class="py">${esc(c.p)}</span> – ${esc(c.m)} <span class="mut">HSK${c.lv} · mức ${c.box}</span> <button class="ico" data-a="say" data-t="${esc(c.h)}">🔊</button> <button class="ico" data-a="delc" data-id="${c.id}">✕</button></li>`).join('')}</ul></div>`}
 
 const allV=()=>'speechSynthesis' in window?speechSynthesis.getVoices():[];
-const zhV=()=>allV().filter(v=>/^(zh|cmn)/i.test(v.lang)).sort((a,b)=>(/zh[-_]CN|cmn/i.test(b.lang)?1:0)-(/zh[-_]CN|cmn/i.test(a.lang)?1:0));
+const VBAD=/liaoning|shaanxi|xiaobei|xiaoni|cantonese|hong ?kong|taiwan|hanhan|meijia|mei-jia|sinji|sin-ji|hsiao|yunjhe|hiujaai|wanlung|yating|zh[-_](HK|TW)|yue/i;
+const VRANK=[[/yunyang/i,44],[/xiaoxiao/i,46],[/yunxi\b|yunxi /i,42],[/xiaoyi/i,40],[/yunjian/i,38],[/yunxia/i,36],[/yunhao|yunze|xiaomeng|xiaochen|xiaohan|xiaomo|xiaoqiu|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|yunfeng|yunye/i,30],[/google.*(普通话|mandarin|chinese)|普通话/i,24],[/ting-?ting/i,20],[/yu-?shu|li-?li|lilian|tian-?tian/i,18],[/huihui/i,12],[/kangkang/i,11],[/yaoyao/i,10]];
+const vScore=v=>{let n=0;const nm=v.name||'';if(/natural|neural|online/i.test(nm))n+=50;if(/zh[-_]CN|cmn[-_]Hans[-_]CN|cmn[-_]CN/i.test(v.lang))n+=100;else if(/^(zh|cmn)$/i.test(v.lang))n+=60;for(const k of VRANK)if(k[0].test(nm)){n+=k[1];break}return n};
+const zhV=()=>{const a=allV().filter(v=>/^(zh|cmn)/i.test(v.lang)),g=a.filter(v=>!VBAD.test(v.name||'')&&!VBAD.test(v.lang||''));return (g.length?g:a).sort((x,y)=>vScore(y)-vScore(x))};
+const vGood=v=>vScore(v)>=150;
 function diag(){if(!('speechSynthesis' in window))return 'Chẩn đoán: khung hoặc trình duyệt này không hỗ trợ đọc giọng nói (speechSynthesis).';const a=allV();return 'Chẩn đoán: trình duyệt thấy '+a.length+' giọng đọc'+(a.length?': '+a.slice(0,10).map(v=>esc(v.name)+' ('+esc(v.lang)+')').join(', '):'')+'. <button class="ico" data-a="rescan">Quét lại</button>'}
-function pick(){const l=zhV();return l.find(v=>v.name==S.voice)||l.find(v=>/xiaoxiao|yunxi|xiaoyi|yunyang|tingting|ting-ting|huihui|mandarin|普通话/i.test(v.name))||l[0]}
+function pick(){const l=zhV();return l.find(v=>v.name==S.voice&&!VBAD.test(v.name))||l[0]}
 function say(t,rt){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=rt||S.rate;const v=pick();if(!v)return;u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)}
 function parse(t){const o={zh:'',py:'',vi:'',fx:''},k={'中':'zh','拼':'py','越':'vi','改':'fx'};let c='zh';
  t.split('\n').forEach(l=>{const m=/^\s*(中|拼|越|改)\s*[:：]\s*(.*)$/.exec(l);if(m){c=k[m[1]];o[c]=m[2]}else if(l.trim())o[c]+=(o[c]?' ':'')+l.trim()});return o}
@@ -10288,10 +10292,11 @@ function phMount(){cancelAnimationFrame(PHR);const el=$('#phm');if(!el)return;co
  const step=now=>{const e=$('#phm');if(!e||e.dataset.k!=s.k)return;const dt=(now-PHL)/1000;PHL=now;if(!PH.pa)PHT+=Math.min(dt,.1);
   const [p,idx,n]=phPose(s.p,PHT,PH.sp);e.innerHTML=phSvg(p,{a:s.a,rel:s.rel,vc:s.vc,idx,n},PHT);PHR=requestAnimationFrame(step)};PHR=requestAnimationFrame(step)}
 /* giọng nam / nữ */
-const FEM=/huihui|yaoyao|xiaoxiao|xiaoyi|xiaobei|xiaoni|tingting|ting-ting|meijia|mei-jia|sinji|hanhan|female|google 普通话/i,MAL=/kangkang|yunxi|yunyang|yunjian|yunhao|yunze|zhiwei|\bmale\b/i;
-function phVoices(){const l=zhV();return {f:l.find(v=>FEM.test(v.name)),m:l.find(v=>MAL.test(v.name)&&!/female/i.test(v.name))}}
+const FEM=/huihui|yaoyao|xiaoxiao|xiaoyi|xiaomeng|xiaochen|xiaohan|xiaomo|xiaoqiu|xiaorui|xiaoshuang|xiaoxuan|xiaoyan|xiaoyou|tingting|ting-ting|yu-?shu|li-?li|lilian|tian-?tian|female|google 普通话/i,MAL=/kangkang|yunxi|yunyang|yunjian|yunhao|yunze|yunfeng|yunye|yunxia|\bmale\b/i;
+function phVoices(){const l=zhV(),c=l.find(v=>v.name==S.voice);if(c&&S.vpin)return {f:c,m:c};return {f:l.find(v=>FEM.test(v.name)),m:l.find(v=>MAL.test(v.name)&&!/female/i.test(v.name))}}
 function sayG(t,g,rt){if(!('speechSynthesis' in window))return;const V=phVoices(),l=zhV(),v=V[g]||V[g=='f'?'m':'f']||pick()||l[0];if(!v){vmsg('Máy này chưa có giọng tiếng Trung. Hãy cài giọng zh-CN (Windows: Cài đặt > Thời gian & ngôn ngữ > Giọng nói).');return}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rt||.8;if(!V[g])u.pitch=g=='m'?.7:1.25;speechSynthesis.speak(u)}
+const vOpts=()=>{const l=zhV(),cur=pick();return l.length?l.map((v,i)=>`<option value="${esc(v.name)}" ${cur&&v.name==cur.name?'selected':''}>${i==0?'★ ':''}${esc(v.name)} (${esc(v.lang)})${v.localService===false?' · cần mạng':''}</option>`).join(''):'<option>Chưa có giọng zh-CN</option>'};
 const phNote=()=>{const V=phVoices(),a=zhV();if(!('speechSynthesis' in window))return 'Trình duyệt này không có giọng đọc.';if(!a.length)return 'Máy chưa có giọng tiếng Trung phổ thông. Hãy cài giọng zh-CN (Windows hoặc Edge có sẵn Huihui nữ, Kangkang/Yunxi nam).';
  return (V.f?'♀ Nữ: '+esc(V.f.name):'♀ Nữ: chưa có giọng riêng, dùng giọng khác nâng cao độ')+' · '+(V.m?'♂ Nam: '+esc(V.m.name):'♂ Nam: chưa có giọng riêng, dùng giọng khác hạ cao độ')};
 /* dữ liệu thanh mẫu */
@@ -10396,7 +10401,7 @@ function phCard(){const s=phFind(PH.k);if(!s)return '';const air=s.a==2?'bật h
  <div class="row" style="margin-top:8px"><span class="zh">${esc(s.hz)}</span><span class="py">${esc(s.py)}</span><span class="mut">${esc(s.vi)}</span>${sndBtn(s.hz,'Nghe ví dụ')}<button data-a="Xpsay" data-t="${esc(s.hz)}" data-s="1">🐢 Nghe chậm</button>${ckb(S.pk&&S.pk[s.k],`data-a="Xpdone" data-k="${s.k}"`,'Đã thuộc')}</div>
  <p class="mut" style="margin:8px 0 0;font-size:12px">Hoạt hình mặt cắt khoang miệng nhìn nghiêng (mặt quay sang trái): lưỡi đỏ, chấm vàng là chỗ tiếp xúc, mũi tên xanh là luồng hơi, sóng đỏ là dây thanh rung.</p></div>`}
 function vPho(){const st=PH.st,sub=[['ini','Thanh mẫu'],['fin','Vận mẫu'],['ton','Thanh điệu'],['rul','Biến điệu & quy tắc'],['drl','Luyện nghe']];
- const head=`<div class="card"><h2>Nói tiếng phổ thông</h2><div class="row">${sub.map(x=>`<button class="chip ${st==x[0]?'on':''}" data-a="Xps" data-s="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mut" id="vst" style="margin:8px 0 0">${phNote()}</p></div>`;
+ const head=`<div class="card"><h2>Nói tiếng phổ thông</h2><div class="row">${sub.map(x=>`<button class="chip ${st==x[0]?'on':''}" data-a="Xps" data-s="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mut" id="vst" style="margin:8px 0 0">${phNote()}</p><div class="row" style="margin-top:8px"><span class="mut">Giọng đọc:</span><select id="sv2" style="max-width:100%">${vOpts()}</select><button data-a="Xpsay" data-t="妈，麻，马，骂" data-s="1">🔊 Nghe thử 4 thanh</button></div><p class="mut" style="margin:6px 0 0;font-size:12px">★ là giọng em xếp chuẩn nhất trên máy này (chỉ lấy giọng phổ thông Đại lục, loại giọng phương ngữ, Đài Loan, Hồng Kông). Nếu nghe chưa chuẩn, anh chọn giọng khác ở ô này rồi bấm nghe thử.</p></div>`;
  if(st=='ini')return head+`<div class="card"><p class="mut" style="margin:0">21 thanh mẫu, chia theo vị trí phát âm. Hai chữ y, w chỉ là cách viết của i, u khi đứng đầu âm tiết, không phải thanh mẫu riêng.</p>${phChips(GI.map(x=>[x[0],x[1]]))}</div>${phCard()}`;
  if(st=='fin')return head+`<div class="card"><p class="mut" style="margin:0">Các vận mẫu (韵母) của tiếng phổ thông. Với vận mẫu kép và vận mẫu mũi, hoạt hình chạy từng bước qua các âm.</p>${phChips(GF)}</div>${phCard()}`;
  if(st=='ton')return head+`<div class="card"><p class="mut" style="margin:0">Tiếng phổ thông có 4 thanh điệu và thanh nhẹ. Đường kẻ biểu thị cao độ theo thang 5 mức (1 thấp nhất, 5 cao nhất). Sai thanh điệu là đổi nghĩa.</p></div>`+TN.map(t=>`<div class="card"><div class="row">${phTonesSvg(t[3])}<div style="flex:1;min-width:200px"><b>${t[2]}</b> <span class="mut">(${t[3]})</span><div class="mut" style="margin:4px 0">${t[4]}</div><div class="row"><span class="zh">${t[5]}</span><span class="py">${t[6]}</span><span class="mut">${t[7]}</span>${sndBtn(t[5])}<button data-a="Xpsay" data-t="${esc(t[5])}" data-s="1">🐢</button></div></div></div></div>`).join('')+`<div class="card"><b>Nghe bốn thanh liền nhau</b><div class="row" style="margin-top:6px"><span class="zh">妈 麻 马 骂</span><button data-a="Xpsay" data-t="妈，麻，马，骂" data-s="1">🔊 Nghe</button></div></div>`;
@@ -11426,6 +11431,7 @@ document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a;
  else if(t.id=='bsz'){bsz=+t.value}
  else if(t.id=='ssrc'){src=t.value;it=null;res='';show()}
  else if(t.id=='sv'){S.voice=t.value;save()}
+ else if(t.id=='sv2'){S.voice=t.value;S.vpin=1;save();show()}
  else if(t.id=='sr'){S.rate=+t.value;save()}
  else if(t.id=='sa'){S.auto=t.checked;save()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='inp'){tab=='speak'||tab=='free'?send():chk()}
@@ -11437,7 +11443,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.09-7';
+const APPV='2026.12.09-8';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
