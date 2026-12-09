@@ -9688,11 +9688,11 @@ function vWrite2(emb){const W=it&&it.zh?[...hz(it.zh)]:[];
  ${W.length?`<div class="row" style="margin-top:10px"><button class="chip ${S.wm!='quiz'?'on':''}" data-a="wmode" data-m="brush">✒ Viết tự do (bút lông)</button><button class="chip ${S.wm=='quiz'?'on':''}" data-a="wmode" data-m="quiz">Học nét theo thứ tự</button></div><div class="tabs">${W.map((c,i)=>`<button class="tb ${i==wc?'on':''}" data-a="wtab" data-i="${i}">${esc(c)}${S.wk[c]?' ✓':''}</button>`).join('')}</div>
  <div class="hwb"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><div id="hw"></div>${S.wm=='quiz'?'<button class="rp" data-a="replay" title="Tạm dừng">⏸</button>'+hnrp():''}</div>${S.wm=='quiz'?hzLg():''}
  <div id="winfo" class="mut">Đang lấy thông tin…</div><div id="wact">${wact(W)}</div>`:(itBox()||'<p class="mut">Nhập chữ Hán để tra, hoặc thêm từ vào tab Từ vựng.</p>')}</div>`}
-let BS=[],bgh=true,bsz=18,bcv=null;
+let BS=[],bgh=true,bsz=12,bcv=null;
 function drawStroke(x,s,col){x.fillStyle=col;const n=s.length,R=i=>{const a=Math.min(1,(i+2)/6),b=Math.min(1,(n-i)/8);return s[i].w*(.2+.8*Math.min(a,b))/2};
  for(let i=0;i<n;i++){const p=s[i],r=R(i);x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill();if(i){const q=s[i-1],rq=R(i-1),k=Math.ceil(Math.hypot(p.x-q.x,p.y-q.y));for(let j=1;j<k;j++){const t=j/k;x.beginPath();x.arc(q.x+(p.x-q.x)*t,q.y+(p.y-q.y)*t,rq+(r-rq)*t,0,7);x.fill()}}}}
 /* ===== CHẤM CHỮ VIẾT TAY ===== */
-const GCFG={green:80,red:45,bad:.13,good:.035};
+const GCFG={green:70,red:40,bad:.18,good:.05,pw:.55};
 const GCOL={green:'#2f9e44',black:null,red:'#d32f2f'};
 function grRes(P,n){const L=[0];for(let i=1;i<P.length;i++)L[i]=L[i-1]+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);const T=L[L.length-1],o=[];if(!(T>0.5)){for(let i=0;i<n;i++)o.push({x:P[0].x,y:P[0].y});return o}
  let j=0;for(let i=0;i<n;i++){const t=T*i/(n-1);while(j<P.length-2&&L[j+1]<t)j++;const a=P[j],b=P[j+1],d=L[j+1]-L[j]||1,u=Math.max(0,Math.min(1,(t-L[j])/d));o.push({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u})}return o}
@@ -9706,26 +9706,27 @@ function gradeStrokes(D,U){const SZ=300,pd=24,sc=(SZ-2*pd)/1024,N=20,C0=GCFG;
  const bb=A=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;A.forEach(s=>s.forEach(p=>{a=Math.min(a,p.x);b=Math.min(b,p.y);c=Math.max(c,p.x);d=Math.max(d,p.y)}));return{cx:(a+c)/2,cy:(b+d)/2,m:Math.max(c-a,d-b,1)}};
  const bt=bb(TM),bu=bb(U),k=Math.max(.4,Math.min(2.5,bt.m/bu.m));
  const UA=U.map(s=>s.map(p=>({x:(p.x-bu.cx)*k+bt.cx,y:(p.y-bu.cy)*k+bt.cy})));
- const TR=TM.map(s=>grRes(s,N)),UR=UA.map(s=>grRes(s,N)),md=(a,b)=>a.reduce((t,p,i)=>t+Math.hypot(p.x-b[i].x,p.y-b[i].y),0)/a.length/SZ;
+ const TR=TM.map(s=>grRes(s,N)),UR=UA.map(s=>grRes(s,N)),cen=A=>{const mx=A.reduce((t,p)=>t+p.x,0)/A.length,my=A.reduce((t,p)=>t+p.y,0)/A.length;return A.map(p=>({x:p.x-mx,y:p.y-my}))},TC=TR.map(cen),UC=UR.map(cen),pl=P=>P.reduce((t,p,i)=>i?t+Math.hypot(p.x-P[i-1].x,p.y-P[i-1].y):0,0),md=(a,b)=>a.reduce((t,p,i)=>t+Math.hypot(p.x-b[i].x,p.y-b[i].y),0)/a.length/SZ;
  const m=Math.max(nT,nU),DUM=C0.bad,C=[],R=[];
- for(let i=0;i<m;i++){C.push([]);R.push([]);for(let j=0;j<m;j++){if(i<nT&&j<nU){const f=md(UR[j],TR[i]),b=md(UR[j].slice().reverse(),TR[i]),rv=b+.05<f;C[i].push(rv?b+.05:f);R[i].push(rv)}else{C[i].push(DUM);R[i].push(false)}}}
- const as=grHung(C,m),sco=[],rev=[],weak=[];let ok=0,ord=true,last=-1;
- for(let i=0;i<nT;i++){const j=as[i];if(j>=nU){sco.push(0);weak.push(i);continue}const s=Math.max(0,Math.min(1,(C0.bad-C[i][j])/(C0.bad-C0.good)));sco.push(s);ok++;if(R[i][j])rev.push(i);if(s<.5)weak.push(i);if(j<last)ord=false;last=j}
+ for(let i=0;i<m;i++){C.push([]);R.push([]);for(let j=0;j<m;j++){if(i<nT&&j<nU){const f=C0.pw*md(UR[j],TR[i])+(1-C0.pw)*md(UC[j],TC[i]),ur=UR[j].slice().reverse(),b=C0.pw*md(ur,TR[i])+(1-C0.pw)*md(cen(ur),TC[i]),rv=b+.03<f;C[i].push(rv?b+.03:f);R[i].push(rv)}else{C[i].push(DUM);R[i].push(false)}}}
+ const as=grHung(C,m),sco=[],rev=[],weak=[],lenIdx=[],LT=[],LU=[];let ok=0,ord=true,last=-1;
+ for(let i=0;i<nT;i++){const j=as[i];if(j>=nU){sco.push(0);weak.push(i);continue}const s=Math.max(0,Math.min(1,(C0.bad-C[i][j])/(C0.bad-C0.good)));sco.push(s);ok++;if(R[i][j])rev.push(i);LT[i]=pl(TM[i]);LU[i]=pl(U[j]);if(s<.5)weak.push(i);if(j<last)ord=false;last=j}
+ {const mt=Math.max(1,...LT.filter(Boolean)),mu=Math.max(1,...LU.filter(Boolean));LT.forEach((lt,i)=>{if(lt>40&&LU[i]){const q=(LU[i]/mu)/(lt/mt);if(q<.67||q>1.5)lenIdx.push(i)}})}
  const miss=nT-ok,extra=Math.max(0,nU-nT),mean=sco.reduce((a,b)=>a+b,0)/nT;
- let pct=100*mean*nT/Math.max(nT,nU);if(!ord)pct-=5;pct=Math.max(0,Math.round(pct));
+ let pct=100*mean*nT/Math.max(nT,nU);pct=Math.max(0,Math.round(pct));const lenV=lenIdx.length;
  const rs=(D.radStrokes||[]).filter(i=>i<nT),rad=rs.length&&rs.length<nT?rs.reduce((a,i)=>a+sco[i],0)/rs.length:null;
  let lv=pct>=C0.green?'green':pct>=C0.red?'black':'red';
- if(miss>=1||extra>=2||(rad!==null&&rad<.4))lv='red';
- else if(lv=='green'&&(!ord||extra==1||rev.length))lv='black';
+ if(miss>=2||(miss==1&&nT<10)||extra>=3||(rad!==null&&rad<.3)||lenV>=2)lv='red';
+ else if(lv=='green'&&(miss==1||extra>=1||lenV>=1))lv='black';
  if(lv=='red'&&pct>=C0.red)pct=C0.red-1;
  if(lv=='black'&&pct>=C0.green)pct=C0.green-1;
- return{pct,lv,nT,nU,miss,extra,rad,order:ord,weak,rev}}
-const GLB={green:['🟢','Chuẩn','Chữ viết chính xác, người đọc dễ dàng nhận ra.'],black:['⚫','Đạt','Đúng chữ và đủ nét, nhưng các nét chưa thật chuẩn. Hãy viết cẩn thận hơn một chút.'],red:['🔴','Chưa đạt','Sai nét hoặc sai bộ thủ nên người đọc khó nhận ra chữ. Hãy xem đáp án và viết lại cho chuẩn.']};
+ return{pct,lv,nT,nU,miss,extra,rad,order:ord,weak,rev,lenIdx}}
+const GLB={green:['🟢','Tốt','Chữ rõ ràng, đủ nét, đúng bộ thủ, người đọc dễ nhận ra.'],black:['⚫','Đạt','Đọc được đúng chữ này, chỉ còn vài chỗ nên chú ý thêm (xem ghi chú bên dưới).'],red:['🔴','Chưa đạt','Thiếu hoặc sai nét, sai bộ thủ nên dễ bị đọc nhầm sang chữ khác. Hãy xem chữ mẫu và viết lại.']};
 function gradeNow(){const c=bcv,R=$('#gres');if(!c||!c._ch||!R)return;clearTimeout(c._at);
  if(!BS.length){R.innerHTML='<p class="mut">Hãy viết chữ trước rồi bấm Chấm chữ.</p>';return}
  const go=T=>{if(!T||!T.medians){R.innerHTML='<p class="mut">Chưa có dữ liệu nét của chữ này nên chưa chấm được.</p>';return}c._T=T;const g=gradeStrokes(T,BS);c._gn=BS.length;c._col=GCOL[g.lv];c._lock=1;c._r();
-  const L=GLB[g.lv],ch=[`Số nét: <b>${g.nU}/${g.nT}</b>`];if(g.rad!==null)ch.push(`Bộ thủ: <b>${g.rad>=.6?'đúng':g.rad>=.4?'hơi lệch':'chưa đúng'}</b>`);ch.push(`Thứ tự nét: <b>${g.order?'đúng':'chưa đúng'}</b>`);
-  const nt=[];if(g.miss)nt.push(`Thiếu ${g.miss} nét`);if(g.extra)nt.push(`Thừa ${g.extra} nét`);if(g.rev.length)nt.push(`Nét ${g.rev.map(i=>i+1).join(', ')} viết ngược chiều`);const wk=g.weak.filter(i=>!g.rev.includes(i));if(g.lv!='green'&&wk.length)nt.push(`Nét ${wk.map(i=>i+1).join(', ')} còn lệch nhiều`);
+  const L=GLB[g.lv],ch=[`Số nét: <b>${g.nU}/${g.nT}</b>`];if(g.rad!==null)ch.push(`Bộ thủ: <b>${g.rad>=.6?'đúng':g.rad>=.4?'hơi lệch':'chưa đúng'}</b>`);if(!g.order)ch.push(`Thứ tự nét: <b>khác chuẩn</b> <span class="mut">(không bắt buộc)</span>`);
+  const nt=[];if(g.miss)nt.push(`Thiếu ${g.miss} nét`);if(g.extra)nt.push(`Thừa ${g.extra} nét`);if(g.rev.length)nt.push(`Nét ${g.rev.map(i=>i+1).join(', ')} viết ngược chiều (chỉ là lưu ý)`);if(g.lenIdx.length)nt.push(`Độ dài nét ${g.lenIdx.map(i=>i+1).join(', ')} chưa đúng, dễ nhầm sang chữ khác`);const wk=g.weak.filter(i=>!g.rev.includes(i));if(g.lv!='green'&&wk.length)nt.push(`Nét ${wk.map(i=>i+1).join(', ')} còn lệch nhiều`);
   R.innerHTML=`<div class="gres g-${g.lv}"><div class="gp">${g.pct}%</div><div><b>${L[0]} ${L[1]}</b><div>${L[2]}</div><div class="mut">${ch.join(' · ')}${nt.length?'<br>'+nt.join(' · '):''}</div></div></div><div class="row" style="justify-content:center;margin-top:6px"><button class="on" data-a="bclr">✎ Viết lại</button></div>`;if(typeof wxGrade=='function')wxGrade(g);
   if(g.lv=='red'){const e=$('#bghost');if(e){e.style.display='';bgh=true}const m=$('[data-a=mans]');if(m)m.textContent='Ẩn đáp án';const m2=$('[data-a=bgh]');if(m2)m2.textContent='Ẩn chữ mẫu'}};
  if(c._T)go(c._T);else CL(c._ch,go,()=>{R.innerHTML=ONL?'<p class="mut">Không tải được dữ liệu nét chữ nên chưa chấm được. Hãy thử lại sau.</p>':'<p class="mut">📴 Chấm chữ lần đầu cần kết nối mạng để tải nét chữ. Hãy mở app khi có mạng một lần, app sẽ tự tải sẵn nét chữ để dùng offline.</p>'})}
@@ -11391,7 +11392,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.09-5';
+const APPV='2026.12.09-6';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
