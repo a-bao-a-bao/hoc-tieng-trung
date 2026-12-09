@@ -9746,7 +9746,7 @@ function mbMount(el,chars,opt){opt=opt||{};const W=Math.max(200,el.clientWidth||
   if(B.BS.length)B.redraw();M.boxes.push(B)});
  if(M.gh)mbGhost(true);mbSum()}
 function mbGhost(on){const M=MB;if(!M)return;M.gh=on;M.boxes.forEach(B=>{const g=B.b.querySelector('.gh');if(!g||!B.ch)return;if(on){g.style.display='';if(!B.gl){B.gl=1;CL(B.ch,d=>hzGhost(B.b,g,d),()=>{})}}else g.style.display='none'})}
-function mbGrade(B){return new Promise(res=>{if(!B.ch){res(null);return}if(!B.BS.length){B.reset();B.redraw();res(null);return}CL(B.ch,T=>{const g=gradeStrokes(T,B.BS);B.g=g;B.col=GCOL[g.lv];B.lock=1;B.b.style.borderColor=g.lv=='green'?'#2f9e44':g.lv=='red'?'#d32f2f':'#888';B.redraw();res(g)},()=>res(undefined))})}
+function mbGrade(B){return new Promise(res=>{if(!B.ch){res(null);return}if(!B.BS.length){B.reset();B.redraw();res(null);return}CL(B.ch,T=>{const g=gradeStrokes(T,B.BS);if(g.lv!='red'&&MBP&&MBP.hoc&&!S.wk[B.ch]){S.wk[B.ch]=1;save()}B.g=g;B.col=GCOL[g.lv];B.lock=1;B.b.style.borderColor=g.lv=='green'?'#2f9e44':g.lv=='red'?'#d32f2f':'#888';B.redraw();res(g)},()=>res(undefined))})}
 async function mbGradeAll(){const M=MB;if(!M)return[];const r=[];for(const B of M.boxes)r.push(await mbGrade(B));mbSum();return r}
 const mbInk=()=>!!(MB&&MB.boxes.some(B=>B.BS.length));
 function mbSum(){const M=MB,e=$('#mbs');if(!M||!e)return;const n=M.boxes.length,w=M.boxes.filter(B=>B.BS.length).length,G=M.boxes.filter(B=>B.g);
@@ -9764,7 +9764,7 @@ function mbAct(a,b){const M=MB;
  else if(a=='mbadd'||a=='mbdel'){const n=Math.max(2,Math.min(30,(MBP.n||M.boxes.length)+(a=='mbadd'?1:-1)));MBP.n=n;MBP.chars=Array(n).fill('');if(MBP.onN)MBP.onN(n);mbMountDom()}}
 function gradeNow(){const c=bcv,R=$('#gres');if(!c||!c._ch||!R)return;clearTimeout(c._at);
  if(!BS.length){R.innerHTML='<p class="mut">Hãy viết chữ trước rồi bấm Chấm chữ.</p>';return}
- const go=T=>{if(!T||!T.medians){R.innerHTML='<p class="mut">Chưa có dữ liệu nét của chữ này nên chưa chấm được.</p>';return}c._T=T;const g=gradeStrokes(T,BS);c._gn=BS.length;c._col=GCOL[g.lv];c._lock=1;c._r();
+ const go=T=>{if(!T||!T.medians){R.innerHTML='<p class="mut">Chưa có dữ liệu nét của chữ này nên chưa chấm được.</p>';return}c._T=T;const g=gradeStrokes(T,BS);if(g.lv!='red'&&c._ch&&!S.wk[c._ch]){S.wk[c._ch]=1;save()}c._gn=BS.length;c._col=GCOL[g.lv];c._lock=1;c._r();
   const L=GLB[g.lv],ch=[`Số nét: <b>${g.nU}/${g.nT}</b>`];if(g.rad!==null)ch.push(`Bộ thủ: <b>${g.rad>=.6?'đúng':g.rad>=.4?'hơi lệch':'chưa đúng'}</b>`);if(!g.order)ch.push(`Thứ tự nét: <b>khác chuẩn</b> <span class="mut">(không bắt buộc)</span>`);
   const nt=[];if(g.miss)nt.push(`Thiếu ${g.miss} nét`);if(g.extra)nt.push(`Thừa ${g.extra} nét`);if(g.rev.length)nt.push(`Nét ${g.rev.map(i=>i+1).join(', ')} viết ngược chiều (chỉ là lưu ý)`);if(g.lenIdx.length)nt.push(`Độ dài nét ${g.lenIdx.map(i=>i+1).join(', ')} chưa đúng, dễ nhầm sang chữ khác`);const wk=g.weak.filter(i=>!g.rev.includes(i));if(g.lv!='green'&&wk.length)nt.push(`Nét ${wk.map(i=>i+1).join(', ')} còn lệch nhiều`);
   R.innerHTML=`<div class="gres g-${g.lv}"><div class="gp">${g.pct}%</div><div><b>${L[0]} ${L[1]}</b><div>${L[2]}</div><div class="mut">${ch.join(' · ')}${nt.length?'<br>'+nt.join(' · '):''}</div></div></div><div class="row" style="justify-content:center;margin-top:6px"><button class="on" data-a="bclr">✎ Viết lại</button></div>`;if(typeof wxGrade=='function')wxGrade(g);
@@ -11429,7 +11429,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='bgh2'){r=0;const e=$('#bghost');if(e&&bcv){if(e.style.display=='none'){if(!e.dataset.l){e.dataset.l=1;CL(bcv._ch,d=>hzGhost(bcv.parentElement,e,d),()=>ghFail(bcv.parentElement))}e.style.display='';bcv.parentElement.dataset.gh='1';b.textContent='Ẩn chữ mẫu'}else{e.style.display='none';bcv.parentElement.dataset.gh='0';b.textContent='Hiện chữ mẫu'}hzVis()}}
  else if(a=='bgh'){bgh=!bgh;const e=$('#bghost');if(e)e.style.display=bgh?'':'none';hzVis();b.textContent=(bgh?'Ẩn':'Hiện')+' chữ mẫu';r=0}else if(a=='hnum'){r=0;S.hn=!S.hn;save();hzVis();document.querySelectorAll('[data-a=hnum]').forEach(x=>x.classList.toggle('on',!S.hn))}
  else if(a=='wtab'){wc=+d.i}
- else if(a=='wnext'){const W=[...hz(it.zh)];wc++;while(wc<W.length-1&&S.wk[W[wc]])wc++}
+ else if(a=='wnext'){const W=[...hz(it.zh)];if(W[wc]){S.wk[W[wc]]=1;save()}wc++;while(wc<W.length-1&&S.wk[W[wc]])wc++}
  else if(a=='wset'){it={zh:d.t,py:'',vi:'',cid:0};wc=0}
  else if(a=='wgo'){const v=hz($('#wq').value);if(v){it={zh:v,py:'',vi:'',cid:0};wc=0}}
  else if(a=='replay'){r=0;if(!hw&&HZR)HZR();if(hw){if(qz){hw.cancelQuiz();qz=0;const q=$('[data-a=quiz]');if(q)q.textContent='Tập viết';hzLoop(hw,HZL.el)}else hzToggle()}}
@@ -11442,7 +11442,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='chk'){chk();r=0}
  else if(a=='clr'){const c=$('#pad');c.getContext('2d').clearRect(0,0,c.width,c.height);r=0}
  else if(a=='gh'){gh=!gh;$('#gh').style.display=gh?'':'none';b.textContent=(gh?'Ẩn':'Hiện')+' chữ mẫu';r=0}
- else if(a=='wy'||a=='wn'){if(LT&&a=='wy')LT.pass=1;const c=S.cards.find(x=>it&&x.id==it.cid);if(c){if(a=='wy'){c.box=Math.min(c.box+1,4);c.due=day(-IV[c.box])}else{c.box=0;c.due=day(0)}}save();nextIt();r=0}
+ else if(a=='wy'||a=='wn'){if(LT&&a=='wy')LT.pass=1;if(a=='wy'&&it&&it.zh){[...hz(it.zh)].forEach(c=>{S.wk[c]=1});save()}const c=S.cards.find(x=>it&&x.id==it.cid);if(c){if(a=='wy'){c.box=Math.min(c.box+1,4);c.due=day(-IV[c.box])}else{c.box=0;c.due=day(0)}}save();nextIt();r=0}
  else if(a=='newchat'){start();r=0}
  else if(a=='send'){send();r=0}
  else if(a=='mic'){mic(d.tid,d.l,d.f);r=0}
@@ -11472,7 +11472,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.09-14';
+const APPV='2026.12.10-01';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
