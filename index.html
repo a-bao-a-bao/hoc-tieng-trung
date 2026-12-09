@@ -10717,7 +10717,8 @@ const VXT=[['mix','Trộn cả 3 dạng'],['hp','Chữ Hán → pinyin + nghĩa'
 let VX={lv:Math.min(6,Math.max(1,(S.test&&S.test.lv)||3)),ty:'mix',src:'bank',run:null};
 const PYM={ā:['a',1],á:['a',2],ǎ:['a',3],à:['a',4],ē:['e',1],é:['e',2],ě:['e',3],è:['e',4],ī:['i',1],í:['i',2],ǐ:['i',3],ì:['i',4],ō:['o',1],ó:['o',2],ǒ:['o',3],ò:['o',4],ū:['u',1],ú:['u',2],ǔ:['u',3],ù:['u',4],ǖ:['v',1],ǘ:['v',2],ǚ:['v',3],ǜ:['v',4],ü:['v',0]};
 const pyKey=s=>{let b='',t='';for(const ch of String(s).toLowerCase().replace(/[\s'’\-·]/g,'')){if(PYM[ch]){b+=PYM[ch][0];if(PYM[ch][1])t+=PYM[ch][1]}else if(/[1-4]/.test(ch))t+=ch;else if(/[05]/.test(ch)){}else b+=ch}return{b:b.replace(/v/g,'u'),t}};
-const pyCmp=(u,c)=>{const a=pyKey(u),k=pyKey(c);if(!a.b||a.b!=k.b)return 0;return a.t==k.t?1:.5};
+const pyCmp1=(u,c)=>{const a=pyKey(u),k=pyKey(c);if(!a.b||a.b!=k.b)return 0;return a.t==k.t?1:.5};
+const pyCmp=(u,c)=>Math.max(...String(c).split(/\s*[\/;；,，、]\s*|\s+(?:hoặc|或)\s+/).filter(x=>x.trim()).map(x=>pyCmp1(u,x)),0);
 const nvn=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const mnOK=(u,m)=>{const a=nvn(u);if(a.length<2)return 0;const w=x=>' '+x+' ';return String(m).replace(/\([^)]*\)/g,'').split(/[;,\/]/).map(nvn).filter(Boolean).some(x=>x==a||(a.length>=3&&w(x).includes(w(a)))||(x.length>=3&&w(a).includes(w(x))))?1:0};
 function vxPool(){if(VX.src=='bank')return VXW(VX.lv);const o={},A=[];const add=(h,p,m,l)=>{if(!h||!p||!m||o[h]||l!=VX.lv)return;o[h]=1;A.push({h,p,m,lv:l})};(S.cards||[]).forEach(c=>add(c.h,c.p,c.m,+c.lv||0));Object.keys(S.les||{}).forEach(id=>{const l=+id.split('-')[0];((S.les[id]||{}).words||[]).forEach(w=>add(w.h,w.p,w.m,l))});return A}
@@ -11443,7 +11444,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.09-8';
+const APPV='2026.12.09-9';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
