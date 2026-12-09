@@ -11265,9 +11265,12 @@ function ltAll(){const M={};CUR.forEach((a,l)=>a.forEach((t,k)=>{const id=(l+1)+
 function ltWords(l,k){const ws=((BKW[l]&&BKW[l][k])||'').split(' ').filter(Boolean);if(!ws.length)return '';return `<div style="margin-top:12px"><b>Từ vựng của bài theo giáo trình (${ws.length} từ)</b> <span class="mut">· bấm vào từ để nghe</span><div class="row" style="margin-top:6px;flex-wrap:wrap">${ws.map(w=>`<button class="chip zh" data-a="say" data-t="${esc(w)}" style="font-size:17px">${esc(w)}</button>`).join('')}</div></div>`}
 function ltHas(c){if(!c)return false;const M=ltAll();return Object.keys(M).some(id=>M[id].cs.includes(c))}
 function ltRads(cs){const o=[];cs.forEach(c=>{const r=cradical(c);if(r&&!o.includes(r))o.push(r)});return o.sort((a,b)=>rrank(a.n)-rrank(b.n))}
+function ltBars(M,D,lv){const U=l=>[...new Set(Object.keys(M).filter(id=>M[id].l==l).flatMap(id=>M[id].cs))],bar=(t,d,n,x)=>`<div style="margin-top:12px"><div class="row"><b>${t}</b><span class="mut">${d}/${n} chữ đã viết được${x||''}</span></div><div class="bar"><i style="width:${n?Math.round(d/n*100):0}%"></i></div></div>`;
+ const u=U(lv),cu=[...new Set([1,2,3,4,5,6,7].filter(l=>l<=lv).flatMap(U))],al=[...new Set([1,2,3,4,5,6].flatMap(U))];
+ return (u.length?bar(lv==7?'HSK 7-9':'HSK '+lv,u.filter(c=>D[c]).length,u.length,lv>1?` · tích lũy đến cấp này: ${cu.length} chữ`:''):'')+bar('Tổng cả lộ trình HSK 1–6',al.filter(c=>D[c]).length,al.length)}
 function vLt(){const M=ltAll(),D=zdone(),rdn=rdone(),lv=WZ.tl,ids=Object.keys(M).filter(id=>M[id].l==lv);
  const chips=[1,2,3,4,5,6,7].map(l=>{const A=Object.keys(M).filter(id=>M[id].l==l),u=[...new Set(A.flatMap(id=>M[id].cs))],d=u.filter(c=>D[c]).length;return `<button class="chip ${lv==l?'on':''}" data-a="Xtl" data-l="${l}">${l==7?'HSK 7-9':'HSK '+l} <span style="opacity:.75">${u.length?d+'/'+u.length:'–'}</span></button>`}).join('');
- const head=`<div class="card"><h2>Chữ Hán theo lộ trình HSK 3.0</h2><div class="row">${chips}</div><p class="mut" style="margin:8px 0 0">Học viết bộ thủ và chữ Hán theo từng bài của lộ trình HSK 3.0 ở mục Học. Chữ và bộ thủ đã đánh dấu đã thuộc ở mục Bộ thủ hoặc Chữ Hán theo bộ thủ cũng được tính ở đây, và ngược lại.</p></div>`;
+ const head=`<div class="card"><h2>Chữ Hán theo lộ trình HSK 3.0</h2><div class="row">${chips}</div><p class="mut" style="margin:8px 0 0">Học viết bộ thủ và chữ Hán theo từng bài của lộ trình HSK 3.0 ở mục Học. Chữ và bộ thủ anh đã học trước đây đều được giữ và tính ở đây.</p>${ltBars(M,D,lv)}</div>`;
  const L=WZ.tk>=0&&M[lv+'-'+(WZ.tk+1)];
  if(L){const id=L.id,dn=L.cs.filter(c=>D[c]).length,rs=ltRads(L.cs),det=zdetF(D,!!(WZ.o&&L.cs.includes(WZ.o)));
   const body=`<div class="card" id="ltd"><div class="row"><button data-a="Xtb">← Danh sách bài</button><b>Bài ${L.k+1}: ${esc(L.t)}</b></div>
@@ -11278,7 +11281,7 @@ function vLt(){const M=ltAll(),D=zdone(),rdn=rdone(),lv=WZ.tl,ids=Object.keys(M)
   :`<p class="mut" style="margin:8px 0 0">${L.src=='none'&&L.l<=6&&BKL(id)?'Giáo trình không có chữ mới cần viết ở bài này.':'Bài này chưa có danh sách chữ.'} ${L.l>6?'Bài của cấp này được AI soạn theo chủ đề, nên cần tạo bài trước để lấy chữ trong từ vựng.':''}</p>${L.l>6?`<button class="on" data-a="Xtg" data-id="${id}">${WZ.busy?'Đang tạo bài…':'Tạo bài và lấy chữ (AI)'}</button>`:''}${WZ.err?`<p class="mut">${esc(WZ.err)}</p>`:''}`}</div>`;
   return head+det+body}
  return head+`<div class="card"><div class="row"><b>${lv==7?'HSK 7-9':'HSK '+lv}</b><span class="mut">${ids.length} bài</span></div>${ids.map(id=>{const x=M[id],d=x.cs.filter(c=>D[c]).length,ok=x.cs.length&&d==x.cs.length;return `<div class="row" style="margin:6px 0"><button class="${ok?'dnb':''}" data-a="Xtk" data-k="${x.k}" style="flex:1;text-align:left">${ok?'✅':x.cs.length?(d?'◐':'▶'):'·'} Bài ${x.k+1}: ${esc(x.t)}<div class="zp">${esc(x.cs.join(' '))}</div></button><span class="mut">${x.cs.length?d+'/'+x.cs.length:(x.src=='none'?(x.l>6?'cần tạo bài':'không có chữ mới'):'')}</span></div>`}).join('')}</div>`}
-function vWr(){wSync();return `<div class="card"><div class="row"><b>Viết</b><span style="margin-left:auto"></span><button class="chip ${WZ.sub=='rad'?'on':''}" data-a="Xwm" data-m="rad">Bộ thủ</button><button class="chip ${WZ.sub=='hz'?'on':''}" data-a="Xwm" data-m="hz">Chữ Hán theo bộ thủ</button><button class="chip ${WZ.sub=='lt'?'on':''}" data-a="Xwm" data-m="lt">Chữ Hán theo lộ trình HSK</button></div></div>`+(WZ.pw&&it&&it.zh&&!wDet()?vWrite2(1):'')+(WZ.sub=='rad'?vRad():WZ.sub=='lt'?vLt():vHz())}
+function vWr(){wSync();return `<div class="card"><div class="row"><b>Viết</b><span style="margin-left:auto"></span><button class="chip ${WZ.sub=='rad'?'on':''}" data-a="Xwm" data-m="rad">Bộ thủ</button><button class="chip ${WZ.sub!='rad'?'on':''}" data-a="Xwm" data-m="lt">Chữ Hán theo lộ trình HSK</button></div></div>`+(WZ.pw&&it&&it.zh&&!wDet()?vWrite2(1):'')+(WZ.sub=='rad'?vRad():vLt())}
 const ZS=8;
 let _exm=null;const exmap=()=>{if(_exm)return _exm;_exm={};RAD.forEach(r=>{[r.c,...r.v,...r.ex].forEach(x=>{[...String(x)].forEach(ch=>{if(!(ch in _exm))_exm[ch]=r.n})})});return _exm};
 const cradical=c=>{const m=S.cr&&S.cr[c];return m?RAD.find(r=>r.n==m):RAD.find(r=>r.n==exmap()[c])};
@@ -11328,7 +11331,7 @@ function xW(a,d,b){
  else if(a=='Xwl'){WZ.lv=+d.l;WZ.o='';WZ.s=-1;WZ.err='';show()}
  else if(a=='Xwo'){WZ.o=d.c||'';WZ.pw=0;WZ.pr=0;if(WZ.o)SCRT='#wdet';show()}
  else if(a=='Xwk'){const D=zdone();if(D[d.c])delete D[d.c];else D[d.c]=1;save();show()}
- else if(a=='Xww'){sec='learn';tab='rad';queue=[];LT=null;P=null;if([...hz(d.c)].length==1&&(WZ.sub=='hz'||WZ.sub=='lt')&&WZ.o==d.c){WZ.pr=1;show();wpScroll()}else{WZ.sub=WZ.sub=='lt'?'lt':'hz';WZ.pw=1;WZ.o='';WZ.sk='';RD.o=0;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};{const W=[...hz(d.c)],i=W.findIndex(c=>!S.wk[c]);wc=i<0?0:i}show();wpScroll()}}
+ else if(a=='Xww'){sec='learn';tab='rad';queue=[];LT=null;P=null;if([...hz(d.c)].length==1&&(WZ.sub=='hz'||WZ.sub=='lt')&&WZ.o==d.c){WZ.pr=1;show();wpScroll()}else{WZ.sub='lt';WZ.pw=1;WZ.o='';WZ.sk='';RD.o=0;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};{const W=[...hz(d.c)],i=W.findIndex(c=>!S.wk[c]);wc=i<0?0:i}show();wpScroll()}}
  else if(a=='Xwpc'){WZ.pw=0;WZ.pr=0;show()}
  else if(a=='Xwd'){WZ.sub='rad';RD.m='list';RD.o=+d.n;RD.vi=0;WZ.pw=0;WZ.pr=0;SCRT='#wdet';show()}
  else if(a=='Xwb'){WZ.s=-1;WZ.o='';show()}
@@ -11400,7 +11403,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='dfav'){const e=D.r.w.es[+d.i];S.df=S.df||[];const k=S.df.findIndex(x=>x.hz==e.hz);if(k>=0)S.df.splice(k,1);else S.df.unshift({hz:e.hz,py:e.py,m:fm(e)})}
  else if(a=='dunfav'){S.df.splice(+d.i,1)}
  else if(a=='dadd'){const e=D.r.w.es[+d.i];if(!S.cards.some(c=>c.h==e.hz))S.cards.push({id:Date.now()+S.cards.length,h:e.hz,p:e.py,m:fm(e),lv:+(/\d+/.exec(e.lv||'')||[3])[0],box:0,due:'0'})}
- else if(a=='dch'){r=0;hzToggle()}else if(a=='dci'){D.ci=+d.i}else if(a=='dwrite'){sec='learn';tab='rad';WZ.sub='hz';WZ.pw=1;WZ.o='';WZ.sk='';RD.o=0;queue=[];P=null;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};wc=0;setTimeout(wpScroll,80)}
+ else if(a=='dch'){r=0;hzToggle()}else if(a=='dci'){D.ci=+d.i}else if(a=='dwrite'){sec='learn';tab='rad';WZ.sub='lt';WZ.pw=1;WZ.o='';WZ.sk='';RD.o=0;queue=[];P=null;S.wm='quiz';it={zh:d.c,py:'',vi:'',cid:0};wc=0;setTimeout(wpScroll,80)}
  else if(a=='dread'){r=0;const e=D.r.w.es[+d.i];sayQ([[e.hz,'zh-CN'],[fm(e),'vi-VN']])}
  else if(a=='sayvi'){r=0;say(d.t,null,'vi-VN')}
  else if(a=='sayq'){r=0;const q=Q?Q.qs[Q.i]:(T&&T.qs?T.qs[T.i]:null);if(q)sayq(q)}
@@ -11472,7 +11475,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.10-01';
+const APPV='2026.12.10-02';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
