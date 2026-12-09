@@ -9689,10 +9689,10 @@ function mountW(){const el=$('#hw');if(!el&&it&&it.zh&&$('#winfo')&&mbMulti([...
  const fb=()=>{hw=null;el.innerHTML=`<div class="padw" style="margin:0;height:100%"><div class="gh" style="font-size:200px">${esc(ch)}</div><canvas id="pad" style="height:100%"></canvas></div>`;initPad()};
  if(S.wm!='quiz')brush(el,ch);else if(window.HanziWriter){try{hw=HanziWriter.create(el,ch,{width:SZ,height:SZ,padding:20,strokeColor:cv('--hws'),radicalColor:cv('--hwr'),highlightColor:cv('--hwr'),outlineColor:cv('--bd'),drawingColor:cv('--hws'),drawingWidth:12,showOutline:true,strokeAnimationSpeed:1.1,delayBetweenStrokes:350,charDataLoader:CL,onLoadCharDataError:()=>{hw=null;kaiAnim(el,ch,'',mountW)}});hzLoop(hw,el);CL(ch,d=>hzNums(el,d,SZ,20),()=>{})}catch(e){hw=null;kaiAnim(el,ch,'',mountW)}}else HWL(()=>mountW(),()=>kaiAnim(el,ch,'',mountW));
  info(ch).then(j=>{const e=$('#winfo');if(e&&it&&[...hz(it.zh)][wc]==ch){e.className='';e.innerHTML=infoHTML(ch,j)}})}
-const mbMulti=W=>S.wm!='quiz'&&W.length>=2&&W.length<=30;
+const MUF={};const mbLock=W=>W.length>=2&&W.length<=30&&!W.every(c=>S.wk[c])&&!MUF[W.join('')];const mbMulti=W=>S.wm!='quiz'&&W.length>=2&&W.length<=30&&!mbLock(W);
 function vWrite2(emb){const W=it&&it.zh?[...hz(it.zh)]:[];const MU=mbMulti(W);if(MU)MBP={chars:W,hoc:1,store:MBS['h'+it.zh]=MBS['h'+it.zh]||[]};
  return `${emb?'':ltBar()}<div class="card" ${emb?'id="wpr" style="border-color:var(--ac)"':''}>${emb?`<div class="row"><b>${wDet()?'Học nét, thông tin và luyện viết':'✍ Luyện viết ngay tại đây'}</b><span class="mut">${esc(it.zh.length>12?it.zh.slice(0,12)+'…':it.zh)}</span><span style="margin-left:auto"></span>${wDet()?'':'<button data-a="Xwpc">Đóng</button>'}</div>`:`<div class="row"><input class="grow" id="wq" placeholder="Nhập chữ Hán để tra, ví dụ 汉字"><button data-a="wgo" class="on">Tra</button><button data-a="nx">Từ trong sổ</button></div>`}
- ${W.length?`<div class="row" style="margin-top:10px"><button class="chip ${S.wm!='quiz'?'on':''}" data-a="wmode" data-m="brush">✒ Viết tự do (bút lông)</button><button class="chip ${S.wm=='quiz'?'on':''}" data-a="wmode" data-m="quiz">Học nét theo thứ tự</button></div>${MU?`<p class="mut" style="margin:8px 0 0">Viết cả ${W.length} chữ cùng lúc, mỗi chữ một ô. Bấm tên chữ bên dưới để xem thông tin từng chữ.</p><div id="mbw"></div>${mbBar()}`:''}<div class="tabs">${W.map((c,i)=>`<button class="tb ${i==wc?'on':''}" data-a="wtab" data-i="${i}">${esc(c)}${S.wk[c]?' ✓':''}</button>`).join('')}</div>
+ ${W.length?`<div class="row" style="margin-top:10px"><button class="chip ${S.wm!='quiz'?'on':''}" data-a="wmode" data-m="brush">✒ Viết tự do (bút lông)</button><button class="chip ${S.wm=='quiz'?'on':''}" data-a="wmode" data-m="quiz">Học nét theo thứ tự</button></div>${!MU&&S.wm!='quiz'&&mbLock(W)?`<p class="mut" style="margin:8px 0 0">Anh chưa học xong các chữ trong này (chữ có dấu ✓ ở dưới là đã học). Hãy học từng chữ trước; khi đã quen, bấm nút dưới để viết cả ${W.length} chữ cùng lúc.</p><div class="row"><button data-a="mbforce">Viết luôn cả ${W.length} chữ</button></div>`:''}${MU?`<p class="mut" style="margin:8px 0 0">Viết cả ${W.length} chữ cùng lúc, mỗi chữ một ô. Bấm tên chữ bên dưới để xem thông tin từng chữ.</p><div id="mbw"></div>${mbBar()}`:''}<div class="tabs">${W.map((c,i)=>`<button class="tb ${i==wc?'on':''}" data-a="wtab" data-i="${i}">${esc(c)}${S.wk[c]?' ✓':''}</button>`).join('')}</div>
  ${MU?'':`<div class="hwb"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><div id="hw"></div>${S.wm=='quiz'?'<button class="rp" data-a="replay" title="Tạm dừng">⏸</button>'+hnrp():''}</div>${S.wm=='quiz'?hzLg():''}`}
  <div id="winfo" class="mut">Đang lấy thông tin…</div><div id="wact">${wact(W)}</div>`:(itBox()||'<p class="mut">Nhập chữ Hán để tra, hoặc thêm từ vào tab Từ vựng.</p>')}</div>`}
 let BS=[],bgh=true,bsz=12,bcv=null;
@@ -9731,10 +9731,7 @@ function gradeStrokes(D,U){const SZ=300,pd=24,sc=(SZ-2*pd)/1024,N=20,C0=GCFG;
 const GLB={green:['🟢','Tốt','Chữ rõ ràng, đủ nét, đúng bộ thủ, người đọc dễ nhận ra.'],black:['⚫','Đạt','Đọc được đúng chữ này, chỉ còn vài chỗ nên chú ý thêm (xem ghi chú bên dưới).'],red:['🔴','Chưa đạt','Thiếu hoặc sai nét, sai bộ thủ nên dễ bị đọc nhầm sang chữ khác. Hãy xem chữ mẫu và viết lại.']};
 /* ===== MB: nhiều ô viết cùng lúc (câu/cụm từ), tự co ô và nét bút cho vừa một màn hình ===== */
 let MB=null,MBP=null;const MBS={};
-function mbDims(n,W){const gap=6,Hm=Math.max(220,Math.min(innerHeight*.5,480));let best=null;
- for(let c=1;c<=n;c++){const sz=Math.min(Math.floor((W-gap*(c-1))/c),150);if(sz<26)continue;const rows=Math.ceil(n/c),h=rows*sz+(rows-1)*gap;if(h<=Hm&&(!best||sz>best.sz||(sz==best.sz&&c<best.c)))best={c,sz}}
- if(!best){const c=Math.min(n,Math.max(1,Math.floor((W+gap)/(26+gap))));best={c,sz:Math.max(22,Math.floor((W-gap*(c-1))/c))}}
- return{c:best.c,sz:best.sz,gap}}
+function mbDims(n,W){const gap=5,MIN=30,MAX=60;let c=Math.min(n,Math.max(1,Math.floor((W+gap)/(MIN+gap))));const rows=Math.ceil(n/c);c=Math.ceil(n/rows);const sz=Math.max(22,Math.min(MAX,Math.floor((W-gap*(c-1))/c)));return{c,sz,gap}}
 function mbMount(el,chars,opt){opt=opt||{};const W=Math.max(200,el.clientWidth||320),D=mbDims(chars.length,W),dpr=window.devicePixelRatio||1,ink=cv('--tx')||'#222',st=opt.store||[];
  el.innerHTML='';el.style.cssText=`display:grid;grid-template-columns:repeat(${D.c},${D.sz}px);gap:${D.gap}px;justify-content:center;margin:8px 0`;
  const M={el,chars,boxes:[],last:-1,sz:D.sz,opt,gh:MB&&MB.el===el?MB.gh:false};MB=M;const wmin=1.8*300/D.sz;
@@ -11423,6 +11420,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='vdone'){r=0;const c=S.les[LI],lv=+LI.split('-')[0];c.words.forEach(w=>{if(!S.cards.some(x=>x.h==w.h))S.cards.push({id:Date.now()+S.cards.length,h:w.h,p:w.p,m:w.m,lv,box:0,due:'0'})});pdone()}
  else if(a=='qa'){r=0;const z=Q.qs[Q.i];if(+d.k==z.a){Q.i++;Q.w=null;if(Q.i>=Q.qs.length)pdone();else show()}else{Q.w=+d.k;show()}}
  else if(a=='wmode'){S.wm=d.m}
+ else if(a=='mbforce'){MUF[[...hz(it.zh)].join('')]=1}
  else if(a=='gchk'){r=0;gradeNow()}
  else if(a=='bundo'){r=0;if(bcv&&bcv._lock){netToast('Đã chấm xong. Bấm "Viết lại" để viết lại chữ.',3000)}else{BS.pop();if(bcv&&bcv._r)bcv._r()}}
  else if(a=='bclr'){BS.length=0;if(bcv){bcv._lock=0;if(bcv._r)bcv._r();const g=$('#gres');if(g)g.innerHTML=''}r=0}
@@ -11474,7 +11472,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.09-13';
+const APPV='2026.12.09-14';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
