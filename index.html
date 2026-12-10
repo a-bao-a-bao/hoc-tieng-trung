@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-appl
 #nbar .nb{background:#fff3cd;border:1px solid #e8d48a;color:#5c4a00;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}#nbar .nb.ok{background:#e5f4e4;border-color:#b9dbb7;color:#1d5a2f}#nbar .nb button{margin-left:6px;padding:2px 8px;font-size:13px}
 #ntoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(92vw,520px);background:#1d1b19;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}#ntoast.on{opacity:1}
 .dnb{background:rgba(47,125,79,.16)!important;border-color:var(--ok)!important}.zt.dn{background:rgba(47,125,79,.16);border-color:var(--ok)}
-#nav2,#nav3{flex-wrap:wrap;overflow-x:visible}#nav2 button,#nav3 button{flex:1 1 auto}#nav3:empty,#nav2:empty{display:none;margin:0}#nav2:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#nav2 button{white-space:normal}
+#nav2,#nav3{flex-wrap:wrap;overflow-x:visible}#nav2 button,#nav3 button{flex:1 1 auto}#nav3:empty,#nav2:empty{display:none;margin:0}#nav2:not(:empty),#nav3:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#nav2 button{white-space:normal}
 #gbar{text-align:center}#gbar>button{margin:2px 0 6px}.gres{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--gc);border-radius:12px;padding:10px 12px;margin:6px 0 10px;background:var(--card)}.gp{font-size:30px;font-weight:700;color:var(--gc);min-width:72px;text-align:center}.g-red{--gc:#d32f2f}.g-black{--gc:var(--tx)}.g-green{--gc:#2f9e44}
 h1{font-size:20px;margin:4px 0 12px}.hd{display:flex;align-items:center;gap:10px}.hd h1{margin:4px 0 12px}#bk{font-size:22px;line-height:1;width:44px;height:44px;padding:0;flex:none;margin:0 0 6px}#bk.off{opacity:.45}h2{font-size:16px;margin:0 0 8px}
 nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
@@ -174,7 +174,7 @@ function vWrite(){if(!S.cards.length)return '<div class="card">Hãy thêm từ v
 let hw=null,wc=0,qz=0;const SC={};
 const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const CL=(c,ok,bad)=>{idbG(c).then(d=>{if(d&&d.strokes){SC[c]=d.strokes.length;const e=$('#scn');if(e)e.textContent=SC[c];const df=$('#dfl');if(df)df.innerHTML=dfInner(c);ok(d);return}
- if(!ONL){window.CLE='cần mạng để tải nét chữ này lần đầu (chưa lưu trong máy)';needNet('Tải nét chữ "'+c+'"');bad(new Error('offline'));return}
+ if(!ONL){window.CLE='cần mạng để tải nét chữ này lần đầu (chưa lưu trong máy)';needNet('Tải nét chữ lần đầu (chữ này chưa lưu trong máy)');bad(new Error('offline'));return}
  CL0(c,dd=>{idbP(c,dd);ok(dd)},bad)})};
 const CL0=(c,ok,bad)=>{const n=encodeURIComponent(c)+'.json',B=['https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/','https://unpkg.com/hanzi-writer-data@2.0.1/'],E=[];
  const seq=[[B[0],0,'/+esm'],[B[0],{with:{type:'json'}}],[B[1],{with:{type:'json'}}]];
@@ -10873,7 +10873,10 @@ function wpDist(it,k){const D=WDB(),bp=pyKey(it.p).b;const A=D.filter(x=>x.h!=it
  return A.map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,k).map(x=>x[1])}
 function wpMake(ty,it){const q={k:ty,it,sc:null,px:[],hi:0,pyv:'',pick:null,hint:0,tv:''};
  q.hand=WP.hm=='hand'&&ty!='se'&&[...it.h].length<=10;q.cs=ty=='se'?[]:[...it.h];
- if(ty=='ph')q.o=sh([it,...wpDist(it,3)]);return q}
+ if(ty=='ph'){q.o=sh([it,...wpDist(it,3)]);q.cl=wpClue(it)}return q}
+function wpClue(it){const D=WDB(),k=pyKey(it.p),hm=D.filter(x=>x.t=='c'&&x.h!=it.h&&(()=>{const z=pyKey(x.p);return z.b==k.b&&z.t==k.t})()).map(x=>x.h);
+ const np=v=>String(v||'').toLowerCase().replace(/[\s'’·-]/g,''),ip=np(it.p);const W=D.filter(x=>x.t!='c'&&x.h.includes(it.h)&&x.p&&[...x.h].length<=4&&[...x.h].length>1&&ip&&np(x.p).includes(ip));const pr=x=>(x.lv||9)*3+[...x.h].length+([...x.h].every(c=>c==it.h||S.wk[c])?0:4)+Math.random();const w=W.map(x=>[pr(x),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])[0];
+ return {hm:[...new Set(hm)].length,w:w?{h:[...w.h].map(c=>c==it.h?'＿':c).join(''),p:w.p,m:w.m}:null}}
 function wpStart(){const ty=WP.ty,P=sh(wpItems(ty));const mt=(x,i)=>wpMake(ty=='all'?(i%2?'mh2':'ph'):ty,x);
  if(!P.length){WP.err='Chưa có nội dung phù hợp với lựa chọn này. Hãy đổi phạm vi (ví dụ chọn "Theo cấp độ" hoặc "Tự do"), hoặc đánh dấu thêm chữ đã học ở mục Viết.';WP.run=null;return}
  WP.err='';WP.run={Q:P.slice(0,8).map(mt),i:0,done:0}}
@@ -10892,7 +10895,7 @@ function wpScore(q){const it=q.it;let H=0;
 const wpOK=v=>v>=.99?'✓':v>0?'◐':'✗';
 function wpApply(q){if(q.ap)return;q.ap=1;S.wps=S.wps||{};const x=S.wps[q.k]=S.wps[q.k]||{n:0,s:0};x.n++;x.s+=q.sc||0;save()}
 function wpPrompt(q){const it=q.it;
- if(q.k=='ph')return `<p class="mut">Viết chữ Hán có pinyin sau, rồi chọn nghĩa đúng:</p><div style="text-align:center;font-size:34px" class="py">${esc(it.p)} <button class="ico" data-a="Xqwsay" data-t="${esc(it.h)}">🔊</button></div>`;
+ if(q.k=='ph'){const cl=q.cl||(q.cl=wpClue(it));return `<p class="mut">Viết chữ Hán có pinyin sau, rồi chọn nghĩa đúng:</p><div style="text-align:center;font-size:34px" class="py">${esc(it.p)} <button class="ico" data-a="Xqwsay" data-t="${esc(it.h)}">🔊</button></div><div style="text-align:center;margin:4px 0 8px">${cl.w?`Gợi ý: chữ cần viết nằm trong từ <b class="zh" style="font-size:22px">${esc(cl.w.h)}</b> <span class="py">${esc(cl.w.p)}</span> <span class="mut">(${esc(cl.w.m)})</span>`:`Gợi ý nghĩa: <b>${esc(it.m)}</b>`}${cl.hm?`<div class="mut" style="font-size:13px">Có ${cl.hm} chữ khác cũng đọc là “${esc(it.p)}”, dựa vào gợi ý để viết đúng chữ.</div>`:''}</div>`}
  if(q.k=='mh2')return `<p class="mut">Viết chữ Hán có nghĩa sau, rồi chọn pinyin:</p><div style="text-align:center;font-size:22px">${esc(it.m)}</div>`;
  if(q.k=='wd')return `<p class="mut">Viết ${[...it.h].length} chữ Hán có nghĩa sau:</p><div style="text-align:center;font-size:22px">${esc(it.m)}</div>${q.hint?`<p class="mut" style="text-align:center">Gợi ý pinyin: <b class="py">${esc(it.p)}</b></p>`:`<div style="text-align:center"><button data-a="Xqwh">Gợi ý pinyin (trừ 20% điểm)</button></div>`}`;
  return `<p class="mut">Viết câu sau bằng chữ Hán:</p><div style="text-align:center;font-size:20px">${esc(it.vi)}</div>`}
@@ -11479,7 +11482,7 @@ const initS=()=>claude.use('sample').then(s=>{sample=wrapS(s);SS=s?'ok':'null';i
 if(window.claude){RETRYS=initS;initS();
  claude.use('dictation').then(d=>{if(!d)return;dict=d;d.onPartial(({text})=>{const i=$('#'+MT);if(i)i.value=base+text});d.onFinal(({text})=>{base+=text;const i=$('#'+MT);if(i)i.value=base;if(VF&&text.trim()){clearTimeout(VT);VT=setTimeout(async()=>{try{await d.stop()}catch(e){}if(VF)VF()},1300)}});d.onState(({state,reason})=>{document.querySelectorAll('[data-a=mic]').forEach(m=>m.classList.toggle('on',state=='listening'&&(m.dataset.tid||'inp')==MT));if(reason=='not_granted'||reason=='unavailable')vmsg('Không dùng được micro. Hãy gõ phím hoặc kiểm tra quyền micro.')});if(tab=='speak'){const m=$('#mic');if(m)m.hidden=false}}).catch(()=>{})}
 
-const APPV='2026.12.10-08';
+const APPV='2026.12.10-09';
 try{const pv=localStorage.getItem('hsk3v');if(pv&&pv!==APPV)setTimeout(()=>netToast('HSK 3.0 đã được cập nhật bản mới. Dữ liệu của anh vẫn giữ nguyên.',9000),800);localStorage.setItem('hsk3v',APPV)}catch(e){}
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.update&&r.update()}).catch(()=>{})})}
 </script></body></html>
