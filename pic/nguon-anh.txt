@@ -1,0 +1,167 @@
+Nguồn ảnh trong mục Đề thi thử (app HSK 3.0)
+Ảnh chụp thật lấy từ bộ dữ liệu Open Images (Google). Đã cắt khung 4:3 và thu nhỏ.
+Mỗi dòng: mã ảnh | tác giả | giấy phép | trang gốc
+
+p000 | Robert | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jemimus/6783247947
+p001 | Shawn Collins | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/affiliate/4709794899
+p002 | shinji_w | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/shisho_1975/5059714120
+p003 | Karl Baron | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/kalleboo/2220448123
+p004 | B b | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/bani-31/8618926817
+p005 | @gletham GIS, Social, Mobile Tech Images | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/gisuser/7857582980
+p006 | Pietro Zanarini | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/zipckr/4799729879
+p007 | Dave Proffer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/deepphoto/3940121738
+p008 | Hans Kylberg | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/visulogik/366800868
+p009 | Divya Kudua | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/63585301@N08/17177272881
+p010 | Linda Hartley | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lindah/19832391558
+p011 | pointnshoot | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/pointnshoot/293476715
+p012 | Ians Takezo | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ianstakezo/8590581983
+p013 | Joy | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/joyosity/3575474171
+p014 | Mr Thinktank | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/tahini/8543286115
+p015 | Paul Downey | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/psd/8237797
+p016 | Fil.Al | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/fbohac/3301202221
+p017 | Naotake Murayama | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/naotakem/15774007114
+p018 | Betsy Weber | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/betsyweber/3465006213
+p019 | Derek Keats | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dkeats/6208772998
+p020 | Cliff | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/nostri-imago/3360079053
+p021 | Jodie Wilson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jumpyjodes/3701566731
+p022 | bushie | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/bushie/352557723
+p023 | BLM Nevada | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/blmnevada/8058438546
+p024 | Global Reactions | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lmlienau/4966319646
+p025 | Vanessa Porter | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/thevelvetbird/7995105824
+p026 | Terry Whalebone | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/terry_wha/1075300498
+p027 | Duncan Currier | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/minichrisy/5297729404
+p028 | Graham Richardson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/didbygraham/5499882919
+p029 | billy1125 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/billy1125/15919254396
+p030 | Yun Huang Yong | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/goosmurf/559647562
+p031 | Amila Tennakoon | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lakpura/15633406670
+p032 | Lombardo Bikes Asia Pacific | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lombardo-bikes-asia-pacific/15066502381
+p033 | easylocum | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/easylocum/2920681507
+p034 | Wicker Paradise | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/wicker-furniture/8661214563/
+p035 | Christopher Michel | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/cmichel67/12849815803
+p036 | Jim, the Photographer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jcapaldi/7170292789
+p037 | Tristan Ferne | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/tristanf/4426815925
+p038 | Rachel Samanyi | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/sarairachel/8104695484
+p039 | Veronika Brazdova | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/veronika_brazdova/3253505039
+p040 | Ken | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/29819592@N04/3409634175
+p041 | TheBusyBrain | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/thebusybrain/2910109041
+p042 | Mark Hodson Photos | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/markhodson/15957442702
+p043 | foeoc kannilc | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/foeock/7169493730
+p044 | Brian Wiseman | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/133177632@N07/17415338080
+p045 | Andrew Toskin | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/andrewtoskin/15367958348
+p046 | Public.Resource.Org | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/publicresourceorg/494058107
+p047 | SPERA.de Designerschuhe, Taschen und Accessoires | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/spera-designerschuhe/20630019566
+p048 | zeevveez | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/zeevveez/5542104585
+p049 | DLG Images | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/131260238@N08/16606777908
+p050 | StarsApart | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/meginsanity/16356981361
+p051 | Poakpong | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/poakpong/9110858118
+p052 | Ross Elliott | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ross_elliott/3572889274
+p053 | huzu1959 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/huzu1959/4100052153
+p054 | Maja Dumat | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/blumenbiene/7516215014
+p055 | LG전자 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lge/15025713955
+p056 | Tate Johnson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/tatejohnson/3393998377
+p057 | kanchan7581 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/49590946@N03/15573225557
+p058 | E. Dronkert | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dnet/7190900738
+p059 | David Berkowitz | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/davidberkowitz/4870877980
+p060 | Otávio Nogueira | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/55953988@N00/3889386951
+p061 | NOAA Photo Library | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/noaaphotolib/5029595455
+p062 | www.visitfollo.no | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/36647977@N07/3378081323
+p063 | Y&#x27;amal | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/bonvoyagetohappy/8078890813
+p064 | flowcomm | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/flowcomm/5089995237
+p065 | Irekia | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/irekia/8188093906
+p066 | One Laptop per Child | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/olpc/2906533989
+p067 | Jordan Fischer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jordanfischer/5932263492
+p068 | jo.sau | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/johnas/7577284698
+p069 | Paul Irish | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/paul_irish/3786164190/
+p070 | Alex Liivet | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/alexmartin81/5503382536
+p071 | Michael Rehfeldt | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ipjmike/193749376
+p072 | Jeremy Segrott | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/126337928@N05/15968157698
+p073 | Monrovia Public Library | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/monroviapubliclibrary/3622924287
+p074 | Art Poskanzer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/posk/4656720749
+p075 | mauroguanandi | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/mauroguanandi/9241019337
+p076 | Ministério da Cultura | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ministeriodacultura/12367934884
+p077 | dvs | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dvs/1184270959
+p078 | flightlog | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/flightlog/15693295355/
+p079 | Filmfestival Linz | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/crossingeurope/7116882287
+p080 | Kat | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/tyger_lyllie/202126109
+p081 | Possible | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/nyayahealth/6892315739
+p082 | Saludand | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/60472693@N05/5859684968
+p083 | Geschiedenis van Zuid-Holland | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/provinciaalhistorischcentrumzuidholland/5576421083
+p084 | Fast Forward Event Productions | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/sdbaywinefoodfest/3654651078
+p085 | Betsssssy | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/betsssssy/6095161448
+p086 | gisele13 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/gisele13/4407101850
+p087 | Wesley Fryer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/wfryer/11091828825
+p088 | Todd Horner | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/thorner/12067355/
+p089 | Maria Ly | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/mariachily/2067206881
+p090 | Hey Paul | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/heypaul/3438429835
+p091 | Joi Ito | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/joi/6299463695
+p092 | Prefeitura Municipal Itanhaém | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/governomunicipaldeitanhaem/6800128340
+p093 | Alexander Plushev | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/plushev/3467865214
+p094 | JVCAmerica | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jvcamerica/8630755877
+p095 | Juan Bendana | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/greenplastic875/7194219556
+p096 | Michael Guzman | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/magislandphotos/8256188785
+p097 | Irish Defence Forces | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dfmagazine/4112896088
+p098 | Matthew Wilkinson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/manc72/7630204884
+p099 | Nick Hubbard | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/nickhubbard/16461521606
+p100 | angela n. | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/aon/7940863182/
+p101 | alainalele | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/alainalele/4718083330
+p102 | Lisa Williams | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lisawilliams/8290154820
+p103 | Clinton &amp; Charles Robertson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dad_and_clint/8688168072
+p104 | KmilaS | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/camilasegura/557776864
+p105 | George M. Groutas | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jorge-11/3036695011
+p106 | Mario Carvajal | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/mario_carvajal/2174471417
+p107 | Roland Tanglao | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/roland/3018029589
+p108 | Don DeBold | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ddebold/14802556526
+p109 | ataelw | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/8053388@N06/5440247694/
+p110 | yezi9713 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/yezi9713/124574364
+p111 | Jase Samsara | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/khemara/6485546293
+p112 | thetaxhaven | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/83532250@N06/7650804590
+p113 | HUHEZI (Mondragon Unibertsitatea) | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/huhezi/16625269620
+p114 | SuSanA Secretariat | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/gtzecosan/7217991904
+p115 | Comisión Interamericana de Derechos Humanos | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/cidh/16688713530
+p116 | ann harkness | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/annharkness/10236122973
+p117 | Cluster Munition Coalition | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/clustermunitioncoalition/4923236044/
+p118 | Secretaría de Movilidad de Medellín | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/transitomedellin/20657698169
+p119 | Cliff | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/nostri-imago/3535258922
+p120 | Michelle Lee | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/xmichh/7446626742
+p121 | Stefan Krasowski | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/rapidtravelchai/21213017581
+p122 | Wystan | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/70251312@N00/14290258726
+p123 | Ninian  Reid | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ninian_reid/16051602022
+p124 | srgpicker | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/srgblog/1732461298
+p125 | Jarrett Campbell | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/wjarrettc/437713249
+p126 | Alan Light | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/alan-light/14106895417
+p127 | Jess Brown | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/28600623@N03/5843385162
+p128 | Bev Sykes | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/basykes/3481938733
+p129 | David Shankbone | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/shankbone/5420548306
+p130 | Eladio Anxo Fernández Manso | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/32421400@N04/4959209711
+p131 | Dominic Alves | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dominicspics/4101211265
+p132 | SuSanA Secretariat | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/gtzecosan/3331045024
+p133 | Omar Bárcena | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/omaromar/9857059
+p134 | 陈文 | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/univers-finder/16730430958
+p135 | Lyn Gateley | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/lyng883/2290040227
+p136 | Maria del Mar | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/mariauoc/17170496249
+p137 | Brian Gratwicke | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/briangratwicke/7848217986
+p138 | Sara Golemon | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/pollita/6204697240
+p139 | Adam Dachis | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dachis/12111267124
+p140 | Daiji Hirata | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/daijihirata/6983949134
+p141 | Syed Ikhwan | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/syedikhwan/9039956394
+p142 | Foreign and Commonwealth Office | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/foreignoffice/4814413087
+p143 | MRS Movimiento Renovador Sandinista | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/partidomrs/16250810416
+p144 | Tatsuo Yamashita | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/yto/6927566581
+p145 | Niels Heidenreich | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/schoschie/8821317
+p146 | funky1opti | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/funky1opti/3030822694
+p147 | Maja Dumat | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/blumenbiene/8315818414
+p148 | Serge Melki | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/sergemelki/2982440687
+p149 | Ray Bouknight | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/raybouk/9132402112
+p150 | Irish Defence Forces | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/dfmagazine/4112201907
+p151 | Mozilla in Europe | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/mozillaeu/10511544126/
+p152 | Galia Unplugged | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/galiaunplugged/5747569117
+p153 | Jim, the Photographer | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/jcapaldi/8691463608
+p154 | Mr. Blue MauMau | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/bluemaumau/16575269053
+p155 | Daniel Simpson | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/leinadsimpson/18559661
+p156 | Daniel Lobo | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/62518311@N00/74841568
+p157 | Ramón Cutanda López | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/ramoncutanda/3873753223
+p158 | Steve Parker | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/sparker/496394718
+p159 | Antonio Rubio | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/61223211@N00/2811718952
+p160 | Wikimapa | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/wikimapa/6641861493/
+p161 | LosMocanos.com | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/losmocanos/5768119740
+p162 | Media Mike Hazard | https://creativecommons.org/licenses/by/2.0/ | https://www.flickr.com/photos/88709139@N08/15071977359
