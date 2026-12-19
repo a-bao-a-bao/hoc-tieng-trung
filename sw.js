@@ -1,4 +1,4 @@
-const V='2026.12.20-03',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
+const V='2026.12.20-04',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const PICS=Array.from({length:163},(_,i)=>'./pic/p'+String(i).padStart(3,'0')+'.jpg');
 const LIBS=['https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js'];
