@@ -1,4 +1,4 @@
-const V='2026.12.20-11',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
+const V='2026.12.20-12',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const PICS=Array.from({length:163},(_,i)=>'./pic/p'+String(i).padStart(3,'0')+'.jpg');
 PICS.push('./pic/fe96.webp');
