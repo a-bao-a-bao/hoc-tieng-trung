@@ -398,7 +398,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
 .uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.22-05</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.22-06</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10600,7 +10600,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.22-05';
+const APPV='2026.12.22-06';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -25158,8 +25158,8 @@ SEC.prac.push(['doc','Luyện đọc']);
 GDS.doc='Đọc hội thoại, bài văn, bài báo, thông tin hữu ích về Trung Quốc theo cấp HSK. Bật tắt pinyin và dịch nghĩa, có từ vựng, ngữ pháp và câu hỏi kiểm tra. Bài đã có dùng được khi không có mạng, soạn bài mới cần mạng.';
 var DOC={lv:0,id:'',add:'',tp:'',gen:0,msg:'',err:'',a:{},done:0,ai:{},play:-1,sh:0,del:0};
 const DKN={d:['Hội thoại','💬','#ff6b8a'],n:['Bài báo','📰','#3fb8ff'],w:['Bài văn','📖','#a57bff'],i:['Thông tin hữu ích','🏮','#22b07d']};
-/* loại bài hợp với từng cấp: 1–3 hội thoại, bài văn; 4–6 đủ bốn loại; 7–9 bỏ hội thoại. Loại khác chỉ hiện khi đã có bài thêm từ trước. */
-const DKO=lv=>lv<=3?['d','w']:lv<=6?['d','n','w','i']:['n','w','i'],DKL=lv=>['d','n','w','i'].filter(k=>DKO(lv).includes(k)||dcVis(lv).some(b=>b.k==k));
+/* loại bài hợp với từng cấp: 1–3 hội thoại, bài văn; 4 đủ bốn loại; từ 5 bỏ hội thoại. Loại khác chỉ hiện khi đã có bài thêm từ trước. */
+const DKO=lv=>lv<=3?['d','w']:lv==4?['d','n','w','i']:['n','w','i'],DKL=lv=>['d','n','w','i'].filter(k=>DKO(lv).includes(k)||dcVis(lv).some(b=>b.k==k));
 const DLC=['','#3fb8ff','#22b07d','#7b8cff','#ff9f43','#ff6b8a','#a57bff','#e0567a'],DLI=['','🌱','🌿','🌳','⛰','🦅','🚀','🏆'];
 const DLD=['','khoảng 80 chữ','khoảng 150 chữ','khoảng 220 chữ','khoảng 320 chữ','khoảng 450 chữ','khoảng 500 chữ','khoảng 550 chữ'];
 const DLN=[0,80,140,210,310,430,500,560],DQN=[0,3,4,5,6,7,8,10];
@@ -25208,7 +25208,7 @@ function dcGsrc(g){dcIdx();const id=g.s||(g.d||g.w?'':dcGm(g.t));if(id&&PRE[id])
 const dcSrcH=t=>`<small class="dsrc">(${esc(t)})</small>`;
 /* ---------- màn hình ---------- */
 function vDoc(){const b=DOC.id&&dcGet(DOC.id);if(b)return vDocRead(b);DOC.id='';return DOC.lv?vDocLv(DOC.lv):vDocHome()}
-function vDocHome(){return uSec('Luyện đọc','chọn cấp độ')+`<div class="ugrid">${[1,2,3,4,5,6,7].map(l=>{const A=dcVis(l),r=A.filter(b=>dcRh(b.id).r).length;return uTile({a:'Xdoc_lv',v:l,i:DLI[l],b:'HSK '+LB(l),s:`${DLD[l]}<br>Đã đọc ${r}/${A.length} bài`,c:DLC[l],tag:r&&r==A.length?'✓':''})}).join('')}</div><p class="mut" style="margin:14px 4px">HSK 1–3 có hội thoại và bài văn ngắn. Từ HSK 4 có thêm bài báo và thông tin hữu ích về Trung Quốc. Vào từng cấp, bấm ＋ Thêm ở phần bạn muốn để có bài đọc mới.</p>`}
+function vDocHome(){return uSec('Luyện đọc','chọn cấp độ')+`<div class="ugrid">${[1,2,3,4,5,6,7].map(l=>{const A=dcVis(l),r=A.filter(b=>dcRh(b.id).r).length;return uTile({a:'Xdoc_lv',v:l,i:DLI[l],b:'HSK '+LB(l),s:`${DLD[l]}<br>Đã đọc ${r}/${A.length} bài`,c:DLC[l],tag:r&&r==A.length?'✓':''})}).join('')}</div><p class="mut" style="margin:14px 4px">HSK 1–3 có hội thoại và bài văn ngắn. HSK 4 có thêm bài báo và thông tin hữu ích về Trung Quốc. Từ HSK 5 không còn hội thoại. Vào từng cấp, bấm ＋ Thêm ở phần bạn muốn để có bài đọc mới.</p>`}
 function dcScore(id){const s=(dcRh(id).s||[]);return s.length?s.reduce((a,x)=>x.ok/x.n>a.ok/a.n?x:a,s[0]):null}
 function vDocLv(l){const A=dcAll(l),hid=A.filter(b=>dcRh(b.id).hide);
  return uSec('Luyện đọc HSK '+LB(l),DLD[l]+', '+DQN[l]+' câu hỏi mỗi bài')+DKL(l).map(k=>{const L=A.filter(b=>b.k==k&&(DOC.sh||!dcRh(b.id).hide)),n=DKN[k];
