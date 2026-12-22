@@ -1,7 +1,7 @@
-const V='2026.12.22-06',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
+const V='2026.12.22-07',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./font/XRXV3I6Li01BKofINeaB.woff2','./font/XRXV3I6Li01BKofIO-aBXso.woff2','./font/XRXV3I6Li01BKofIOuaBXso.woff2','./font/wXKrE3kTposypRyd51bcANwr.woff2','./font/wXKrE3kTposypRyd51fcANwr.woff2','./font/wXKrE3kTposypRyd51jcAA.woff2'];
 const PICS=Array.from({length:163},(_,i)=>'./pic/p'+String(i).padStart(3,'0')+'.jpg');
-PICS.push('./pic/fe96.webp','./pic/corgi.png','./pic/corgi-dau.png',...[1,2,3,'3b',4,5,6,7].map(i=>'./pic/doc-'+i+'.webp'));
+PICS.push('./pic/fe96.webp','./pic/corgi.png','./pic/corgi-dau.png',...[1,2,3,'3b',4,5,6,7].map(i=>'./pic/doc-'+i+'.webp'),...[1,2,3,4].map(i=>'./pic/kai-'+i+'.woff2'));
 const LIBS=['https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);await c.addAll(FILES);const d=await caches.open(CDN);await Promise.all(LIBS.map(u=>fetch(u).then(r=>r.ok&&d.put(u,r)).catch(()=>{})));self.skipWaiting();caches.open(PIC).then(p=>Promise.all(PICS.map(u=>p.match(u).then(m=>m||fetch(u).then(r=>r.ok&&p.put(u,r)).catch(()=>{}))))).catch(()=>{})})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==SHELL&&k!==CDN&&k!==PIC)await caches.delete(k);await self.clients.claim()})())});
