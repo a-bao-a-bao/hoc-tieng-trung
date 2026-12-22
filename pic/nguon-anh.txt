@@ -197,3 +197,5 @@ Giao diện bản 2026.12.22-01
 
 Bản 2026.12.22-02
 - pic/corgi.png, pic/corgi-dau.png và biểu tượng app icon-*.png, apple-touch-icon.png: linh vật "Corgi cử nhân", vẽ riêng cho app này (thay hình pic/cho.png ở bản 22-01).
+
+doc-1.webp … doc-7.webp: tranh minh họa bài Luyện đọc, nền tự vẽ (SVG) ghép hình Fluent Emoji 3D của Microsoft (giấy phép MIT) và linh vật Corgi của app.
