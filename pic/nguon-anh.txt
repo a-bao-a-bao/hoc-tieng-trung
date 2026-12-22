@@ -194,3 +194,6 @@ MIT License
 Giao diện bản 2026.12.22-01
 - pic/cho.png (linh vật chú chó nhỏ) và các biểu tượng app icon-*.png, apple-touch-icon.png: dựng từ hình "Dog face" 3D của bộ Fluent Emoji (Microsoft), giấy phép MIT (xem thông báo MIT ở trên).
 - Phông chữ font/*.woff2: Nunito (tác giả Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin) và Baloo 2 (Ek Type), cả hai theo giấy phép SIL Open Font License 1.1 (https://openfontlicense.org), tải từ Google Fonts.
+
+Bản 2026.12.22-02
+- pic/corgi.png, pic/corgi-dau.png và biểu tượng app icon-*.png, apple-touch-icon.png: linh vật "Corgi cử nhân", vẽ riêng cho app này (thay hình pic/cho.png ở bản 22-01).

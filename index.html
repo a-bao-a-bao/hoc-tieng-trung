@@ -371,8 +371,9 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .ubgrid>.ubig:last-child:nth-child(odd){grid-column:1/-1}
 
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
+.uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại màn hình trước" title="Quay lại">←</button><span class="uav"><img src="pic/cho.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.22-01</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại màn hình trước" title="Quay lại">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.22-02</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10574,7 +10575,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.22-01';
+const APPV='2026.12.22-02';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -25038,9 +25039,9 @@ function uTile(o){return `<button class="ut" style="--c:${o.c}" data-a="${o.a||'
 function uSec(h,s){return `<div class="usec"><h3>${h}</h3>${s?`<span>${s}</span>`:''}</div>`}
 function uDue(){const td=day(0);return (S.cards||[]).filter(c=>c.due<=td).length}
 function uHero(){const id=uNext();
- if(!id)return `<div class="uhero"><h2>Đã học xong HSK 1–6</h2><div class="uzh">Có thể ôn tập hoặc làm đề thi thử</div><button class="ucta" data-a="tab" data-t="mock">▶ Làm đề thi thử</button><img class="umas" src="pic/cho.png" alt=""></div>`;
+ if(!id)return `<div class="uhero"><h2>Đã học xong HSK 1–6</h2><div class="uzh">Có thể ôn tập hoặc làm đề thi thử</div><button class="ucta" data-a="tab" data-t="mock">▶ Làm đề thi thử</button><img class="umas" src="pic/corgi.png" alt=""></div>`;
  const b=typeof BKL=='function'?BKL(id):null,n=ALLL(id).length,c=cnt(id),parts=ALLL(id).filter(x=>dn(id,x[0])).map(x=>x[1]).slice(0,3);
- return `<div class="uhero"><h2>${c?'Học tiếp':'Bài tiếp theo'} · Bài ${id}</h2><div class="uzh">${b&&b.zh?`<span class="zh" style="font-size:inherit;font-weight:700">${esc(b.zh)}</span> <span>· ${esc(b.vi||'')}</span>`:esc(LN(id))}</div>${bar(n?c/n:0)}<div class="ust">Đã xong ${c}/${n} phần${parts.length?' · '+parts.map(p=>esc(p)+' ✓').join(' '):''}</div><button class="ucta" data-a="Xhgo" data-id="${id}">▶ ${c?'Học tiếp':'Bắt đầu học'}</button><img class="umas" src="pic/cho.png" alt=""></div>`}
+ return `<div class="uhero"><h2>${c?'Học tiếp':'Bài tiếp theo'} · Bài ${id}</h2><div class="uzh">${b&&b.zh?`<span class="zh" style="font-size:inherit;font-weight:700">${esc(b.zh)}</span> <span>· ${esc(b.vi||'')}</span>`:esc(LN(id))}</div>${bar(n?c/n:0)}<div class="ust">Đã xong ${c}/${n} phần${parts.length?' · '+parts.map(p=>esc(p)+' ✓').join(' '):''}</div><button class="ucta" data-a="Xhgo" data-id="${id}">▶ ${c?'Học tiếp':'Bắt đầu học'}</button><img class="umas" src="pic/corgi.png" alt=""></div>`}
 function uBig(o){return `<button class="ubig" style="--c:${o.c}" data-a="sec" data-s="${o.s}">${o.tag?`<span class="utag">${esc(o.tag)}</span>`:''}<span class="uti">${uiIc(o.i)}</span><span class="ubt"><b>${o.b}</b><small>${o.d}</small></span><span class="uar">›</span></button>`}
 function vHome(){const id=uNext(),lv=id?+id.split('-')[0]:7;
  return uHero()+uSec('Chọn mục học','bấm vào một ô để xem các mục nhỏ')+`<div class="ubgrid">${[
@@ -25073,7 +25074,7 @@ function uHead(){const s=document.getElementById('uhsub');if(s)s.textContent=`H�
 xH=(o=>function(a,d,b){if(a=='Xhome'){sec='home';tab='home';LI=null;P=null;Q=null;HK=null;LT=null;RV.win=0;queue=[];it=null;res='';show();return}if(a=='Xhgo'){sec='learn';tab='les';LI=d.id;P=null;Q=null;HK=null;GERR=null;RV.win=0;show();return}return o.apply(this,arguments)})(xH);
 show=(o=>function(){const r=o.apply(this,arguments);try{uHead()}catch(e){}return r})(show);
 function uNav(){const n=document.getElementById('nav');if(!n)return;const B=(on,a,x,ic,l,ti)=>`<button class="unb${on?' on':''}" data-a="${a}" ${x} aria-label="${ti}" title="${ti}"><span class="uni">${ic}</span><span>${l}</span></button>`;
- n.innerHTML=B(tab=='home','Xhome','','<img src="pic/cho.png" alt="">','Trang chủ','Về trang chủ')+B(sec=='dic','sec','data-s="dic"',uiIc('📖'),'Từ điển','Từ điển')+B(sec=='bk','sec','data-s="bk"',uiIc('☁'),'Sao lưu','Sao lưu và khôi phục tiến độ')}
+ n.innerHTML=B(tab=='home','Xhome','','<img src="pic/corgi-dau.png" alt="">','Trang chủ','Về trang chủ')+B(sec=='dic','sec','data-s="dic"',uiIc('📖'),'Từ điển','Từ điển')+B(sec=='bk','sec','data-s="bk"',uiIc('☁'),'Sao lưu','Sao lưu và khôi phục tiến độ')}
 show=(o=>function(){const r=o.apply(this,arguments);try{uNav()}catch(e){}return r})(show);
 
 nbar();show();
