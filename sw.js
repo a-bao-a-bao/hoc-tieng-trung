@@ -1,4 +1,4 @@
-const V='2026.12.22-07',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
+const V='2026.12.22-08',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./font/XRXV3I6Li01BKofINeaB.woff2','./font/XRXV3I6Li01BKofIO-aBXso.woff2','./font/XRXV3I6Li01BKofIOuaBXso.woff2','./font/wXKrE3kTposypRyd51bcANwr.woff2','./font/wXKrE3kTposypRyd51fcANwr.woff2','./font/wXKrE3kTposypRyd51jcAA.woff2'];
 const PICS=Array.from({length:163},(_,i)=>'./pic/p'+String(i).padStart(3,'0')+'.jpg');
 PICS.push('./pic/fe96.webp','./pic/corgi.png','./pic/corgi-dau.png',...[1,2,3,'3b',4,5,6,7].map(i=>'./pic/doc-'+i+'.webp'),...[1,2,3,4].map(i=>'./pic/kai-'+i+'.woff2'));
