@@ -690,7 +690,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
 .uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-12</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-13</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10692,7 +10692,7 @@ const STG=l=>l<3?'Sơ cấp':l<6?'Trung cấp':'Cao cấp';
 const LDS=['Giao tiếp đơn giản trong tình huống đời thường','Giao tiếp cơ bản trong đời sống, học tập và công việc','Giao tiếp hiệu quả trong đời sống, học tập và công việc','Giao tiếp đầy đủ, mạch lạc trong đời sống, học tập và công việc','Giao tiếp chính xác, phù hợp trong công việc và học thuật','Giao tiếp phong phú, lưu loát trong công việc, học thuật và chuyên môn chung','Giao tiếp chuẩn mực, lưu loát trong công việc, chuyên môn chung và học thuật chung','Giao tiếp phù hợp và chuyên sâu trong công việc, chuyên môn chung và học thuật chung','Giao tiếp chính xác, chuyên sâu trong nghề nghiệp, chuyên môn và học thuật'];
 const LS=CUR.flatMap((a,l)=>a.map((t,k)=>({id:(l+1)+'-'+(k+1),t})));
 const TK=[['v','Từ vựng'],['t','Bài học'],['g','Ngữ pháp']],TKC=['c','Chữ Hán'];
-const PK=[['pv','Từ vựng'],['pg','Ngữ pháp'],['pl','Nghe'],['pr','Đọc'],['pw','Viết'],['h','HSKK theo chủ đề'],['pb','Sách bài tập'],['px','Bài tập tự soạn']];
+const PK=[['pb','Sách bài tập'],['pv','Từ vựng'],['pg','Ngữ pháp'],['pl','Nghe'],['pr','Đọc'],['pw','Viết'],['h','HSKK theo chủ đề'],['px','Bài tập tự soạn']];
 const ALL=[...TK,...PK],tn=k=>[...ALL,TKC].find(x=>x[0]==k)[1],LN=id=>LS.find(x=>x.id==id).t;
 const dn=(id,k)=>!!(S.pr[id]||{})[k],PKL=id=>PK.filter(x=>x[0]!='pb'||+id.split('-')[0]<=3),ALLL=id=>[...TK,...PKL(id)],cnt=id=>ALLL(id).filter(x=>dn(id,x[0])).length,done=id=>cnt(id)==ALLL(id).length||['ps','pd','pp'].every(k=>dn(id,k))&&ALLL(id).every(x=>x[0]=='pg'||dn(id,x[0])),unlocked=i=>true;
 function MIG(){
@@ -11020,7 +11020,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.25-12';
+const APPV='2026.12.25-13';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
