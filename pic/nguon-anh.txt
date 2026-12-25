@@ -199,3 +199,6 @@ Bản 2026.12.22-02
 - pic/corgi.png, pic/corgi-dau.png và biểu tượng app icon-*.png, apple-touch-icon.png: linh vật "Corgi cử nhân", vẽ riêng cho app này (thay hình pic/cho.png ở bản 22-01).
 
 doc-1.webp … doc-7.webp, doc-3b.webp: tranh minh họa bài Luyện đọc, nền tự vẽ (SVG) ghép hình Fluent Emoji 3D của Microsoft (giấy phép MIT) và linh vật Corgi của app.
+
+Ảnh b011, b073, b076, b080, b083, b091, b116, b135, b138, b143, b150: cùng tác giả, giấy phép và trang gốc với ảnh p cùng số, giữ đủ khung hình, cỡ lớn hơn.
+Phông kbk-1…4.woff2: Fandol Kai (Clerk Ma, Jie Su), giấy phép GPL kèm font exception, chuyển sang TrueType và tách nhỏ.
