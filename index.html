@@ -664,7 +664,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
 .uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-05</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-06</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10991,7 +10991,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.25-05';
+const APPV='2026.12.25-06';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -36236,7 +36236,7 @@ function bkTab(id,D,t){const T=t[0][0]=='k',i=+t[0][1],k=T?D.K[i]:null,n0=T?D.K.
  const pg=!B||bkS.pg,ok=bkS.st[D.bk.f]=='ok',run=CT.k==ctK(id,i)&&CT.st=='run',bar=ctBar(id,D,i,B),hd=`<div class="bkhd">${sw}${B?`<button data-a="Xgkbk" data-v="pg">${bkS.pg?'Về dạng chữ':'Xem trang sách gốc'}</button>`:''}${B&&!pg&&!BKDR[ctK(id,i)]&&!CT.ed?`<button data-a="Xgkbk" data-v="ce">Sửa chữ</button>`:''}${pg&&ok&&!run?(ctOk()?`<button class="ctgo" data-a="Xgkbk" data-v="ct">✨ ${B?'Chuyển lại thành chữ':'Chuyển thành chữ'}</button>`:`<span class="mut">✨ Chuyển thành chữ: ${window.claude?'chưa kết nối được AI':'chỉ có khi mở app trong Claude'}</span>`):''}</div>${bar}`;
  if(CT.ed&&CT.ed.k==ctK(id,i)&&!pg)return hd+ctEdit(ctK(id,i));
  if(!pg)return hd+bnText(id,D,i,B,n0,'b');
- return hd+`<div class="gkg bkg"><div class="card bkcd">${bkPages(D,t)}</div><div class="bksd"><aside class="gkws"><h3><span data-nopy>生词</span> <small>Từ mới · ${k.W.length} từ</small></h3>${gkWl(k.W,n0)}</aside>${bkGr(id,k)}</div></div>`}
+ return hd+`<div class="card bkcd">${bkPages(D,t)}</div>`}
 /* bài khóa chuyển từ ảnh sách của người dùng: nằm trong kho dữ liệu riêng của tài khoản (sach/<bài>_<số>), không có trong mã nguồn; máy giữ bản đệm để dùng khi mất mạng */
 const BKTX={};
 function bkTxt(id,i){const k=id+'_'+i;if(BKTX[k]===undefined){BKTX[k]=null;bkTxGet(k)}return BKTX[k]}
@@ -36284,15 +36284,16 @@ Trả về DUY NHẤT một JSON:
 "s":[["người nói","câu tiếng Trung","nghĩa",0]],
 "q":[["câu hỏi trắc nghiệm","nghĩa",[["lựa chọn","nghĩa"]],số thứ tự lựa chọn đúng tính từ 0]],
 "o":[["câu hỏi trả lời theo bài khóa","nghĩa","câu trả lời mẫu tiếng Trung do bạn viết","nghĩa"]],
-"r":["đoạn gợi ý kể lại (复述), chỗ trống ghi ……","nghĩa"]}
-Ghi chú cho "s": hội thoại thì mỗi lượt nói là một phần tử, hai người cùng nói thì nối tên bằng 、, dòng xen giữa không có người nói thì để người nói là "". Đoạn văn thì mỗi câu là một phần tử, người nói là "", số cuối là 1 nếu câu mở đầu một đoạn mới. Phần nào sách không có thì để mảng rỗng.`;
+"r0":"dòng đề bài có chữ 复述 chép nguyên từ hình, để trống nếu trong hình không có dòng đó",
+"r":["đoạn gợi ý kể lại in ngay dưới dòng 复述 đó, chép nguyên, chỗ trống ghi ……","nghĩa"]}
+Ghi chú cho "s": hội thoại thì mỗi lượt nói là một phần tử, hai người cùng nói thì nối tên bằng 、, dòng xen giữa không có người nói thì để người nói là "". Đoạn văn thì mỗi câu là một phần tử, người nói là "", số cuối là 1 nếu câu mở đầu một đoạn mới. Phần nào sách không có thì để mảng rỗng, tuyệt đối không tự soạn thêm câu hỏi hay đoạn gợi ý kể lại.`;
 /* đổi câu trả lời của AI sang dữ liệu bài khóa; thiếu phần chính thì báo lỗi */
 function ctMake(j,D,i){const z=x=>String(x==null?'':x).trim().slice(0,900),han=x=>/[\u3400-\u9fff]/.test(x),pr=a=>Array.isArray(a)?[z(a[0]),z(a[1])]:['',''];if(!j||!Array.isArray(j.s))throw{code:'invalid_json'};
  const dg=!!+j.dg,x0=D.K[i].X||{},s=[];j.s.slice(0,80).forEach(a=>{if(!Array.isArray(a)||!han(z(a[1])))return;if(!dg&&+a[3]&&s.length)s.push(null);const w=dg?z(a[0]).slice(0,40):'';s.push(w?[z(a[1]),z(a[2]),'',w]:[z(a[1]),z(a[2])])});
  if(s.filter(Boolean).length<2)throw{code:'invalid_json'};const P={};s.forEach(x=>x&&x[3]&&x[3].split('、').forEach(n=>{const v=j.P&&j.P[n];P[n]=[z(v&&v[0]),v&&GKAV[v[1]]?v[1]:'nam']}));
  const q=(Array.isArray(j.q)?j.q:[]).slice(0,6).map(a=>{const o=(Array.isArray(a[2])?a[2]:[]).map(pr).filter(x=>x[0]),r=+a[3];if(!han(z(a[0]))||o.length<2||!(r>=0&&r<o.length))return null;o.unshift(o.splice(r,1)[0]);return[z(a[0]),z(a[1]),o]}).filter(Boolean),
   o=(Array.isArray(j.o)?j.o:[]).slice(0,6).filter(a=>Array.isArray(a)&&han(z(a[0]))).map(a=>[0,1,2,3].map(n=>z(a[n]))),r=pr(j.r),t=pr(j.t),sc=pr(j.sc);
- const X={dg:dg?1:0,ly:x0.ly||(dg?'R':'B'),nt:Math.max(1,Math.min(12,+j.nb||x0.nt||4)),sc:sc[0]?sc:['课文 '+(i+1),''],q:q.map((_,n)=>n),o};if(x0.rd)X.rd=1;if(han(r[0]))X.r=r;return{t:t[0]||'课文 '+(i+1),v:t[1],P,s,q,X,t0:Date.now(),ai:1}}
+ const X={dg:dg?1:0,ly:x0.ly||(dg?'R':'B'),nt:Math.max(1,Math.min(12,+j.nb||x0.nt||4)),sc:sc[0]?sc:['课文 '+(i+1),''],q:q.map((_,n)=>n),o};if(x0.rd)X.rd=1;if(han(r[0])&&/复述/.test(z(j.r0))){X.r=r;X.r0=1}return{t:t[0]||'课文 '+(i+1),v:t[1],P,s,q,X,t0:Date.now(),ai:1}}
 const ctMiss=(D,i,k)=>{const a=JSON.stringify([k.s,k.t,k.q]);return D.K[i].W.map(w=>w.h).filter(h=>!a.includes(h)&&![...h].every(c=>a.includes(c)))};
 const CTE={rate_limited:'Tài khoản Claude đang chạm giới hạn sử dụng, hoặc bấm quá nhanh. Hãy chờ một lát rồi thử lại.',not_granted:'Bạn chưa cho phép app dùng Claude. Hãy mở lại app rồi bấm Cho phép khi được hỏi.',refused:'AI từ chối đọc trang này. Bạn vẫn xem được trang sách, hoặc chụp ảnh bài khóa gửi cho Claude trong khung chat.',images_unavailable:'Cách mở app hiện tại không gửi hình cho AI được. Hãy mở app trong Claude.',offline:'Cần kết nối mạng để AI đọc trang sách.',invalid_json:'AI trả lời chưa đủ bài khóa. Hãy bấm Thử lại.',session_expired:'Phiên đăng nhập Claude đã hết hạn. Hãy đăng nhập lại rồi thử.',photo:'Chưa đọc được trang từ file sách. Hãy mở lại phần này rồi thử lại.'};
 const ctShow=(id,i)=>{if(tab=='les'&&P=='t'&&LI==id&&gkS.tab=='k'+i&&!gkS.nw)show()};
@@ -36344,7 +36345,7 @@ function bnText(id,D,i,k,n0,src){const W=D.K[i].W,X=k.X,key=id+'|'+src+i,dg=!!X.
  ${body}
  ${bnDo(dg?'分角色朗读对话。':'大声朗读课文。',dg?'Đóng vai đọc hội thoại. Chọn vai của bạn, lời của vai đó sẽ được che đi để bạn tự nói; bấm vào khung để xem lại.':'Đọc to bài khóa.')}${rs.length?`<div class="row bnro">${rs.map(r=>`<button class="${ro==r?'on':''}" aria-pressed="${ro==r}" data-a="Xgkbk" data-v="r:${esc(key)}:${esc(r)}">Vai ${gz(r)}</button>`).join('')}${ro?`<button data-a="Xgkbk" data-v="r:${esc(key)}:">Hiện lại hết</button>`:''}</div>`:''}
  ${bnDo('根据课文内容回答问题。','Trả lời câu hỏi theo nội dung bài khóa.')}${(X.o||[]).map((q,j)=>bnLn(j+1,q[0],q[1])+`<div class="bnin">${bnAns(key+'|o'+j,[q[2],q[3]])}</div>`).join('')}
- ${X.r?bnDo('根据给出的提示复述课文。','Kể lại bài khóa theo gợi ý.')+`<div class="bnre"><span class="gkz">${gz(X.r[0])}</span>${gkV(X.r[1])}</div><div class="bnin">${bnAns(key+'|r',null,'Kể lại bằng tiếng Trung…',3)}</div>`:''}
+ ${X.r&&!(k.ai&&X.dg&&!X.r0)?bnDo('根据给出的提示复述课文。','Kể lại bài khóa theo gợi ý.')+`<div class="bnre"><span class="gkz">${gz(X.r[0])}</span>${gkV(X.r[1])}</div><div class="bnin">${bnAns(key+'|r',null,'Kể lại bằng tiếng Trung…',3)}</div>`:''}
  ${G&&X.ge?bnGr(id,g,G,X,key):src=='b'&&D.K[i].g?bkGr(id,D.K[i]):''}</div>`}
 function bnGr(id,g,G,X,key){const E=(G.cs||[]).map(c=>c.x[0]).concat((G.cs||[]).flatMap(c=>c.x.slice(1))).slice(0,3);
  return bnBand('小语讲堂','Góc ngữ pháp',1)+`<div class="bng"><b class="bngn">${g+1}</b><div><span class="gkz">${gz(gbTt(G.t))}</span> <button data-a="Xgkb" data-k="L${id}/${g}">Xem giải thích đầy đủ ›</button></div></div><div class="bnre"><span class="gkz">${gz(G.ez)}</span>${gkV(G.e)}</div>${E.map((x,j)=>`<div class="bnq"><span class="bnn">（${j+1}）</span><div><span class="gkz">${gz(x[0],x[1])}</span> ${gkSp(x[0])}${gkV(x[2])}</div></div>`).join('')}
