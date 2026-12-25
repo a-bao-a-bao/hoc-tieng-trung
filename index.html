@@ -357,6 +357,10 @@ body.gkdrag,body.gkdrag *{cursor:grabbing!important;user-select:none;-webkit-use
 #lkp>div{background:var(--bg)!important;max-width:760px!important;max-height:90vh!important;padding-top:0!important}
 .lkhd{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;margin:0;align-items:center}.lkhd b{font-size:17px}
 #lkp .dent{margin:0 0 12px}#lkp .dent .ir:last-child{border-bottom:0}
+/* file nghe của sách */
+.nf{padding:10px 12px;margin-bottom:10px}.nf p{margin:6px 0 0}.nfl,.nfo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.nfl button,.nfo button{padding:7px 12px;font-size:15px;margin:0}.nfl small,.nfo small{opacity:.75;font-variant-numeric:tabular-nums}
+.nfp{display:flex;align-items:center;gap:6px;margin-top:8px}.nfp .nfb{flex:none;width:44px;height:44px;min-width:0;margin:0;padding:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(125,128,150,.18);color:var(--tx);box-shadow:none;font-weight:700;font-size:15px}.nfp .nfg{background:var(--ac);color:#fff}.nfp .nfb svg{width:24px;height:24px;fill:currentColor}
+.nfp .nfr{flex:1 1 0;min-width:0;width:0;height:32px;margin:0;padding:0;accent-color:var(--ac);border:0;background:none;box-shadow:none}.nft{flex:none;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
 /* thanh nghe bài khóa, bài đọc */
 .ply{--plr:#f03a47;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px 10px;margin:10px 0;box-sizing:border-box;min-width:0}
 .plyw{position:sticky;top:var(--hdh,74px);z-index:3;padding:4px 0;background:var(--gkp,var(--card));margin-bottom:8px}.plyw .ply{margin:0}
@@ -692,7 +696,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
 .uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-15</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-16</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10757,10 +10761,10 @@ async function pxgen(id){if(PXB)return;PXB=1;PXE=null;const b=BKL(id),c=Object.a
 function vPart(){let c=S.les[LI],k=P,H=`<div class="lsh"><div class="card"><div class="row"><b>Bài ${LI} · ${k=='pb'&&WBL[LI]?`Sách bài tập`:k=='t'&&(bkD(LI)||{}).bk?`<span data-nopy>${esc(bkD(LI).zh)}</span>`:tn(k)}</b><button class="lsx" data-a="pback">✕ Đóng</button></div></div></div>`,sp=t=>`<button class="ico" data-a="say" data-t="${esc(t)}">🔊</button>`;
  if(k=='v')return H+`<div class="card"><p class="mut" style="margin:0 0 4px">Bấm vào một từ để mở cửa sổ Thông tin (nghĩa, nghĩa từng chữ, cách viết, luyện viết).</p>${[[lesW(LI),supW(LI).length?'Từ mới trong sách':'Từ mới',''],[supW(LI),'Từ bổ sung 3.0','Từ vựng HSK 5 của chuẩn 3.0 mà sách 2.0 chưa có. Bạn đọc bài khóa dùng các từ này ở Bài học, mục Bài khóa, nút “Phần mới”.']].map(([A,t,n])=>A.length?`<h3 class="gtx">${t} · ${A.length} từ</h3>${n?`<p class="mut" style="margin:0 0 4px">${n}</p>`:''}${A.map((w,i)=>`<div class="ir lkw vwr" data-lkw="${esc(w.h)}" data-lkp="${esc(w.p||'')}" data-lkm="${esc(w.m||'')}" role="button" tabindex="0"><i>${i+1}.</i><div><span style="font-size:20px">${esc(w.h)}</span> <span class="py">${esc(w.p)}</span> <span class="vi">– ${esc(w.m)}</span> ${sp(w.h)}</div>${w.c||wimHTML(w.h)?wim(w.h,'',w.m):''}</div>`).join('')}`:'').join('')}<button class="big2 on" data-a="vdone">Đã học xong từ vựng</button></div>`;
  if(k=='g')return H+`<div class="card"><p class="mut" style="margin:0">Bấm vào một chủ đề để mở cửa sổ giải thích, ví dụ và bài tập.</p>${gbRows(LI)}<button class="big2 on" data-a="pdone">Đã hiểu, hoàn thành</button></div>`;
- if(k=='t')return H+gkView(LI);
+ if(k=='t'){const h=gkView(LI);return H+nfBar(LI)+h}
  if(k=='c')return H+lcView(LI);
  if(k=='pg')return H+gnView(LI);
- if(k=='pb')return H+(WBL[LI]?gkView(LI):wbCard());
+ if(k=='pb'){const h=WBL[LI]?gkView(LI):wbCard();return H+nfBar(LI,1)+h}
  if(k=='px'&&c.px&&c.pxOld&&!PXB)H+=`<div class="card" style="border-color:var(--ac)">⚠ Bộ “Bài tập tự soạn” này được soạn từ nội dung bài học cũ, chưa khớp với từ vựng và ngữ pháp bài học hiện tại. ${PXE==LI?'<b>Chưa soạn lại được (cần mạng và mở app trong Claude).</b> ':''}<button class="on" data-a="Xpxre">Soạn lại theo bài học mới</button> <span class="mut">(cần mạng; tiến độ đã hoàn thành vẫn giữ nguyên)</span></div>`;
  if(k=='px'&&(!c.px||PXB))return H+`<div class="card">${PXE==LI?whyAI()+' <button data-a="Xbx">Thử lại</button>':'Đang soạn bài tập theo dạng của sách bài tập, khoảng 20–40 giây…'}</div>`;
  if(k=='h'&&HK){const q=c.hk[HK.i];return H+`<div class="card"><p class="mut">Câu ${HK.i+1}/${c.hk.length}: nghe câu hỏi rồi trả lời bằng tiếng Trung (nói bằng 🎤 hoặc gõ, ít nhất 3 chữ Hán).</p><div class="zh">${esc(q.q)} ${sp(q.q)}</div>${HK.show?`<p>Đáp án mẫu: <b>${esc(q.a)}</b> ${sp(q.a)}</p><button class="big2 on" data-a="hknext">${HK.i+1>=c.hk.length?'Hoàn thành':'Câu tiếp →'}</button>`:inRow('Câu trả lời của bạn…')}</div>`}
@@ -11022,7 +11026,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.25-15';
+const APPV='2026.12.25-16';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -38382,8 +38386,54 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.classList)return;i
 setInterval(()=>{if(PLY.st!='play')return;const n=performance.now(),q=speechSynthesis,est=PLY.w*PLY.k/PLY.r*1000;
  if(!q.speaking&&!q.pending&&n-PLY.ts>2500+(PLY.t0?est*1.6:0)){if(PLY.t0){PLY.p=plyU(PLY.id).U[PLY.u].s+plyU(PLY.id).U[PLY.u].w;PLY.t0=0;plySpeak()}else if(PLY.try++<1)plySpeak();else{plyHold();netToast('Giọng đọc của máy không phản hồi. Hãy bấm nghe lại.')}return}
  plyNow();plyUI()},200);
+/* ===== File nghe của sách HSK 1–4 bản 3.0 (bản 2026.12.25-16) =====
+   Người dùng chọn file nghe-hsk-<cấp>.zip một lần trên mỗi máy; file nằm trong bộ nhớ của máy (IndexedDB hsk3bk, khóa 'n<cấp>'), KHÔNG có trong mã nguồn.
+   ZIP không nén: t/<bài>-<số>.mp3 (giáo trình), w/<bài>-<y|d|m>.mp3 và w/de.mp3 (sách bài tập), cue.json {v,l,t:{'1-1':giây},w:{'1-m':[giây,[[giây,tên phần]…]]}}. App chỉ cắt đúng đoạn đang nghe ra khỏi file. */
+const NFM={1:75,2:13,3:100,4:39};
+const nfS={st:{},z:{},msg:{},k:'',sp:1,rp:0,a:null,u:'',dr:0};
+async function nfZip(b){const V=async(o,n)=>new DataView(await b.slice(o,o+n).arrayBuffer()),n=Math.min(b.size,65557),T=await V(b.size-n,n);let e=n-22;while(e>=0&&T.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw Error('zip');
+ const N=T.getUint16(e+10,true),D=await V(T.getUint32(e+16,true),T.getUint32(e+12,true)),F={},td=new TextDecoder();let p=0;for(let i=0;i<N;i++){if(D.getUint32(p,true)!=0x02014b50)throw Error('zip');const nl=D.getUint16(p+28,true),nm=td.decode(new Uint8Array(D.buffer,D.byteOffset+p+46,nl));F[nm]=[D.getUint32(p+42,true),D.getUint32(p+20,true),D.getUint16(p+10,true)];p+=46+nl+D.getUint16(p+30,true)+D.getUint16(p+32,true)}
+ const get=async(nm,ty)=>{const f=F[nm];if(!f||f[2])throw Error('file');const h=await V(f[0],30),o=f[0]+30+h.getUint16(26,true)+h.getUint16(28,true);return b.slice(o,o+f[1],ty)};
+ const c=JSON.parse(await (await get('cue.json','application/json')).text());if(!c||!c.l||!c.t)throw Error('cue');return {c,get}}
+async function nfOpen(l){if(nfS.st[l])return;nfS.st[l]='wait';const b=await bkGet('n'+l);if(!b){nfS.st[l]='none';return show()}try{nfS.z[l]=await nfZip(b);nfS.st[l]='ok'}catch(e){nfS.st[l]='none';nfS.msg[l]='File nghe đã cất trên máy này bị lỗi. Hãy chọn lại file.'}show()}
+async function nfPick(l,A){const ok=[];nfS.msg[l]='';for(const b of A){let z;try{z=await nfZip(b)}catch(e){nfS.msg[l]=`“${b.name}” không phải file nghe của app. Hãy chọn đúng file nghe-hsk-${l}.zip.`;continue}
+  const n=z.c.l;if(await bkPut('n'+n,b)){const k=await bkGet('n'+n);if(k&&k.size==b.size)z=await nfZip(k).catch(()=>z)}else nfS.msg[n]='Máy này không cho cất file, nên lần mở app sau bạn cần chọn lại. Hãy thử giải phóng bớt bộ nhớ của máy.';
+  if(nfS.k.startsWith(n+'/')){nfOff();nfS.k=''}nfS.z[n]=z;nfS.st[n]='ok';ok.push(n)}
+ if(ok.length&&!ok.includes(+l)&&!nfS.msg[l])nfS.msg[l]=`Bạn vừa chọn file nghe HSK ${ok.join(', ')}. Bài này cần file nghe-hsk-${l}.zip.`;if(ok.length)netToast(`✓ Đã cất file nghe HSK ${ok.join(', ')} trên máy này. Lần sau nghe được ngay, không cần mạng.`);show()}
+const nfT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const nfLb=(l,k)=>{const m=/^([tw])\/(?:\d+-)?(\w+)$/.exec(k),n=m[2];return m[1]=='w'?({y:'Ngữ âm',d:'Nghe và đọc',m:'Phần nghe của bài',de:'Đề thi thử cuối sách'})[n]:l==1&&n==7?'Ngữ âm':(n%2?'Bài khóa ':'Từ mới ')+Math.ceil(n/2)};
+/* danh sách đoạn nghe của một bài; only: số bài khóa đang mở (tính từ 0) */
+function nfL(id,w,only){const [l,n]=id.split('-').map(Number),z=nfS.z[l];if(!z)return [];const c=z.c;if(!w)return Object.keys(c.t).filter(k=>k.split('-')[0]==n).map(k=>'t/'+k).filter(k=>only==null||Math.ceil(k.split('-')[1]/2)-1==only&&!(l==1&&k.endsWith('-7')));
+ return ['y','d','m'].map(x=>n+'-'+x).concat(n==BK[l].length?['de']:[]).filter(k=>(c.w||{})[k]).map(k=>'w/'+k)}
+const nfDur=(l,k)=>{const c=nfS.z[l].c,x=c[k[0]][k.slice(2)];return Array.isArray(x)?x[0]:x};
+function nfBar(id,w){const l=+id.split('-')[0];if(!NFM[l]||w&&l==4)return '';const D=w?null:bkD(id),bk=D&&D.bk;if(bk&&gkS.nw||w&&gkS.nw&&WBL[id])return '';
+ const hd=`<div class="nfh"><b>🎧 File nghe của sách</b> <span class="mut">${w?'Sách bài tập':'Giáo trình'} HSK ${l}</span></div>`;
+ if(w&&l==2)return `<div class="card nf">${hd}<p class="mut">Chưa có file nghe của sách bài tập HSK 2.</p></div>`;
+ const st=nfS.st[l];if(!st)setTimeout(()=>nfOpen(l));const ms=nfS.msg[l]?`<p class="bkms">⚠ ${esc(nfS.msg[l])}</p>`:'',pk=(t,c)=>`<label class="bkfb ${c}">${t}<input type="file" multiple accept=".zip,application/zip,application/x-zip-compressed" data-nff="${l}"></label>`;
+ if(st=='none')return `<div class="card nf">${hd}${ms}<div class="row">${pk('📂 Chọn file nghe','on')}<span class="mut">File nghe-hsk-${l}.zip, khoảng ${NFM[l]} MB. Mỗi máy chọn một lần, sau đó nghe được cả khi không có mạng.</span></div></div>`;
+ if(st!='ok')return `<div class="card nf">${hd}<p class="mut">Đang mở file nghe…</p></div>`;
+ const kt=bk&&/^k\d/.test(gkS.tab)?+gkS.tab[1]:null,L=nfL(id,w,kt);if(!L.length)return '';
+ const on=L.find(k=>nfS.k==l+'/'+k),note=!w&&!bk?'<p class="mut">Đây là tiếng đọc bài khóa in trong sách, lời có thể khác bài khóa bên dưới.</p>':'';
+ return `<div class="card nf">${hd}${ms}<div class="nfl">${L.map(k=>`<button class="${on==k?'on':''}" data-nf="k:${l}/${k}" aria-pressed="${on==k}">${nfLb(l,k)} <small>${nfT(nfDur(l,k))}</small></button>`).join('')}</div>${on?nfPl(l,on):''}${note}</div>`}
+function nfPl(l,k){const a=nfS.a,d=nfDur(l,k),t=a?a.currentTime:0,x=nfS.z[l].c[k[0]][k.slice(2)],Q=Array.isArray(x)?x[1]:[],p=a&&!a.paused;
+ return `<div class="nfp"><button class="nfb" data-nf="b" title="Lùi 5 giây" aria-label="Lùi 5 giây">−5</button><button class="nfb nfg" data-nf="p" title="${p?'Tạm dừng':'Nghe'}" aria-label="${p?'Tạm dừng':'Nghe'}">${p?PLYI.s:PLYI.p}</button><button class="nfb" data-nf="f" title="Tới 5 giây" aria-label="Tới 5 giây">+5</button><input type="range" class="nfr" min="0" max="${d}" step="0.1" value="${t}" aria-label="Tua tới đoạn cần nghe"><span class="nft">${nfT(t)} / ${nfT(d)}</span></div>
+ <div class="nfo">${[.75,1,1.25].map(s=>`<button class="${nfS.sp==s?'on':''}" data-nf="s:${s}" aria-pressed="${nfS.sp==s}">${s==1?'Tốc độ thường':s<1?'Chậm':'Nhanh'}</button>`).join('')}<button class="${nfS.rp?'on':''}" data-nf="r" aria-pressed="${!!nfS.rp}">🔁 Nghe lặp lại</button></div>${Q.length?`<div class="nfo"><span class="mut">Tới phần:</span>${Q.map(q=>`<button data-nf="t:${q[0]}">${esc(q[1])} <small>${nfT(q[0])}</small></button>`).join('')}</div>`:''}`}
+function nfUI(){const a=nfS.a;document.querySelectorAll('.nfp').forEach(e=>{const r=e.querySelector('.nfr'),g=e.querySelector('.nfg'),p=a&&!a.paused;if(!nfS.dr)r.value=a?a.currentTime:0;e.querySelector('.nft').textContent=nfT(nfS.dr?r.value:a&&a.currentTime)+' / '+nfT(r.max);const t=p?'Tạm dừng':'Nghe';if(g.title!=t){g.title=t;g.setAttribute('aria-label',t);g.innerHTML=p?PLYI.s:PLYI.p}})}
+function nfOff(){if(nfS.a)nfS.a.pause()}
+async function nfGo(k,at){const l=k[0],n=k.slice(2);let a=nfS.a;if(!a){a=nfS.a=new Audio();a.preservesPitch=true;for(const e of ['timeupdate','play','pause','ended'])a.addEventListener(e,nfUI)}
+ if(nfS.k!=k){a.pause();nfS.k=k;const b=await nfS.z[l].get(n+'.mp3','audio/mpeg').catch(()=>null);if(nfS.k!=k)return;if(!b){netToast('Không mở được đoạn nghe này. Hãy chọn lại file nghe.');return}if(nfS.u)URL.revokeObjectURL(nfS.u);a.src=nfS.u=URL.createObjectURL(b)}
+ else if(at==null&&!a.paused){a.pause();return}
+ a.playbackRate=a.defaultPlaybackRate=nfS.sp;a.loop=!!nfS.rp;if(at!=null)a.currentTime=at;sndStop(1);try{await a.play()}catch(e){if(e&&e.name!='AbortError')netToast('Máy chưa phát được đoạn nghe. Hãy bấm nghe lại.')}show()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-nf]');if(!b)return;const v=b.dataset.nf,a=nfS.a,x=v.slice(2);
+ if(v[0]=='k'){nfGo(x);return}if(!a)return;
+ if(v=='p')nfGo(nfS.k);else if(v=='b'||v=='f'){a.currentTime=Math.max(0,a.currentTime+(v=='b'?-5:5));nfUI()}else if(v[0]=='t')nfGo(nfS.k,+x);
+ else if(v[0]=='s'){nfS.sp=+x;a.playbackRate=a.defaultPlaybackRate=nfS.sp;show()}else if(v=='r'){nfS.rp=!nfS.rp;a.loop=nfS.rp;show()}});
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('nfr')){nfS.dr=1;nfUI()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('nfr')){nfS.dr=0;if(nfS.a)nfS.a.currentTime=+t.value;nfUI()}else if(t.dataset&&t.dataset.nff){const A=[...t.files];t.value='';if(A.length)nfPick(+t.dataset.nff,A)}});
+/* giọng máy đọc lên thì file nghe tạm dừng */
+if('speechSynthesis' in window)try{const sp=speechSynthesis.speak;speechSynthesis.speak=function(u){if(u.volume!==0)nfOff();return sp.call(speechSynthesis,u)}}catch(e){}
 /* ===== đóng cửa sổ hoặc chuyển màn hình thì tắt mọi giọng đọc (trừ tiếng do chính thao tác đó gọi) ===== */
-function sndStop(){SQ++;MXK++;WBP.k='';if(DOC.play>=0)dcStop();PLY.id='';PLY.st='';PLY.p=0;PLY.u=-1;PLY.t0=0;try{speechSynthesis.cancel()}catch(e){}plyUI()}
+function sndStop(nf){if(!nf)nfOff();SQ++;MXK++;WBP.k='';if(DOC.play>=0)dcStop();PLY.id='';PLY.st='';PLY.p=0;PLY.u=-1;PLY.t0=0;try{speechSynthesis.cancel()}catch(e){}plyUI()}
 const sndK=()=>[sec,tab,LI||'',P||'',WZ.sub||'',DOC.id||'',RV.win||'',tab=='les'&&P=='t'||P=='pb'?gkS.tab+(gkS.nw?'n':'')+(bkS.pg?'p':''):'',LT?(LT.task||1):''].join('|');
 let SNK='',SNE=0;
 function sndChk(x){const k=sndK(),ch=k!=SNK;SNK=k;if(SNL>=SNE&&SNE)return;if(ch||x)sndStop();else if(PLY.id&&PLY.st&&!PLY.drag&&![...document.querySelectorAll('.ply')].some(e=>e.dataset.ply==PLY.id))sndStop()}
