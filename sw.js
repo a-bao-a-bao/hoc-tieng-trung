@@ -1,4 +1,4 @@
-const V='2026.12.25-13',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
+const V='2026.12.25-14',SHELL='hsk3-shell-'+V,CDN='hsk3-cdn',PIC='hsk3-pic';
 const FILES=['./','./index.html','./lib/pdf.min.js','./lib/pdf.worker.min.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./font/XRXV3I6Li01BKofINeaB.woff2','./font/XRXV3I6Li01BKofIO-aBXso.woff2','./font/XRXV3I6Li01BKofIOuaBXso.woff2','./font/wXKrE3kTposypRyd51bcANwr.woff2','./font/wXKrE3kTposypRyd51fcANwr.woff2','./font/wXKrE3kTposypRyd51jcAA.woff2'];
 const PICS=Array.from({length:163},(_,i)=>'./pic/p'+String(i).padStart(3,'0')+'.jpg');
 PICS.push('./pic/fe96.webp','./pic/corgi.png','./pic/corgi-dau.png',...[1,2,3,'3b',4,5,6,7].map(i=>'./pic/doc-'+i+'.webp'),...[1,2,3,4].flatMap(i=>['./pic/kai-'+i+'.woff2','./pic/kbk-'+i+'.woff2']),...['011','073','076','080','083','091','116','135','138','143','150'].map(i=>'./pic/b'+i+'.jpg'));
