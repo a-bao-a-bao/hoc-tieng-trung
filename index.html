@@ -692,7 +692,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #uisky .usk{opacity:1}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #uisky .usk{opacity:.18}}:root[data-theme="dark"] #uisky .usk{opacity:.18}
 .uav img{width:44px;height:44px}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-14</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.25-15</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -11022,7 +11022,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.25-14';
+const APPV='2026.12.25-15';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -36272,7 +36272,7 @@ function bkTab(id,D,t){const T=t[0][0]=='k',wb=P=='pb',i=ctI(t[0]),k=T?D.K[i]:nu
  if(gkS.nw)return `<div class="bkhd">${sw}<span class="mut">Nội dung do app soạn${T?', đủ từ mới của Bài khóa '+(i+1):''}</span></div>`+bnPart(id,D,t);
  const pg=!B||bkS.pg,ok=bkS.st[D.bk.f]=='ok',run=CT.k==ctK(id,i)&&CT.st=='run',bar=ctBar(id,D,i,B),hd=`<div class="bkhd">${sw}${B?`<button data-a="Xgkbk" data-v="pg">${bkS.pg?'Xem dạng chữ':'Xem trang sách gốc'}</button>`:''}${B&&!pg&&!BKDR[ctK(id,i)]&&!CT.ed?`<button data-a="Xgkbk" data-v="ce">Sửa chữ</button>${ok&&ctOk()&&!run?`<button data-a="Xgkbk" data-v="cq">AI đọc lại</button>`:''}`:''}${!B&&ok&&!run?(ctOk()?`<button class="ctgo" data-a="Xgkbk" data-v="ct">✨ Chuyển thành chữ</button>`:`<span class="mut">✨ Chuyển thành chữ: ${window.claude?'chưa kết nối được AI':'chỉ có khi mở app trong Claude'}</span>`):''}</div>${bar}`;
  if(CT.ed&&CT.ed.k==ctK(id,i)&&!pg)return hd+ctEdit(ctK(id,i));
- if(!pg)return hd+(T?bnText(id,D,i,B,n0,'b'):cpView(id,D,B));
+ if(!pg)return hd+(T?bnText(id,D,i,B,n0,'b'):cpView(id,D,D.h5?keyN(id,B):B));
  return hd+`<div class="card bkcd">${bkPages(D,t)}</div>`}
 /* bài khóa chuyển từ ảnh sách của người dùng: nằm trong kho dữ liệu riêng của tài khoản (sach/<bài>_<số>), không có trong mã nguồn; máy giữ bản đệm để dùng khi mất mạng */
 const BKTX={};
@@ -36443,6 +36443,37 @@ const H5B={
 };
 const _H5D={};
 function h5D(id){const w=H5B[id];if(!w)return null;if(_H5D[id])return _H5D[id];const b=BKL(id),d=b&&{n:b.k,zh:b.zh,vi:b.vi,h5:1,K:[{W:gkW(lesW(id))}],bk:w};if(d&&S.les[id])_H5D[id]=d;return d}
+/* ----- Đáp án giáo trình HSK 5 (bản 2026.12.25-15): đọc từ kho riêng của tài khoản (sach/dapan5), không có trong mã nguồn; máy giữ bản đệm 'tx|dapan5'.
+   {bài:{d: 练习1, c: 练习2 [[chữ cái, câu]], v: 练习3 chọn vị trí, p: 练习3 nối cột, x: 扩展, t: 词语辨析 từ câu 2, l: 词语例释 {số mục:[[đáp án, nghĩa]]}, h: [từ nhận ra câu, đáp án, nghĩa]}}; từ điền nằm trong [ ].
+   Khớp theo chữ của từng câu, không theo số thứ tự; câu nào không khớp thì giữ đáp án AI và báo rõ ở cuối trang. */
+const KY={d:null,t:0,m:new WeakMap()};
+async function kyGet(){if(KY.t&&(KY.d||Date.now()-KY.t<30000))return;KY.t=Date.now();const ok=o=>{try{const d=o&&JSON.parse(o.j);if(d&&d['5-1']&&(!KY.d||(o.v||0)>KY.v)){KY.d=d;KY.v=o.v||0;KY.m=new WeakMap();if(H5B[LI]&&bkOn(LI)&&!CT.ed)show();return 1}}catch(e){}return 0};
+ ok(await bkGet('tx|dapan5'));for(let n=0;n<20&&!DB&&window.claude;n++)await new Promise(r=>setTimeout(r,1000));if(!DB)return;
+ try{const r=await tmo(DB.collection('sach').doc('dapan5').get(),20000);if(r.exists){const o=r.data();if(ok(o))bkPut('tx|dapan5',{j:o.j,v:o.v})}}catch(e){}}
+const kyN=s=>(String(s).match(/[\u3400-\u9fffA-Za-z0-9]/g)||[]).join(''),kyL=s=>String(s).replace(/^\s*[A-D]\s*[.．、:：)）]?\s*(?=[\u3400-\u9fff])/,'').trim();
+/* độ giống nhau của hai câu theo cặp chữ liền nhau, 0 đến 1 */
+function kySim(a,b){a=kyN(a);b=kyN(b);if(!a||!b)return 0;const g=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m},A=g(a),B=g(b);let n=0;A.forEach((v,k)=>n+=Math.min(v,B.get(k)||0));return 2*n/Math.max(1,a.length+b.length-2)}
+const kyW=s=>[...s.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]),kyG=s=>s.replace(/\[[^\]]+\]/g,'＿');
+const kyBest=(x,L,f)=>{let b=null,m=.6;L.forEach((k,i)=>{const v=kySim(x,f(k));if(v>m){m=v;b=[k,i]}});return b};
+function keyN(id,B){kyGet();const K=KY.d&&KY.d[id];if(!B||!B.N||!K)return B;if(KY.m.has(B))return KY.m.get(B);
+ const C=JSON.parse(JSON.stringify({...B,N:{B:B.N.B.map(({im,...b})=>b)}})),miss=[];let hit=0,own=0,gt=0;C.N.B.forEach((b,i)=>{if(B.N.B[i].im)b.im=B.N.B[i].im});
+ const say=(b,i,r)=>{if(r)hit++;else miss.push((b.d&&b.d[0]||'')+' ('+i+')')},D=[...K.d,...K.x],txt=f=>x=>kyG(f?x[1]:x);
+ const opt=(q,w)=>{const j=q[2].findIndex(o=>kyN(kyL(o[0]))==kyN(w));if(j>0)q[3]=j;return j>=0};
+ C.N.B.forEach(b=>{
+  if(b.y=='gt'){gt++;return}
+  const l=C.k=='g'&&K.l&&K.l[gt];
+  if(l&&b.I&&/^(hoi|chon|vt)$/.test(b.y)){const n=b.I.length==l.length;b.I.forEach((q,i)=>{const a=n&&l[i];if(!a)return say(b,i+1,0);if(b.y=='hoi'){q[2]=a[0];q[3]=a[1];own++;hit++}else if(b.y=='vt'){const v='ABCD'.indexOf(a[0]);if(a[0].length==1&&v>=0)q[3]=v;say(b,i+1,a[0].length==1&&v>=0)}else{let j=a[0].length==1?q[2].findIndex(o=>new RegExp('^\\s*'+a[0]+'(?![A-Za-z])').test(o[0])):q[2].findIndex(o=>kyN(kyL(o[0]))==kyN(a[0]));if(j>0)q[3]=j;say(b,i+1,j>=0)}});return}
+  if(b.y=='hoi'&&C.k=='h'&&K.h){const q=b.I[0],t=(b.d||[''])[0]+q[0];if(!C._h&&new RegExp(K.h[0]).test(t)){C._h=1;const s=K.h[1].split('、');if(b.I.length>1&&b.I.length==s.length){const v=K.h[2].split(', ');b.I.forEach((x,i)=>{x[2]=s[i];x[3]=v[i]||''})}else{q[2]=K.h[1];q[3]=K.h[2]}own+=b.I.length;hit++}return}
+  if(b.y=='dien'){let no=(b.s||1)-1;b.G.forEach(g=>g.S.forEach(x=>{no++;const k=kyBest(x[0],D,txt());let r=0;if(k){const w=kyW(k[0]),n=[].concat(x[2]).length,f=v=>g.W.findIndex(o=>kyN(o[0])==kyN(v));
+     if(w.length==n){for(let i=0;i<w.length-1;i++){const j=f(w[i]+w[i+1]);if(f(w[i])<0&&f(w[i+1])<0&&j>=0){const o=g.W[j],v=o[1]+' ('+o[0]+')';g.W.splice(j,1);g.W.push([w[i],v],[w[i+1],v]);g._s=1}}
+      const a=w.map(f);if(a.every(j=>j>=0)){x[2]=n>1?a:a[0];r=1;x._w=w}}}say(b,no,r)}));b.G.forEach(g=>{if(g._s)g.S.forEach(x=>{if(x._w){const a=x._w.map(v=>g.W.findIndex(o=>kyN(o[0])==kyN(v)));x[2]=a.length>1?a:a[0]}else{const o=B.N.B[C.N.B.indexOf(b)].G[b.G.indexOf(g)],q=o.S[g.S.indexOf(x)][2],m=[].concat(q).map(v=>g.W.findIndex(z=>z[0]==o.W[v][0]));x[2]=Array.isArray(q)?m.map(v=>v<0?0:v):Math.max(0,m[0])}})})}
+  if(b.y=='chon')b.I.forEach((q,i)=>{const k=kyBest(q[0],K.c,txt(1));let r=0;if(k){const w=kyW(k[0][1]);if(k[0][0].length>1&&w.length==2){const e=q[2].map(o=>kyL(o[0]));if(w.every(v=>e.some(o=>kyN(o).includes(kyN(v))))){q[2]=[[w[0]+' … '+w[1],''],[w[1]+' … '+w[0],'']];r=1}}else r=opt(q,w[0])}say(b,i+1,r)});
+  if(b.y=='vt'&&K.v)b.I.forEach((q,i)=>{const k=kyBest(q[0].replace(/[ABCD]/g,''),K.v,x=>x[1].replace(/\[[^\]]+\]/g,'')),j=k?'ABCD'.indexOf(k[0][0]):-1,r=j>=0&&kyN(kyW(k[0][1])[0])==kyN(q[2]);if(r)q[3]=j;say(b,i+1,r)});
+  if(b.y=='ghep'&&K.p){const P=K.p.flat();b.I.forEach((q,i)=>{const p=P.find(x=>kyN(x[0])==kyN(q[0])&&b.W.some(o=>kyN(o[0])==kyN(x[1])));if(p)q[2]=b.W.findIndex(o=>kyN(o[0])==kyN(p[1]));say(b,i+1,!!p)})}
+  if(b.y=='tick')b.I.forEach((q,i)=>{if(!i&&!kyBest(q[0],K.t,txt()))return;const k=kyBest(q[0],K.t,txt());let r=0;if(k){const w=[...new Set(kyW(k[0]).flatMap(v=>v.split('/')))],a=b.H.map(h=>w.some(v=>kyN(v)==kyN(h[0]))?1:0);if(a.reduce((s,v)=>s+v,0)==w.length){q[2]=a;r=1}}say(b,i+1,r)})});
+ C.ky={hit,miss,own};KY.m.set(B,C);return C}
+/* dòng ghi nguồn đáp án ở cuối phần đã chuyển */
+const kyNote=d=>{const k=d.ky,h=d.N.B.some(b=>b.y=='hoi'),g=d.N.B.some(b=>/^(dien|chon|vt|ghep|tick)$/.test(b.y));if(!k||!k.hit&&!k.miss.length)return '';return `<p class="mut cpnt kyn">${k.hit?`✓ ${g?'App chấm theo file đáp án của giáo trình.':'Câu đầu lấy theo file đáp án của giáo trình.'}`:'Chưa khớp được với file đáp án của giáo trình.'}${k.miss.length?` <b>${k.miss.length} câu sau chưa khớp được nên đáp án do AI giải, có thể sai: ${esc(k.miss.join('; '))}.</b>`:''}${h?' Các câu trả lời mẫu còn lại do AI soạn, chỉ để tham khảo.':''}</p>`};
 /* cặp nút chọn "trong sách" hay "phần mới" */
 const bkSw=(id,T)=>{const h=!!H5B[id];return `<div class="bk2" role="group" aria-label="Chọn nội dung"><button class="${gkS.nw?'':'on'}" aria-pressed="${!gkS.nw}" data-a="Xgkbk" data-v="b">📖 ${T&&!h?'Bài khóa trong sách':'Trang trong sách'}</button><button class="${gkS.nw?'on':''}" aria-pressed="${!!gkS.nw}" data-a="Xgkbk" data-v="n">✏️ ${T&&!h?'Bài khóa mới':'Phần mới'}</button></div>`};
 /* đầu "Phần mới": nút chọn và, ở bài khóa, các bài khóa app soạn */
@@ -36481,6 +36512,8 @@ ${k=='h'||k=='v'?`${np?`{"y":"hinh","n":${np},"v":"mô tả ngắn hình bằng 
 `:''}${k=='g'?`{"y":"tm","z":["tên mục lớn, ví dụ （一）词语例释","nghĩa"]}
 {"y":"gt","z":["từ được giải thích","nghĩa"],"I":[["câu giải thích chép nguyên, kể cả chữ 例如：","nghĩa",[["câu ví dụ, bỏ số thứ tự; hội thoại thì xuống dòng bằng \\n","nghĩa"]]]]}   (mỗi từ một khối; mỗi lời giải thích cùng các ví dụ của nó là một phần tử)
 {"y":"hoi","d":["练一练：完成句子或对话","nghĩa"],"I":[["câu cần viết tiếp, chỗ trống là ____, từ phải dùng ghi trong （） ở cuối; hội thoại thì xuống dòng bằng \\n","nghĩa","cả câu hoàn chỉnh mẫu do bạn viết, có dùng từ đó","nghĩa"]]}
+{"y":"vt","d":["练一练：给“…”选择适当的位置","nghĩa"],"I":[["câu chép nguyên, giữ các chữ A B C D đánh dấu vị trí","nghĩa của câu đã điền","từ cần đặt vào câu",0 đến 3 ứng với A đến D]]}   (chỉ dùng khi 练一练 yêu cầu chọn vị trí)
+{"y":"chon","d":["练一练：…","nghĩa"],"I":[["câu","nghĩa",[["A. lựa chọn A",""],["B. lựa chọn B",""]],số thứ tự lựa chọn đúng]]}   (chỉ dùng khi 练一练 in sẵn các lựa chọn A, B; 练一练 dạng 判断, 指出 không in lựa chọn thì vẫn dùng "hoi", câu trả lời mẫu là nghĩa hoặc cách dùng của từ)
 {"y":"tab","H":[["动词",""],["宾语",""]],"R":[[["ô",""],["ô",""]]]}   (（二）词语搭配: mỗi dải tên loại từ mở một bảng mới; ở đây "nghĩa" của từng ô ghi ngắn gọn)
 {"y":"tab","d":["cặp từ so sánh, ví dụ 如何—怎么","nghĩa"],"H":[["",""],["từ 1",""],["từ 2",""]],"R":[[["共同点","giống nhau"],["nội dung","nghĩa"]],[["不同点","khác nhau"],["nội dung cột 1","nghĩa"],["nội dung cột 2","nghĩa"]]]}   (（三）词语辨析: hàng 共同点 chỉ có 2 ô vì ô thứ hai kéo ngang; ô đầu của các hàng tiếp theo cùng nhóm ghi ["",""]; trong một ô xuống dòng bằng \\n)
 {"y":"tick","d":["做一做：选词填空","nghĩa"],"H":[["từ 1",""],["từ 2",""]],"I":[["câu có ____","nghĩa của câu",[1,0]]]}   (1 là từ của cột đó dùng được trong câu, 0 là không dùng được; giữ đúng dấu ✓ × in sẵn)
@@ -36559,11 +36592,11 @@ function cpView(id,D,d){const key=id+'|b|'+d.k,Ws=D.K.flatMap(x=>x.W),w=x=>({h:x
   doan:(b,k)=>{const p=b.x[0].split('____'),n=b.a.length;return `<div class="bnpg">${gkFl(k,b.a.map((v,i)=>({z:p[i]+'____'+(i==n-1?p[n]:''),w:b.W[v][0]})),b.W.map(w),30)}${gkV(b.x[1])}</div>`},
   cau:(b,k)=>`<div class="bn3">${b.I.map((x,j)=>`<div>${cpIm(b.im&&b.im[j],'Hình '+(j+1))}<div class="bncp">（${j+(b.s||1)}）${gz(x[0])}${gkV(x[1])}</div>${bnAns(k+'|'+j,x[2]?[x[2],x[3]]:null,'Viết một câu…',2)}</div>`).join('')}</div>`,
   hoi:(b,k)=>b.I.map((q,j)=>bnLn(j+1,q[0],q[1])+`<div class="bnin">${bnAns(k+'|'+j,q[2]?[q[2],q[3]]:null)}</div>`).join(''),
-  chon:(b,k)=>`<div class="bnqs">${gkQs(k,b.I.map(q=>({z:q[0],v:q[1],o:q[2],a:0})),30)}</div>`,
+  chon:(b,k)=>`<div class="bnqs">${gkQs(k,b.I.map(q=>({z:q[0],v:q[1],o:q[2],a:q[3]||0})),30)}</div>`,
   viet:(b,k)=>box(b.x)+(b.n?`<div class="bnin">${gkTx(k,'Viết bài của bạn…').replace('rows="3"','rows="7"')}<div class="mut" data-cpn="${b.n}">${cpCt((S.gkn||{})[k],b.n)}</div></div>`:''),
   bang:(b,k)=>box(b.x)+`<table class="bnt"><tr><th>${gz('内容')}${gkV('Nội dung')}</th>${b.H.map(h=>`<th>${gz(h[0])}${gkV(h[1])}</th>`).join('')}</tr>${b.I.map((r,i)=>{const v=gkA(k+'|'+i);return `<tr><td><span class="gkz">${gz(r[0])}</span>${gkV(r[1])}</td>${b.H.map((h,j)=>`<td><button class="${v===j+1?'on':''}" aria-pressed="${v===j+1}" aria-label="${esc(h[1])}" data-a="Xgkbk" data-v="c:${esc(k+'|'+i)}:${j+1}">${v===j+1?'✓':''}</button></td>`).join('')}</tr>`}).join('')}</table>`,
   khac:b=>b.I.map(x=>box(x)).join('')};
- return `<div class="card bn ${big?'bnls':''} ${h5?'h5c'+(d.k=='v'?' h5v':''):''}">${d.k=='h'?`<div class="bnhd"><div class="bnno"><small>Lesson</small>${D.n}</div><div><div class="gkz" data-nopy>${esc(D.zh)}</div><span>${esc(D.vi)}</span></div></div>`:''}${d.N.B.map((b,i)=>(b.d&&b.d[0]?num&&b.y!='bang'?gkNo(++no,b.d[0],b.d[1]):bnDo(b.d[0],b.d[1]):'')+(b.e?`<div class="wbex"><b>Ví dụ</b><div>${wbMl(b.e[0].replace(/^例如[：:]\s*/,''))}${gkV(b.e[1])}</div></div>`:'')+V[b.y](b,key+'|'+i)).join('')}${d.N.B.some(b=>/^(noi|dien|doan|chon|cau|hoi|nghe|ghep|doch|chu|tick|vt)$/.test(b.y))?d.N.B.some(b=>b.nw)?'<p class="mut cpnt">Câu hỏi, lời nghe và đáp án ở phần này do app soạn, không phải nội dung trong sách.</p>':`<p class="mut cpnt">Sách không in đáp án. Đáp án và câu mẫu ở đây do AI giải, có thể sai.${d.N.B.some(b=>b.y=='nghe')?' Sách cũng không in lời bài nghe, nên lời nghe ở đây do AI soạn theo các lựa chọn trong sách, không phải băng gốc.':''}</p>`:''}</div>`}
+ return `<div class="card bn ${big?'bnls':''} ${h5?'h5c'+(d.k=='v'?' h5v':''):''}">${d.k=='h'?`<div class="bnhd"><div class="bnno"><small>Lesson</small>${D.n}</div><div><div class="gkz" data-nopy>${esc(D.zh)}</div><span>${esc(D.vi)}</span></div></div>`:''}${d.N.B.map((b,i)=>(b.d&&b.d[0]?num&&b.y!='bang'?gkNo(++no,b.d[0],b.d[1]):bnDo(b.d[0],b.d[1]):'')+(b.e?`<div class="wbex"><b>Ví dụ</b><div>${wbMl(b.e[0].replace(/^例如[：:]\s*/,''))}${gkV(b.e[1])}</div></div>`:'')+V[b.y](b,key+'|'+i)).join('')}${kyNote(d)||(d.N.B.some(b=>/^(noi|dien|doan|chon|cau|hoi|nghe|ghep|doch|chu|tick|vt)$/.test(b.y))?d.N.B.some(b=>b.nw)?'<p class="mut cpnt">Câu hỏi, lời nghe và đáp án ở phần này do app soạn, không phải nội dung trong sách.</p>':`<p class="mut cpnt">Sách không in đáp án. Đáp án và câu mẫu ở đây do AI giải, có thể sai.${d.N.B.some(b=>b.y=='nghe')?' Sách cũng không in lời bài nghe, nên lời nghe ở đây do AI soạn theo các lựa chọn trong sách, không phải băng gốc.':''}</p>`:'')}</div>`}
 const cpCt=(t,n)=>'Đã viết '+[...String(t||'')].filter(c=>GKH.test(c)).length+'/'+n+' chữ';
 document.addEventListener('input',e=>{const c=e.target.dataset&&e.target.dataset.gkn&&e.target.parentNode.querySelector('[data-cpn]');if(c)c.textContent=cpCt(e.target.value,c.dataset.cpn)});
 /* ô sửa chữ: mọi câu tiếng Trung và nghĩa trong các khối */
