@@ -643,7 +643,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .upill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:99px;padding:4px 12px 4px 6px;font-weight:800;box-shadow:var(--sh);font-size:14px;white-space:nowrap}
 .upill .fei,.upill .uie{width:24px;height:24px;display:inline-block}
 .hver{font-weight:700}
-#bk{border-radius:50%;background:var(--card);border:0;box-shadow:var(--sh);margin:0}
+#bk[hidden]{display:none}#bk{border-radius:50%;background:var(--card);border:0;box-shadow:var(--sh);margin:0}
 @media (max-width:600px){.uch{order:5;width:100%}.uhi small{font-size:12.5px}.hd h1{font-size:20px}.uav{width:44px;height:44px}.uav img{width:34px;height:34px}}
 /* thanh dưới: 3 nút Trang chủ (linh vật) · Từ điển · Sao lưu */
 #nav{position:fixed;z-index:30;margin:0;display:flex;left:50%;right:auto;transform:translateX(-50%);width:min(100% - 16px,560px);bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border:0;border-radius:26px;background:var(--card);box-shadow:var(--sh2);gap:4px;justify-content:space-around;align-items:stretch}
@@ -707,7 +707,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #wph,#mbw,.hwb,.nbs,.hwpad,.padw,.hwctl,#mbs,#gbar,#wpc,.row:has(>[data-a^=mb]),.row:has(>[data-a=gchk]),.row:has(>#wpnx),#wpf>button,#nav,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.wgw,html.wgw *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.27-01</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.27-02</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -11038,7 +11038,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.27-01';
+const APPV='2026.12.27-02';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -36611,7 +36611,7 @@ function k3Pr(id,t){const Q=k3K(id,t);if(!Q)return '';const K=Q.K,L=[];
  if(Q.s)Q.s.forEach(([y,V],j)=>L.push(`Bài nghe rồi chọn thứ ${j+1} (khối "ns"), theo thứ tự câu: `+V.map(x=>x.replace('|',' ')).join('; ')+(y=='py'?'. Bài đánh dấu thanh điệu thì một trong 3 cách ghi phải đúng như đáp án này.':'.')));if(Q.x)L.push('Từ điền ở bài hoàn thành câu: '+Q.x.join('、')+'.');
  if(Q.t)L.push('Câu hỏi trắc nghiệm: '+Q.t.join(', ')+'.');if(Q.h)L.push('Từ của từng hình: '+Q.h.join('、')+'.');if(Q.d)L.push('选词填空: '+Q.d.join(', ')+' (chữ cái trong nhóm từ của câu).');if(Q.p)L.push('选择合适的内容完成短文: '+Q.p.join(', ')+'.');if(Q.c)L.push('Câu mẫu đặt theo hình: '+Q.c.map(x=>x[0]).join(' ')+'');
  return '\n\nĐÁP ÁN CHÍNH THỨC CỦA SÁCH cho phần này (thay cho việc tự giải; phải dùng đúng, chữ A là lựa chọn số 0). Chép đủ mọi lựa chọn A, B, C… đúng thứ tự in, kể cả lựa chọn đã dùng ở câu ví dụ. Khối nào có câu đánh số phải ghi "s".\n'+L.join('\n')}
-/* ===== Sách bài tập HSK 5 (HSK标准教程 5 练习册, bản 2026.12.27-01) =====
+/* ===== Sách bài tập HSK 5 (HSK标准教程 5 练习册, bản 2026.12.27-02) =====
    36 bài cùng một khuôn 7 trang; W5S = trang đầu của 18 bài trong mỗi tập (trang in). W5P[bài] = ô ảnh ở hai trang đọc phần 3: [thứ tự trang 0/1, trái, trên, phải, dưới (%)].
    Chỉ ghi vị trí trang, không chứa nội dung sách. Đáp án và lời bài nghe nằm ở kho riêng của tài khoản (sach/dapan5w): {bài:{a:{câu:chữ cái}, L:[[[số câu],[[người nói,câu]],[câu hỏi]]], s:{câu:[câu đúng, cách khác]}}}, '5-m' là đề thi mẫu cuối tập 2.
    k: n nghe, d đọc, v viết; a,b: từ câu đến câu; P: [câu đầu, câu cuối, dạng] của từng mục */
@@ -37093,7 +37093,7 @@ function navRec(){if(NAVR)return;const k=navKey();if(NAVS&&k!==NAVK){NAVH.push(N
 function navBack(){const o=document.getElementById('lkp');if(o&&o.style.display!='none'){lkBack();return 1}
  const h=NAVH.pop();if(h){NAVR=1;sec=h.sec;tab=h.tab;LI=h.LI;P=h.P;it=h.it;res=h.res;LT=h.LT;Q=h.Q;HK=h.HK;Object.assign(WZ,h.WZ);Object.assign(RD,h.RD);Object.assign(D,h.D);queue=[];show();NAVR=0;NAVK=navKey();NAVS=navSnap();const y=h.y||0;window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),60);NAVS.y=y;return 1}
  if(goUp()){save();show();window.scrollTo(0,0);return 1}return 0}
-function fbkPos(){let b=document.getElementById('fbk');if(!b){b=document.createElement('button');b.id='fbk';b.dataset.a='gback';b.title='Quay lại mục trước';b.setAttribute('aria-label','Quay lại mục trước');b.textContent='←';document.body.appendChild(b)}const w=document.querySelector('.wrap'),r=w?w.getBoundingClientRect():{left:0};b.style.left=Math.max(8,r.left+8)+'px';b.style.top='84px';b.style.display=(window.scrollY||0)>70?'block':'none'}
+function fbkPos(){let b=document.getElementById('fbk');if(!b){b=document.createElement('button');b.id='fbk';b.dataset.a='gback';b.title='Quay lại mục trước';b.setAttribute('aria-label','Quay lại mục trước');b.textContent='←';document.body.appendChild(b)}const w=document.querySelector('.wrap'),r=w?w.getBoundingClientRect():{left:0};b.style.left=Math.max(8,r.left+8)+'px';b.style.top='84px';const hm=tab=='home',k=document.getElementById('bk');if(k)k.hidden=hm;b.style.display=!hm&&(window.scrollY||0)>70?'block':'none'}
 addEventListener('scroll',()=>{if(NAVS)NAVS.y=window.scrollY||0;fbkPos()},{passive:true});addEventListener('resize',()=>{try{fbkPos()}catch(e){}});
 function upGo(){if(!navBack())netToast('Đây là màn hình đầu tiên.',2000)}
 try{history.replaceState({s:0},'');history.pushState({s:1},'')}catch(e){}
