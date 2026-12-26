@@ -710,7 +710,7 @@ button.on,.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #wph,#mbw,.hwb,.nbs,.hwpad,.padw,.hwctl,#mbs,#gbar,#wpc,.row:has(>[data-a^=mb]),.row:has(>[data-a=gchk]),.row:has(>#wpnx),#wpf>button,#nav,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.wgw,html.wgw *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.27-03</span></div>
+<div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước">←</button><span class="uav"><img src="pic/corgi-dau.png" alt=""></span><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.27-04</span></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav2"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -726,7 +726,7 @@ function wrapLes(){if(S.les&&S.les.__pre)return;const t=S.les||{};S.les=new Prox
  set:(o,k,v)=>{const P=typeof k==='string'&&typeof PRE!=='undefined'&&PRE[k];if(P&&v&&typeof v=='object'){const r={};Object.keys(v).forEach(f=>{if(!PREF.includes(f)&&f!='pxOld')r[f]=v[f]});if(r.px&&!r.pxk)r.pxk=pxKey(P.words);o[k]=r}else o[k]=v;return true},
  has:(o,k)=>(typeof PRE!=='undefined'&&k in PRE)||k in o})}
 const S0=JSON.stringify(S);let LRDY=0,LSHAD=0,DIRTY=0,BOOT=1,MG=0;
-try{const x=JSON.parse(localStorage.getItem('hsk3'));if(x&&typeof x=='object'){S=Object.assign(S,x);LRDY=1;LSHAD=1}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('hsk3'));if(x&&typeof x=='object'){thMig(x);S=Object.assign(S,x);LRDY=1;LSHAD=1}}catch(e){}
 S.wm=S.wm||'quiz';S.wk=S.wk||{};S.pr=S.pr||{};S.les=S.les||{};wrapLes();S.skip=S.skip||0;
 let STFAIL=0;const save=()=>{if(!LRDY){if(!BOOT)DIRTY=1;return}S._t=Date.now();try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){STFAIL=1}try{sbk()}catch(e){}try{schedPush()}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -10818,7 +10818,7 @@ const tgen=l=>sample(`Bạn là giám khảo HSK 3.0. Soạn đúng 8 câu trắ
 function tload(){const l=T.l;T.qs=null;T.err=0;(T.p[l]=T.p[l]||tgen(l)).then(a=>{if(!a)throw 0;if(T&&T.l==l){T.qs=a;if(l<7&&!T.p[l+1])T.p[l+1]=tgen(l+1).catch(()=>null)}show()}).catch(e=>{SE=e&&(e.code||e.message)||'';if(T){T.err=1;T.p[l]=null}show()})}
 function tfin(L){T.fin=1;T.lv=L;const cr=(T.log||[]).filter(x=>x.p==x.a).length;S.test={lv:L,d:day(0),sc:T.sc,rv:T.log||[]};(S.th=S.th||[]).push({d:day(0),t:Date.now(),lv:L,ok:cr,n:(T.log||[]).length});if(S.th.length>30)S.th.shift();S.skip=L>=7?LS.length-1:OFF[L];save()}
 const lvN=l=>l?'HSK '+LB(l):'dưới HSK 1';
-function thCmp(){const h=S.th||[];if(h.length<2)return '';const a=h[h.length-1],b=h[h.length-2];return a.lv>b.lv?`<span style="color:var(--ok)">▲ Tăng so với lần trước (${lvN(b.lv)}, ${b.d})</span>`:a.lv<b.lv?`<span style="color:var(--ac)">▼ Giảm so với lần trước (${lvN(b.lv)}, ${b.d})</span>`:`<span class="mut">= Giữ nguyên so với lần trước (${b.d})</span>`}
+function thCmp(){const h=Array.isArray(S.th)?S.th:[];if(h.length<2)return '';const a=h[h.length-1],b=h[h.length-2];return a.lv>b.lv?`<span style="color:var(--ok)">▲ Tăng so với lần trước (${lvN(b.lv)}, ${b.d})</span>`:a.lv<b.lv?`<span style="color:var(--ac)">▼ Giảm so với lần trước (${lvN(b.lv)}, ${b.d})</span>`:`<span class="mut">= Giữ nguyên so với lần trước (${b.d})</span>`}
 const tcard=()=>S.test?`<div class="card"><div class="row"><span>Trình độ hiện tại: <b>${lvN(S.test.lv)}</b> <span class="mut">(đánh giá ngày ${S.test.d})</span></span><button data-a="gotest">Kiểm tra lại</button></div><div style="margin-top:4px">${thCmp()}</div></div>`:`<div class="card"><b>Chưa biết trình độ hiện tại của mình?</b><p class="mut">Làm bài kiểm tra trình độ hiện tại để biết mình đang ở cấp HSK nào. Kết quả được lưu lại để so sánh qua các lần thi.</p><button class="on" data-a="gotest">Kiểm tra trình độ hiện tại</button></div>`;
 function trvHTML(log){if(!log||!log.length)return '<p class="mut">Chưa có dữ liệu từng câu.</p>';let L=0,h='';log.forEach((x,i)=>{if(x.l!=L){L=x.l;h+=`<h3 style="margin:12px 0 4px">${x.l>6?'HSK 7–9':'HSK '+x.l}</h3>`}const ok=x.p==x.a;
  h+=`<div class="card" style="margin:6px 0;border-color:${ok?'var(--ok)':'var(--ac)'}"><div><b>${ok?'✅ Đúng':'❌ Sai'}</b> <span class="mut">· ${esc(x.k||'')}</span></div>${x.s?`<div class="row"><button class="ico" data-a="say" data-t="${esc(x.s)}">🔊 Nghe lại</button><span class="zh">${esc(x.s)}</span></div>`:''}<p style="white-space:pre-wrap;margin:6px 0">${esc(x.q)}</p>${x.o.map((o,j)=>`<div class="ir" style="${j==x.a?'color:var(--ok);font-weight:600':j==x.p?'color:var(--ac)':''}">${j==x.a?'✓':j==x.p?'✗':'•'} ${esc(o)}${j==x.p&&j!=x.a?' <span class="mut">(anh chọn)</span>':''}${j==x.a?' <span class="mut">(đáp án đúng)</span>':''}</div>`).join('')}${x.p<0?'<div class="mut">Anh chưa trả lời câu này (chọn "Tôi không biết" hoặc hết giờ).</div>':''}</div>`});return h}
@@ -11041,7 +11041,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.27-03';
+const APPV='2026.12.27-04';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -11050,15 +11050,17 @@ const setSyncRec=r=>{try{localStorage.setItem('hsk3sync',JSON.stringify(r))}catc
 const plainS=()=>JSON.parse(JSON.stringify(S));
 const hasData=o=>!!o&&(Object.keys(o.wk||{}).length+Object.keys(o.rd||{}).length+Object.keys(o.pr||{}).length+(o.log||[]).length>0||!!o.test);
 const isObj=v=>v&&typeof v=='object'&&!Array.isArray(v);
+/* Bản 26-01 đến 27-03 lưu nhầm lựa chọn Ngày/Đêm vào th (lịch sử kiểm tra trình độ): chuyển sang ndm */
+function thMig(o){if(!o||typeof o!='object')return;const t=o.th;if(t&&!Array.isArray(t)){if(t.v&&!(o.ndm&&o.ndm.tht>=t.tht))o.ndm=t;delete o.th}}
 /* Gộp hai bản: a là bản mới hơn. Không làm mất mục nào của bản cũ hơn. */
-function mergeV(a,b,d){
+function mergeV(a,b,d){if(!d){thMig(a);thMig(b)}
  if(isObj(a)&&isObj(b)&&a.tht&&b.tht)return a.tht>=b.tht?a:b;
  if(isObj(a)&&isObj(b)){const o={...b};for(const k of Object.keys(a))o[k]=(k in b&&d<4)?mergeV(a[k],b[k],d+1):a[k];return o}
  if(Array.isArray(a)&&Array.isArray(b)){
   if(a.concat(b).every(x=>isObj(x)&&x.id!=null)){const ids=new Set(a.map(x=>String(x.id)));const B=new Map(b.map(x=>[String(x.id),x]));return a.map(x=>{const y=B.get(String(x.id));return y&&x.box!=null&&(y.t||0)>(x.t||0)?y:x}).concat(b.filter(x=>!ids.has(String(x.id))))}
   const seen=new Set(a.map(x=>JSON.stringify(x)));return a.concat(b.filter(x=>!seen.has(JSON.stringify(x))))}
  return a===undefined?b:a}
-function adopt(b){const v=S.voice;S=Object.assign(JSON.parse(S0),b);if(v&&!b.voice)S.voice=v;S.wm=S.wm||'quiz';S.wk=S.wk||{};S.pr=S.pr||{};S.les=S.les||{};wrapLes();S.skip=S.skip||0;MG=0;MIG();soFix()}
+function adopt(b){thMig(b);const v=S.voice;S=Object.assign(JSON.parse(S0),b);if(v&&!b.voice)S.voice=v;S.wm=S.wm||'quiz';S.wk=S.wk||{};S.pr=S.pr||{};S.les=S.les||{};wrapLes();S.skip=S.skip||0;MG=0;MIG();soFix()}
 const localPut=()=>{try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){STFAIL=1}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}};
 const hhmm=t=>new Date(t).toLocaleTimeString('vi',{hour:'2-digit',minute:'2-digit'});
 function syncTxt(sh){const s=SY.st;
@@ -36614,7 +36616,7 @@ function k3Pr(id,t){const Q=k3K(id,t);if(!Q)return '';const K=Q.K,L=[];
  if(Q.s)Q.s.forEach(([y,V],j)=>L.push(`Bài nghe rồi chọn thứ ${j+1} (khối "ns"), theo thứ tự câu: `+V.map(x=>x.replace('|',' ')).join('; ')+(y=='py'?'. Bài đánh dấu thanh điệu thì một trong 3 cách ghi phải đúng như đáp án này.':'.')));if(Q.x)L.push('Từ điền ở bài hoàn thành câu: '+Q.x.join('、')+'.');
  if(Q.t)L.push('Câu hỏi trắc nghiệm: '+Q.t.join(', ')+'.');if(Q.h)L.push('Từ của từng hình: '+Q.h.join('、')+'.');if(Q.d)L.push('选词填空: '+Q.d.join(', ')+' (chữ cái trong nhóm từ của câu).');if(Q.p)L.push('选择合适的内容完成短文: '+Q.p.join(', ')+'.');if(Q.c)L.push('Câu mẫu đặt theo hình: '+Q.c.map(x=>x[0]).join(' ')+'');
  return '\n\nĐÁP ÁN CHÍNH THỨC CỦA SÁCH cho phần này (thay cho việc tự giải; phải dùng đúng, chữ A là lựa chọn số 0). Chép đủ mọi lựa chọn A, B, C… đúng thứ tự in, kể cả lựa chọn đã dùng ở câu ví dụ. Khối nào có câu đánh số phải ghi "s".\n'+L.join('\n')}
-/* ===== Sách bài tập HSK 5 (HSK标准教程 5 练习册, bản 2026.12.27-03) =====
+/* ===== Sách bài tập HSK 5 (HSK标准教程 5 练习册, bản 2026.12.27-04) =====
    36 bài cùng một khuôn 7 trang; W5S = trang đầu của 18 bài trong mỗi tập (trang in). W5P[bài] = ô ảnh ở hai trang đọc phần 3: [thứ tự trang 0/1, trái, trên, phải, dưới (%)].
    Chỉ ghi vị trí trang, không chứa nội dung sách. Đáp án và lời bài nghe nằm ở kho riêng của tài khoản (sach/dapan5w): {bài:{a:{câu:chữ cái}, L:[[[số câu],[[người nói,câu]],[câu hỏi]]], s:{câu:[câu đúng, cách khác]}}}, '5-m' là đề thi mẫu cuối tập 2.
    k: n nghe, d đọc, v viết; a,b: từ câu đến câu; P: [câu đầu, câu cuối, dạng] của từng mục */
@@ -37884,15 +37886,15 @@ function uHero(){const id=uNext();
  return `<div class="uhero"><h2>${c?'Học tiếp':'Bài tiếp theo'} · Bài ${id}</h2><div class="uzh">${b&&b.zh?`<span class="zh" style="font-size:inherit;font-weight:700">${esc(b.zh)}</span> <span>· ${esc(b.vi||'')}</span>`:esc(LN(id))}</div>${bar(n?c/n:0)}<div class="ust">Đã xong ${c}/${n} phần${parts.length?' · '+parts.map(p=>esc(p)+' ✓').join(' '):''}</div><button class="ucta" data-a="Xhgo" data-id="${id}">▶ ${c?'Học tiếp':'Bắt đầu học'}</button><img class="umas" src="pic/corgi.png" alt=""></div>`}
 function uBig(o){return `<button class="ubig" style="--c:${o.c}" data-a="sec" data-s="${o.s}">${o.tag?`<span class="utag">${esc(o.tag)}</span>`:''}<span class="uti">${uiIc(o.i)}</span><span class="ubt"><b>${o.b}</b><small>${o.d}</small></span><span class="uar">›</span></button>`}
 /* ===== Giao diện Ngày / Đêm (bản 26-01) =====
-   S.th={v:'light'|'dark',tht:lúc chọn}: lưu theo tài khoản, lần chọn sau cùng thắng; localStorage hsk3th chỉ để tô đúng màu ngay khi mở app.
+   S.ndm={v:'light'|'dark',tht:lúc chọn} (S.th là lịch sử kiểm tra trình độ, không được dùng): lưu theo tài khoản, lần chọn sau cùng thắng; localStorage hsk3th chỉ để tô đúng màu ngay khi mở app.
    Chưa chọn thì theo cài đặt của máy. Luôn ghi rõ data-theme để mọi luật màu tối đều chạy. */
 const TH={host:document.documentElement.dataset.thh||'',mine:'',mq:window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):null};
-const thNow=()=>{const v=S.th&&S.th.v;return v=='light'||v=='dark'?v:TH.host||(TH.mq&&TH.mq.matches?'dark':'light')};
+const thNow=()=>{thMig(S);const v=S.ndm&&S.ndm.v;return v=='light'||v=='dark'?v:TH.host||(TH.mq&&TH.mq.matches?'dark':'light')};
 function thApply(){const r=document.documentElement,v=thNow();TH.mine=v;if(r.dataset.theme!=v)r.dataset.theme=v;
- try{if(S.th&&S.th.v)localStorage.setItem('hsk3th',S.th.v)}catch(e){}
+ try{if(S.ndm&&S.ndm.v)localStorage.setItem('hsk3th',S.ndm.v)}catch(e){}
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=v=='dark'?'#1d2150':'#cfe0ff';
  document.querySelectorAll('.uth [data-v]').forEach(b=>{const on=b.dataset.v==v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-function thSet(v){S.th={v,tht:Date.now()};save();thApply();thInk()}
+function thSet(v){S.ndm={v,tht:Date.now()};save();thApply();thInk()}
 /* Đổi màu giữa lúc đang viết: vẽ lại nét theo màu chữ mới, không dựng lại màn hình nên không mất bài đang làm */
 function thInk(){try{if(MB&&MB.el.isConnected)MB.boxes.forEach(B=>B.ink())}catch(e){}try{if(bcv&&bcv.isConnected&&bcv._ink)bcv._ink()}catch(e){}
  try{const q=typeof YFq=='function'&&YFq();if(q&&q.nb)q.nb.st.forEach((_,i)=>nbDraw(q,i))}catch(e){}try{diDraw()}catch(e){}}
