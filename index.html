@@ -739,7 +739,7 @@ button.uav{border:0;padding:0;margin:0;min-width:0;cursor:pointer;transition:tra
 #wph,#mbw,.hwb,.nbs,.hwpad,.padw,.hwctl,#mbs,#gbar,#wpc,.row:has(>[data-a^=mb]),.row:has(>[data-a=gchk]),.row:has(>#wpnx),#wpf>button,#nav,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html.wgw,html.wgw *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 </style></head><body><svg id="uisky" viewBox="0 0 820 1180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="uskm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4ff"/><stop offset="1" stop-color="#e9e3ff" stop-opacity="0"/></linearGradient></defs><g class="usk"><circle cx="700" cy="120" r="70" fill="#fff6c9" opacity=".9"/><g fill="#fff" opacity=".85"><ellipse cx="140" cy="250" rx="90" ry="26"/><ellipse cx="190" cy="232" rx="55" ry="32"/><ellipse cx="610" cy="330" rx="80" ry="22"/><ellipse cx="650" cy="316" rx="46" ry="26"/><ellipse cx="380" cy="560" rx="70" ry="18"/></g><path d="M0 760 L150 600 L260 700 L400 540 L560 720 L680 610 L820 740 L820 1180 L0 1180Z" fill="url(#uskm)" opacity=".8"/><path d="M0 860 L120 760 L250 840 L380 720 L520 830 L650 740 L820 850 L820 1180 L0 1180Z" fill="#d9d3ff" opacity=".6"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M300 170 q10 -10 20 0 q10 -10 20 0"/><path d="M520 220 q8 -8 16 0 q8 -8 16 0"/></g></g></svg><div class="wrap">
-<div class="utop" id="utop"><div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11.5 6 5.5 12l6 6"/></svg></button><button class="uav" data-a="Xhome" aria-label="Về trang chủ" title="Về trang chủ"><img src="pic/corgi-dau.png" alt=""></button><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.28-02</span></div><nav id="nav2"></nav></div>
+<div class="utop" id="utop"><div class="hd"><button id="bk" data-a="gback" aria-label="Quay lại mục trước" title="Quay lại mục trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11.5 6 5.5 12l6 6"/></svg></button><button class="uav" data-a="Xhome" aria-label="Về trang chủ" title="Về trang chủ"><img src="pic/corgi-dau.png" alt=""></button><div class="uhi"><h1>Chào anh!</h1><small id="uhsub">HSK 3.0</small></div><span class="uch" id="uchips"></span><span id="hver" class="hver">bản 2026.12.28-03</span></div><nav id="nav2"></nav></div>
 <div id="nbar"></div><nav id="nav"></nav><nav id="nav3"></nav><div id="view"></div></div>
 <script>
 const LV=[[1,300,300,246],[2,200,500,371],[3,500,1000,655],[4,1000,2000,1096],[5,1600,3600,1527],[6,1800,5400,1940],[7,5600,11000,3088]];
@@ -10545,7 +10545,7 @@ function mbAct(a,b){const M=MB;
  else if(a=='mbgh'){mbGhost(!M.gh);b.textContent=M.gh?'Ẩn chữ mẫu':'Hiện chữ mẫu'}
  else if(a=='mbwy'){const all=M.chars.every(c=>!c||S.wk[c]);M.chars.forEach(c=>{if(c){if(all)delete S.wk[c];else S.wk[c]=1}});save();show();netToast(all?'Đã bỏ đánh dấu đã thuộc cả từ.':'✓ Đã đánh dấu đã thuộc cả '+M.chars.length+' chữ: '+M.chars.join(' '),3500)}
  else if(a=='mbadd'||a=='mbdel'){const n=Math.max(2,Math.min(30,(MBP.n||M.boxes.length)+(a=='mbadd'?1:-1)));MBP.n=n;MBP.chars=Array(n).fill('');if(MBP.onN)MBP.onN(n);mbMountDom()}}
-function gradeNow(){const c=bcv,R=$('#gres');if(!c||!c._ch||!R)return;clearTimeout(c._at);
+function gradeNow(){const c=bcv,R=$('#gres');if(!c||!c._ch||!R)return;
  if(!BS.length){R.innerHTML='<p class="mut">Hãy viết chữ trước rồi bấm Chấm chữ.</p>';return}
  const go=T=>{if(!T||!T.medians){R.innerHTML='<p class="mut">Chưa có dữ liệu nét của chữ này nên chưa chấm được.</p>';return}c._T=T;const g=gradeStrokes(T,BS);c._gn=BS.length;c._col=GCOL[g.lv];c._lock=1;c._r();
   const L=GLB[g.lv],ch=[`Số nét: <b>${g.nU}/${g.nT}</b>`];if(g.rad!==null)ch.push(`Bộ thủ: <b>${g.rad>=.6?'đúng':g.rad>=.4?'hơi lệch':'chưa đúng'}</b>`);if(!g.order)ch.push(`Thứ tự nét: <b>khác chuẩn</b> <span class="mut">(không bắt buộc)</span>`);
@@ -10561,7 +10561,8 @@ function brush(el,ch,ng){el.dataset.gh=ng?'0':'1';if(!ng)hw=null;BS=[];if(!ng)CL
  const pt=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*300/r.width,y:(e.clientY-r.top)*300/r.height}};
  c.onpointerdown=e=>{if(c._lock){netToast('Đã chấm xong. Bấm "Viết lại" để xóa và viết lại chữ.',3500);return}c.setPointerCapture(e.pointerId);const p=pt(e);p.w=bsz*.6;p.t=e.timeStamp;s=[p];BS.push(s);redraw()};
  c.onpointermove=e=>{if(!s)return;const q=s[s.length-1],p=pt(e),d=Math.hypot(p.x-q.x,p.y-q.y);if(d<1.2)return;const sp=d/Math.max(1,e.timeStamp-q.t);const tg=e.pointerType=='pen'&&e.pressure?bsz*(.4+1.1*e.pressure):bsz*Math.max(.4,1.25-sp*.45);p.x=q.x+(p.x-q.x)*.65;p.y=q.y+(p.y-q.y)*.65;p.w=q.w*.7+tg*.3;p.t=e.timeStamp;s.push(p);redraw()};
- c.onpointerup=c.onpointercancel=()=>{s=null;if(c._T&&c._T.medians&&BS.length>=c._T.medians.length&&c._gn!=BS.length){clearTimeout(c._at);c._at=setTimeout(gradeNow,700)}}}
+ /* Không tự chấm: chỉ chấm khi bấm nút Chấm chữ (bản 2026.12.28-03) */
+ c.onpointerup=c.onpointercancel=()=>{s=null}}
 const wkb=W=>{const c=W[wc]||'',k=!!S.wk[c];return `<div class="row" style="margin-top:10px">${ckb(k,`data-a="wk" data-c="${esc(c)}"`,'Đã thuộc')}</div>`};
 const wact=W=>(S.wm=='quiz'?'':wkb(W))+wact0(W);
 const wact0=W=>{if(S.wm=='quiz')return '';const last=wc>=W.length-1;
@@ -11072,7 +11073,7 @@ let _sbT=null;const sbk=()=>{clearTimeout(_sbT);_sbT=setTimeout(()=>{idbP('\u000
 const sbNow=()=>{if(!LRDY)return;try{localStorage.setItem('hsk3',JSON.stringify(S))}catch(e){}try{idbP('\u0000S',JSON.stringify(S))}catch(e){}if(RREADY&&PT){clearTimeout(PT);PT=null;rPush()}};
 
 /* ----- Lưu tiến độ theo tài khoản Claude (bản 2026.12.15-01) ----- */
-const APPV='2026.12.28-02';
+const APPV='2026.12.28-03';
 const LOCAL_ONLY=new Set(['voice','_t']);
 const DEV=(()=>{try{let d=localStorage.getItem('hsk3dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hsk3dev',d)}return d}catch(e){return 'x'+Math.random().toString(36).slice(2,8)}})();
 let SY={st:window.claude?'wait':'off',at:0},DB=null,RCOL=null,RREADY=0,RSTART=0,SYNCING=0,PUSHING=0,PPEND=0,PT=null,RSUB=null,PUSHED={},PARTS={};
@@ -23386,7 +23387,7 @@ function wpMountHand(){const q=WPq(),z=$('#wph');if(!q||!z)return;const d=q.sc!=
  if(q.handDone){z.innerHTML=`<div class="row">${q.cs.map((c,i)=>`<span style="font-size:28px">${esc(c)} <span class="mut" style="font-size:12px">${Math.round((q.px[i]||0)*100)}%</span></span>`).join(' ')}</div>`;return}
  if(q.cs.length>=2){MBP={chars:q.cs,store:q.mbst=q.mbst||[],onGraded:r=>{q.px=q.cs.map((_,i)=>r[i]?Math.max(0,Math.min(1,r[i].pct/100)):0);q.hi=q.cs.length-1;const b=$('#wpnx');if(b)b.hidden=false;wzSee()}};
   z.innerHTML=`<div class="row"><b>Viết ${q.cs.length} chữ</b><span class="mut">Mỗi chữ một ô, bấm “Chấm các chữ” để máy chấm</span></div><div id="mbw"></div>${mbBar()}<div class="row" style="margin-top:6px;justify-content:center"><button class="on" id="wpnx" data-a="Xqwx" hidden>Xong phần viết</button></div>`;mbMountDom();return}
- const ch=q.cs[q.hi];z.innerHTML=`<div class="row"><b>Chữ ${q.hi+1}/${q.cs.length}</b><span class="mut">Viết bằng ngón tay hoặc chuột, chữ được chấm tự động</span></div><div class="hwb"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><div id="wpw"></div></div><div id="wpc" class="row" style="margin-top:6px;justify-content:center"><button data-a="Xqwr">Xem đáp án</button><button class="on" id="wpnx" data-a="Xqwx" ${q.px[q.hi]!==undefined?'':'hidden'}>${q.hi+1>=q.cs.length?'Xong phần viết':'Chữ tiếp →'}</button></div><div id="wpa"></div>`;
+ const ch=q.cs[q.hi];z.innerHTML=`<div class="row"><b>Chữ ${q.hi+1}/${q.cs.length}</b><span class="mut">Viết xong bấm “Chấm chữ” để máy chấm</span></div><div class="hwb"><svg class="grid" viewBox="0 0 300 300"><path d="M0 0L300 300M300 0L0 300M150 0V300M0 150H300"/></svg><div id="wpw"></div></div><div id="wpc" class="row" style="margin-top:6px;justify-content:center"><button data-a="Xqwr">Xem đáp án</button><button class="on" id="wpnx" data-a="Xqwx" ${q.px[q.hi]!==undefined?'':'hidden'}>${q.hi+1>=q.cs.length?'Xong phần viết':'Chữ tiếp →'}</button></div><div id="wpa"></div>`;
  brush($('#wpw'),ch,2)}
 function wpMount(){const q=WPq();if(!q)return;wpMountHand();wpRender()}
 function vWp(){const R=WP.run;
@@ -37889,7 +37890,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='mbforce'){MUF[[...hz(it.zh)].join('')]=1}
  else if(a=='gchk'){r=0;gradeNow()}
  else if(a=='bundo'){r=0;if(bcv&&bcv._lock){netToast('Đã chấm xong. Bấm "Viết lại" để viết lại chữ.',3000)}else{BS.pop();if(bcv&&bcv._r)bcv._r()}}
- else if(a=='bclr'){BS.length=0;if(bcv){clearTimeout(bcv._at);bcv._gn=-1;bcv._lock=0;if(bcv._r)bcv._r();const g=$('#gres');if(g)g.innerHTML=''}r=0}
+ else if(a=='bclr'){BS.length=0;if(bcv){bcv._gn=-1;bcv._lock=0;if(bcv._r)bcv._r();const g=$('#gres');if(g)g.innerHTML=''}r=0}
  else if(a=='bretry'){r=0;if(bcv&&bcv.parentElement)brush(bcv.parentElement,bcv._ch,bcv._ng)}
  else if(a=='wk'){r=0;const c=d.c;if(wkOn(b,S.wk,c))S.wk[c]=1;else delete S.wk[c];save();const k=!!S.wk[c];document.querySelectorAll('[data-a=wk]').forEach(x=>{x.checked=k});document.querySelectorAll('.tb[data-i]').forEach(x=>{const ch=[...hz(it.zh)][+x.dataset.i];if(ch)x.textContent=ch+(S.wk[ch]?' ✓':'')})}
  else if(a=='bgh2'){r=0;const e=$('#bghost');if(e&&bcv){if(e.style.display=='none'){if(!e.dataset.l){e.dataset.l=1;CL(bcv._ch,d=>hzGhost(bcv.parentElement,e,d),()=>ghFail(bcv.parentElement))}e.style.display='';bcv.parentElement.dataset.gh='1';b.textContent='Ẩn chữ mẫu'}else{e.style.display='none';bcv.parentElement.dataset.gh='0';b.textContent='Hiện chữ mẫu'}hzVis()}}
